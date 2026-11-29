@@ -3,13 +3,24 @@ from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
+from starlette.middleware.sessions import SessionMiddleware
+
+from app.config import settings
+from app.routers import auth
+from app.templating import templates
 
 BASE_DIR = Path(__file__).resolve().parent
 
 app = FastAPI(title="Caderneta Digital")
+
+# Ativa a sessão por cookie assinado
+app.add_middleware(SessionMiddleware, secret_key=settings.SECRET_KEY)
+
+# Ficheiros estáticos
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
-templates = Jinja2Templates(directory=BASE_DIR / "templates")
+
+# Registar rotas
+app.include_router(auth.router)
 
 
 @app.get("/health")
@@ -19,8 +30,9 @@ def health():
 
 @app.get("/", response_class=HTMLResponse)
 def inicio(request: Request):
+    user = request.session.get("user")
     return templates.TemplateResponse(
         request=request,
         name="base.html",
-        context={"titulo": "Caderneta Digital"},
+        context={"titulo": "Caderneta Digital", "user": user},
     )
