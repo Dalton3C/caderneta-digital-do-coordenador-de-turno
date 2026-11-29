@@ -32,6 +32,6 @@ Autenticação por palavra-passe com acesso por perfil a funcionar, estrutura ac
 - **Rodolf:** Fiz – Sem entregas no GitHub. Vou fazer – Arrancar as correções da Sprint 1 e o planeamento da Sprint 2. Impedimentos – Indisponibilidade pessoal.
 - **Dalton:** Fiz – Sem entregas no GitHub. Vou fazer – Começar o #11 (Login). Impedimentos – Indisponibilidade pessoal.
 
-### Dia 2 (29/11)
-- **Rodolf:** Fiz – Correções da Sprint 1 (PR) e planeamento da Sprint 2. Vou fazer – Issue #23 (Layout base). Impedimentos – Nenhum. WIP: 2.
-- **Dalton:** Fiz – Arranque do #11 (Login e logout). Vou fazer – Terminar #11 e testes. Impedimentos – Nenhum. WIP: 1.
+### Dia 2 (29/11) — atualizado no fim do dia
+- **Rodolf:** Fiz – Correções da Sprint 1 (PR), planeamento da Sprint 2 (PR), issue #23 (Layout base, index.html e correção do Tailwind) e revisão do PR do Dalton (#11). Vou fazer – Amanhã arranco com a issue #21 (Turnos, cursos e turmas). Impedimentos – O Tailwind não compilava as classes, mas já foi resolvido com o `npm run css:build`. WIP: 0.
+- **Dalton:** Fiz – Issue #11 (Login e logout), correção da rota para POST e revisão do PR #66 e do fix do layout. Vou fazer – Amanhã começo a issue #19 (require_role) e o #7 (Modelo de dados). Impedimentos – Nenhum. WIP: 0.
