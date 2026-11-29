@@ -77,7 +77,7 @@ Se um item não cumprir a DoD, **não é apresentado na Sprint Review** como par
 
 Para organizarmos o nosso dia a dia, usamos o GitHub Projects. O objetivo é simples: manter o trabalho a fluir sem nos atropelarmos.
 
-O nosso quadro funciona de forma muito direta: o que está pronto a arrancar fica em To Do, o que estamos a desenvolver passa para In Progress, os Pull Requests à espera de revisão vão para In Review e, assim que o código estiver aceite e integrado (merged), passa a Done.
+O nosso quadro funciona de forma muito direta: o que está pronto a arrancar fica em Ready, o que estamos a desenvolver passa para In Progress, os Pull Requests à espera de revisão vão para In Review e, assim que o código estiver aceite e integrado (merged), passa a Done.
 
 Para garantirmos foco e qualidade, temos algumas regras de ouro:
 
