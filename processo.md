@@ -75,7 +75,15 @@ Se um item não cumprir a DoD, **não é apresentado na Sprint Review** como par
 
 ## Como combinamos o Scrum e o Kanban
 
-(Actividade 7 — Sprint 2)
+Para organizarmos o nosso dia a dia, usamos o GitHub Projects. O objetivo é simples: manter o trabalho a fluir sem nos atropelarmos.
+
+O nosso quadro funciona de forma muito direta: o que está pronto a arrancar fica em To Do, o que estamos a desenvolver passa para In Progress, os Pull Requests à espera de revisão vão para In Review e, assim que o código estiver aceite e integrado (merged), passa a Done.
+
+Para garantirmos foco e qualidade, temos algumas regras de ouro:
+
+Menos é mais: Não queremos tarefas infinitas abertas ao mesmo tempo. A equipa só deve ter até 3 coisas em desenvolvimento em simultâneo (no máximo duas por pessoa) e apenas 2 Pull Requests a aguardar revisão.
+Ajudar os colegas vem primeiro: Antes de puxares uma tarefa nova, vê se há algum PR pendente. A nossa prioridade é 'acabar o que começámos', por isso tentamos sempre rever o código dos colegas no próprio dia.
+Automatizar para não esquecer: Quando abrires um PR, adiciona um simples Closes #n na descrição. Assim, quando o código for aprovado, a tarefa fecha-se sozinha no quadro."
 
 ## Ferramentas
 
