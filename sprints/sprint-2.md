@@ -35,3 +35,9 @@ Autenticação por palavra-passe com acesso por perfil a funcionar, estrutura ac
 ### Dia 2 (29/11) — atualizado no fim do dia
 - **Rodolf:** Fiz – Correções da Sprint 1 (PR), planeamento da Sprint 2 (PR), issue #23 (Layout base, index.html e correção do Tailwind) e revisão do PR do Dalton (#11). Vou fazer – Amanhã arranco com a issue #21 (Turnos, cursos e turmas). Impedimentos – O Tailwind não compilava as classes, mas já foi resolvido com o `npm run css:build`. WIP: 0.
 - **Dalton:** Fiz – Issue #11 (Login e logout), correção da rota para POST e revisão do PR #66 e do fix do layout. Vou fazer – Amanhã começo a issue #19 (require_role) e o #7 (Modelo de dados). Impedimentos – Nenhum. WIP: 0.
+
+### Dia 3 (30/11)
+- **Rodolf:** Fiz – Testes do login e `conftest.py` partilhado (PR `test/11-login`), correção do `auth.py` para ligar à base de dados real e alteração do status do logout. Vou fazer – Issue #21 (Turnos, cursos, classes e turmas). Impedimentos – Nenhum. WIP: 2.
+- **Dalton:** Fiz – ... Vou fazer – ... Impedimentos – ... WIP: 1.
+
+> **Nota de Transparência:** A issue #11 (Login) foi movida para *Done* no quadro a 29/11 por ação do workflow automático. No entanto, não tinha testes e a implementação ainda estava a usar dados falsos (`MOCK_USERS`). A Definição de Pronto (DoD) só ficou verdadeiramente cumprida a 30/11, após o merge do PR `test/11-login`, que adicionou a cobertura de testes e a ligação à base de dados.
