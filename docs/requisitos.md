@@ -70,3 +70,40 @@ Para gerir o âmbito do projecto (20 dias reais), alguns pedidos do coordenador 
 - [ ] A aplicação deve validar se o número de processo do aluno já existe (não permitir duplicados).
 - [ ] Deve ser possível consultar a lista de todos os alunos de uma determinada turma.
 - [ ] Deve ser possível aceder à página de perfil de um aluno específico.
+
+### US03: Registo de Ocorrências (Módulo 3)
+**Como** Coordenador de Turno, **quero** registar uma ocorrência associando vários alunos, **para** documentar um incidente coletivo e registar as testemunhas num único sítio.
+**Critérios de Aceitação:**
+- [ ] Formulário com data/hora, local, tipo e gravidade.
+- [ ] Campo de descrição detalhada dos acontecimentos.
+- [ ] Seleção múltipla de alunos (N:N) para associar à ocorrência.
+- [ ] Possibilidade de registar intervenientes/testemunhas (professores, funcionários).
+- [ ] O sistema guarda quem registou a ocorrência e a data/hora da criação.
+
+### US04: Registo de Medidas (Módulo 4)
+**Como** Coordenador de Turno, **quero** aplicar uma medida a um aluno numa ocorrência e acompanhar o seu cumprimento, **para** garantir que a resolução do incidente é monitorizada.
+**Critérios de Aceitação:**
+- [ ] Adicionar medida (ex: suspensão, advertência) ligada à ocorrência e ao aluno específico (FK composta).
+- [ ] Registar a data de aplicação e o prazo (se aplicável).
+- [ ] Alterar o estado da medida (pendente, em cumprimento, cumprida).
+- [ ] O sistema exibe os lembretes de medidas com prazo a expirar no painel.
+
+### US05: Histórico do Aluno (Módulo 5)
+**Como** Coordenador de Turno, **quero** consultar o histórico individual de um aluno, **para** avaliar o seu comportamento ao longo do tempo e fundamentar decisões.
+**Critérios de Aceitação:**
+- [ ] A página do aluno lista cronologicamente todas as ocorrências em que está envolvido.
+- [ ] Para cada ocorrência, mostra as medidas aplicadas e o seu estado.
+- [ ] Lista os contactos e reuniões com os encarregados de educação.
+- [ ] A página é acessível apenas a utilizadores autenticados (admin/coordenador).
+
+## 2. Justificação da Ordem do Backlog
+
+A ordem do Product Backlog foi definida com base em **dependências técnicas** (o que precisa de existir primeiro) e no **valor para o cliente** (o que desbloqueia o trabalho do coordenador mais depressa):
+
+1.  **Autenticação (#11) e Estrutura Académica (#21):** São a fundação. Não há ocorrências se não houver alunos e turmas, e não há segurança sem login.
+2.  **Gestão de Alunos (#22):** É o pré-requisito direto para as ocorrências.
+3.  **Ocorrências (#26):** É o *core* da aplicação (Módulo 3). Sem isto, o coordenador não consegue fazer o seu trabalho principal.
+4.  **Medidas (#29):** Depende intrinsecamente da ocorrência (Módulo 4). O valor da ocorrência só é completo quando se regista a consequência.
+5.  **Histórico (#31):** Depende de todas as anteriores (Módulo 5). Só faz sentido consultar o histórico quando já existem ocorrências e medidas registadas.
+6.  **Encarregados e Reuniões:** Foram colocados mais abaixo porque, embora importantes, o sistema consegue registar incidentes sem eles (ficam para a Sprint 4).
+7.  **Relatórios:** Ficam para o fim, pois requerem que todos os dados anteriores já estejam limpos e consistentes na base de dados.
