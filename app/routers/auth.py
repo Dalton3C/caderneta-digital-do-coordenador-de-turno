@@ -1,31 +1,16 @@
-import bcrypt
-from fastapi import APIRouter, Form, Request, status
-from fastapi.responses import HTMLResponse, RedirectResponse
+from typing import Annotated
 
+from fastapi import APIRouter, Depends, Form, Request, status
+from fastapi.responses import HTMLResponse, RedirectResponse
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.database import get_db
+from app.models import Utilizador
+from app.security import verify_password
 from app.templating import templates
 
 router = APIRouter(prefix="", tags=["auth"])
-
-# NOTA: Quando integrarem com a BD (SQLAlchemy), substituam este dicionário
-# por uma consulta real à tabela de Utilizadores.
-# Senha de teste em bcrypt para "senha123":
-MOCK_USERS = {
-    "admin@escola.pt": {
-        "id": 1,
-        "nome": "Diretor Dalto",
-        "email": "admin@escola.pt",
-        "hashed_password": bcrypt.hashpw(b"senha123", bcrypt.gensalt()).decode("utf-8"),
-        "role": "admin",
-    }
-}
-
-
-def verificar_palavra_passe(plain_password: str, hashed_password: str) -> bool:
-    return bcrypt.checkpw(
-        plain_password.encode("utf-8"),
-        hashed_password.encode("utf-8"),
-    )
-
 
 @router.get("/login", response_class=HTMLResponse)
 def login_page(request: Request):
@@ -38,13 +23,14 @@ def login_page(request: Request):
 @router.post("/login", response_class=HTMLResponse)
 def login(
     request: Request,
-    email: str = Form(...),
-    password: str = Form(...),
+    email: Annotated[str, Form()],
+    password: Annotated[str, Form()],
+    db: Annotated[Session, Depends(get_db)],
 ):
-    user = MOCK_USERS.get(email.strip().lower())
-
+    user = db.scalar(select(Utilizador).where(Utilizador.email == email.strip().lower()))
+    
     # Segurança: mensagem neutra se o user não existir OU a senha estiver errada
-    if not user or not verificar_palavra_passe(password, user["hashed_password"]):
+    if not user or not user.activo or not verify_password(password, user.password_hash):
         return templates.TemplateResponse(
             request=request,
             name="auth/login.html",
@@ -57,11 +43,11 @@ def login(
 
     # Gravar dados essenciais na sessão (cookie assinado)
     request.session["user"] = {
-        "id": user["id"],
-        "nome": user["nome"],
-        "email": user["email"],
-        "role": user["role"],
-    }
+                "id": user.id,
+                "nome": user.nome,
+                "email": user.email,
+                "role": user.perfil,
+        }
 
     return RedirectResponse(url="/", status_code=status.HTTP_303_SEE_OTHER)
 
@@ -69,4 +55,4 @@ def login(
 @router.post("/logout")
 def logout(request: Request):
     request.session.clear()
-    return RedirectResponse(url="/login", status_code=status.HTTP_302_FOUND)
+    return RedirectResponse(url="/login", status_code=status.HTTP_303_SEE_OTHER)
