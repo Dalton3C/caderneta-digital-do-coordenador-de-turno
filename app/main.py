@@ -6,7 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
 from app.config import settings
-from app.routers import auth
+from app.routers import auth, estrutura
 from app.templating import templates
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -21,6 +21,7 @@ app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 
 # Registar rotas
 app.include_router(auth.router)
+app.include_router(estrutura.router)
 
 
 @app.get("/health")

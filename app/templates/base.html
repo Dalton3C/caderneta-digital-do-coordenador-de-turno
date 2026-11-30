@@ -40,6 +40,14 @@
 	</div>
 	{% endif %}
 
+	{% set aviso = pop_flash(request) %}
+	{% if aviso %}
+		<div role="{{ 'alert' if aviso.tipo == 'erro' else 'status' }}"
+			class="mb-4 rounded border p-3 {{ 'border-red-700 text-red-900' if aviso.tipo == 'erro' else 'border-green-700 text-green-900' }}">
+		{{ aviso.texto }}
+		</div>
+	{% endif %}
+
 	<main id="conteudo-principal" class="container mx-auto px-4 py-8 flex-grow">
 		{% block content %}{% endblock %}
 	</main>
