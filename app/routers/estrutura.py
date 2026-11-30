@@ -1,4 +1,5 @@
 import re
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, Form, Request
 from fastapi.responses import RedirectResponse
@@ -9,7 +10,7 @@ from sqlalchemy.orm import Session, joinedload
 from app.database import get_db
 from app.deps import require_role
 from app.flash import flash
-from app.models import Classe, Curso, Turma, Turno
+from app.models import Classe, Curso, Turma, Turno, Utilizador
 from app.templating import templates
 
 router = APIRouter(prefix="/turmas")
@@ -44,7 +45,8 @@ def validar(db: Session, nome: str, ano: str, turno_id, curso_id, classe_id) -> 
 
 
 @router.get("")
-def listar(request: Request, db: Session = Depends(get_db), user=Depends(require_role(*TODOS))):
+def listar(request: Request, db: Annotated[Session, Depends(get_db)], 
+    user: Annotated[Utilizador, Depends(require_role(*TODOS))]):
     turmas = db.scalars(
         select(Turma).options(joinedload(Turma.turno), joinedload(Turma.curso), joinedload(Turma.classe))
         .order_by(Turma.ano_lectivo.desc(), Turma.nome)
@@ -54,15 +56,26 @@ def listar(request: Request, db: Session = Depends(get_db), user=Depends(require
 
 
 @router.get("/nova")
-def nova_form(request: Request, db: Session = Depends(get_db), user=Depends(require_role("admin"))):
+def nova_form(
+    request: Request, 
+    db: Annotated[Session, Depends(get_db)], 
+    user: Annotated[Utilizador, Depends(require_role("admin"))]
+):
     return templates.TemplateResponse(request, "turmas/form.html",
                                       {"titulo": "Nova turma", "valores": {}, "erros": {}, **opcoes(db)})
 
 
 @router.post("/nova")
-def nova(request: Request, nome: str = Form(""), ano_lectivo: str = Form(""), turno_id: str = Form(""),
-         curso_id: str = Form(""), classe_id: str = Form(""),
-         db: Session = Depends(get_db), user=Depends(require_role("admin"))):
+def nova(
+    request: Request, 
+    db: Annotated[Session, Depends(get_db)], 
+    user: Annotated[Utilizador, Depends(require_role("admin"))],
+    nome: Annotated[str, Form()] = "",
+    ano_lectivo: Annotated[str, Form()] = "",
+    turno_id: Annotated[str, Form()] = "",
+    curso_id: Annotated[str, Form()] = "",
+    classe_id: Annotated[str, Form()] = "",
+):
     ids = (como_int(turno_id), como_int(curso_id), como_int(classe_id))
     erros = validar(db, nome, ano_lectivo, *ids)
     if not erros and db.scalar(select(Turma).where(Turma.nome == nome.strip(), Turma.ano_lectivo == ano_lectivo.strip())):

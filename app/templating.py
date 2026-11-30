@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from fastapi.templating import Jinja2Templates
+
 from app.flash import pop_flash
 
 BASE_DIR = Path(__file__).resolve().parent

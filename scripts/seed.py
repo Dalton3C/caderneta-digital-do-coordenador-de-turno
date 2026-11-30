@@ -1,9 +1,8 @@
 from sqlalchemy import select
 
 from app.database import SessionLocal
-from app.models import Utilizador
+from app.models import Classe, Curso, Turma, Turno, Utilizador
 from app.security import hash_password
-from app.models import Classe, Curso, Turma, Turno
 
 # Dados FICTÍCIOS, só para desenvolvimento e demonstração local.
 SENHA_DEMO = "Demo#2026"
