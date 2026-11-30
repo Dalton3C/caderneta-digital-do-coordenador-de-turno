@@ -1,5 +1,8 @@
-from sqlalchemy import create_engine
+import sqlite3
+
+from sqlalchemy import create_engine, event
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
+from sqlalchemy.engine import Engine
 
 from app.config import settings
 
@@ -18,3 +21,10 @@ def get_db():
         yield db
     finally:
         db.close()
+
+@event.listens_for(Engine, "connect")
+def _activar_chaves_estrangeiras(dbapi_connection, _registo):
+    if isinstance(dbapi_connection, sqlite3.Connection):
+        cursor = dbapi_connection.cursor()
+        cursor.execute("PRAGMA foreign_keys=ON")
+        cursor.close()
