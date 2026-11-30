@@ -93,6 +93,7 @@ Automatizar para não esquecer: Quando abrires um PR, adiciona um simples Closes
 | ruff | Verificação de estilo e erros simples | Rodolf e Dalton | CI (`ruff check .`) |
 | GitHub Actions | Executar ruff e pytest em cada PR | Rodolf e Dalton | Separador Actions; PR #57 |
 | Tailwind CSS (CLI) | Compilar o CSS responsivo | Rodolf e Dalton | `app/static/css/app.css` |
+| Mermaid (nativo do GitHub) | Diagramas versionados como texto | Rodolf | `docs/uml` |
 
 ## Regras de uso da IA
 
