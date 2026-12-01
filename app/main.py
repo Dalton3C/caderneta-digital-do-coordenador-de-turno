@@ -54,7 +54,7 @@ def inicio(request: Request):
     user = request.session.get("user")
     return templates.TemplateResponse(
         request=request,
-        name="base.html",
+        name="index.html",
         context={"titulo": "Caderneta Digital", "user": user},
     )
 
