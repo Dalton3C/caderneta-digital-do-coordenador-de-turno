@@ -38,7 +38,7 @@ async def forbidden_handler(request: Request, exc: HTTPException):
     return templates.TemplateResponse(
         request=request,
         name="403.html",
-        context={"detail": exc.detail},
+        context={"titulo": "Acesso proibido", "detail": exc.detail},
         status_code=status.HTTP_403_FORBIDDEN,
     )
 
