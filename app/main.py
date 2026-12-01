@@ -1,11 +1,13 @@
 from pathlib import Path
+from typing import Annotated
 
-from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
+from fastapi import Depends, FastAPI, HTTPException, Request, status
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
 from app.config import settings
+from app.deps import require_role
 from app.routers import auth
 from app.templating import templates
 
@@ -13,16 +15,35 @@ BASE_DIR = Path(__file__).resolve().parent
 
 app = FastAPI(title="Caderneta Digital")
 
-# Ativa a sessão por cookie assinado
+# Middleware de Sessão
 app.add_middleware(SessionMiddleware, secret_key=settings.SECRET_KEY)
 
-# Ficheiros estáticos
+# Estáticos
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 
-# Registar rotas
+# Routers
 app.include_router(auth.router)
 
 
+# --- Tratamento de Erros de Permissão ---
+@app.exception_handler(status.HTTP_401_UNAUTHORIZED)
+async def unauthorized_handler(request: Request, exc: HTTPException):
+    """Redireciona para o login se tentar aceder a rota protegida sem sessão."""
+    return RedirectResponse(url="/login", status_code=status.HTTP_303_SEE_OTHER)
+
+
+@app.exception_handler(status.HTTP_403_FORBIDDEN)
+async def forbidden_handler(request: Request, exc: HTTPException):
+    """Renderiza a página 403.html caso não tenha o perfil exigido."""
+    return templates.TemplateResponse(
+        request=request,
+        name="403.html",
+        context={"detail": exc.detail},
+        status_code=status.HTTP_403_FORBIDDEN,
+    )
+
+
+# --- Rotas Base ---
 @app.get("/health")
 def health():
     return {"status": "ok"}
@@ -33,6 +54,21 @@ def inicio(request: Request):
     user = request.session.get("user")
     return templates.TemplateResponse(
         request=request,
-        name="index.html",
+        name="base.html",
         context={"titulo": "Caderneta Digital", "user": user},
+    )
+
+
+# Rota protegida exclusiva para Administradores
+# Criar a dependência fora da função (evita a chamada repetida)
+exigir_admin = require_role("admin")
+
+
+# Rota protegida exclusiva para Administradores
+@app.get("/admin/painel", response_class=HTMLResponse)
+def painel_admin(request: Request, user: Annotated[dict, Depends(exigir_admin)]):
+    return templates.TemplateResponse(
+        request=request,
+        name="base.html",
+        context={"titulo": f"Painel de Administração - Bem-vindo {user['nome']}"},
     )
