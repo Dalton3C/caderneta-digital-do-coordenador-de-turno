@@ -1,0 +1,26 @@
+{% macro campo(nome, rotulo, valor="", erro=None, tipo="text", ajuda=None) %}
+<div class="mb-4">
+  <label for="{{ nome }}" class="block font-medium">{{ rotulo }}</label>
+  {% if ajuda %}<p id="{{ nome }}-ajuda" class="text-sm text-slate-700">{{ ajuda }}</p>{% endif %}
+  <input id="{{ nome }}" name="{{ nome }}" type="{{ tipo }}" value="{{ valor }}" required
+         {% if erro %}aria-invalid="true"{% endif %}
+         aria-describedby="{% if ajuda %}{{ nome }}-ajuda {% endif %}{% if erro %}{{ nome }}-erro{% endif %}"
+         class="mt-1 w-full rounded border border-slate-500 p-2 focus-visible:outline focus-visible:outline-2">
+  {% if erro %}<p id="{{ nome }}-erro" class="mt-1 text-red-800">{{ erro }}</p>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro selecao(nome, rotulo, opcoes, escolhido=None, erro=None) %}
+<div class="mb-4">
+  <label for="{{ nome }}" class="block font-medium">{{ rotulo }}</label>
+  <select id="{{ nome }}" name="{{ nome }}" required {% if erro %}aria-invalid="true"{% endif %}
+          {% if erro %}aria-describedby="{{ nome }}-erro"{% endif %}
+          class="mt-1 w-full rounded border border-slate-500 p-2">
+    <option value="">Escolha uma opção</option>
+    {% for id, texto in opcoes %}
+      <option value="{{ id }}" {{ "selected" if escolhido == id }}>{{ texto }}</option>
+    {% endfor %}
+  </select>
+  {% if erro %}<p id="{{ nome }}-erro" class="mt-1 text-red-800">{{ erro }}</p>{% endif %}
+</div>
+{% endmacro %}

@@ -110,3 +110,35 @@ Se o projeto crescesse para **múltiplas aplicações** ou precisasse de **login
 - Passlib. *Password hashing* (consultado a 25/11/2026). https://passlib.readthedocs.io/en/stable/
 - Supabase Auth (consultado a 25/11/2026). https://supabase.com/docs/guides/auth
 - Comparação entre auth gerida e auth própria (consultado a 25/11/2026). https://devnik.dev/blog/supabase-vs-custom-auth
+
+## ADR-004: Modelação da estrutura académica (Turnos, Cursos, Classes e Turmas)
+
+**Estado:** Aceite · **Data:** 30/11/2026 · **Responsável:** Rodolf
+
+### Contexto
+O coordenador de turno pediu a gestão de «turnos, cursos, classes e turmas». A direção também necessita de relatórios que cruzem estes dados (ex.: resumos de ocorrências por turma). Como estes dados são estruturais e serão referenciados frequentemente noutras partes da aplicação (alunos, ocorrências), a sua modelação afeta diretamente a integridade dos dados e o esforço para gerar relatórios.
+
+### Opções e comparação
+| Critério | Normalizada (4 tabelas: Turno, Curso, Classe, Turma) | Desnormalizada (campos de texto na tabela Turma) |
+|---|---|---|
+| **Consistência dos dados** | **Alta** (chaves estrangeiras impedem grafias erradas como "Manha" em vez de "Manhã") | **Baixa** (erros ortográficos criam categorias falsas nos relatórios) |
+| **Relatórios (agrupamentos)** | **Fácil** (um `JOIN` simples e agrupamento por ID) | **Difícil** (exige limpeza e padronização do texto no código Python) |
+| **Esforço de implementação** | **Moderado** (criar 4 modelos, migrações e relacionamentos) | **Baixo** (criar apenas 1 modelo com campos de texto) |
+| **Gestão (páginas de admin)** | **Moderado** (exige seed ou páginas para gerir os catálogos) | **Nenhum** (o utilizador escreve o texto livremente no formulário da turma) |
+
+### Decisão
+**Modelo Normalizado (Opção A).**
+A decisão baseia-se em duas razões principais:
+1. **Integridade e relatórios:** A necessidade de a direção gerar resumos exige que os dados sejam agrupáveis. Se o utilizador escrever "10.ª" num sítio e "10" noutro, os relatórios de ocorrências por classe ficam partidos. As chaves estrangeiras garantem que todos os registos usam exatamente a mesma referência.
+2. **Alinhamento com o ADR-001:** A escolha de uma base de dados relacional (PostgreSQL/SQLite via SQLAlchemy) foi feita precisamente para tirar partido de relações fortes. Ignorar isso e usar texto livre iria contra a decisão arquitetural principal do projeto.
+
+### Consequências
+- **Ganhamos:** Dados limpos e prontos para relatórios; formulários mais simples para o utilizador (escolhe numa lista em vez de escrever); possibilidade de renomear um curso num só sítio.
+- **Aceitamos:** A complexidade acrescida de criar as tabelas de catálogo e ter de as preencher (via `seed.py` ou interface de administração) antes de se poder criar uma turma.
+
+### Quando reconsiderar
+Se a escola tivesse uma estrutura completamente informal e volátil onde as turmas não seguissem um padrão fixo de turno/curso/classe, ou se nunca fossem necessários relatórios cruzados, a opção de texto livre (Opção B) seria aceitável para poupar tempo. Não é o caso deste domínio.
+
+### Fontes
+- SQLAlchemy. *Basic Relationship Patterns* (consultado a 30/11/2026). https://docs.sqlalchemy.org/en/20/orm/basic_relationships.html
+- Enunciado do Lab02. *Caderneta Digital do Coordenador de Turno* (páginas 5 e 6).

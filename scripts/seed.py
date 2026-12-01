@@ -1,7 +1,7 @@
 from sqlalchemy import select
 
 from app.database import SessionLocal
-from app.models import Utilizador
+from app.models import Classe, Curso, Turma, Turno, Utilizador
 from app.security import hash_password
 
 # Dados FICTÍCIOS, só para desenvolvimento e demonstração local.
@@ -12,6 +12,30 @@ UTILIZADORES = [
     ("Professor Demo", "professor@caderneta.example", "professor"),
 ]
 
+TURNOS = ["Manhã", "Tarde", "Noite"]
+CLASSES = ["10.ª", "11.ª", "12.ª", "13.ª"]
+CURSOS = ["Informática", "Electricidade", "Mecânica", "Construção Civil"]
+TURMAS = [("INF10A", "2026/2027", "Manhã", "Informática", "10.ª"),
+          ("INF11A", "2026/2027", "Tarde", "Informática", "11.ª"),
+          ("ELE10A", "2026/2027", "Manhã", "Electricidade", "10.ª")]
+
+def obter_ou_criar(db, modelo, campo, valor):
+    obj = db.scalar(select(modelo).where(getattr(modelo, campo) == valor))
+    if obj is None:
+        obj = modelo(**{campo: valor})
+        db.add(obj)
+        db.flush()
+    return obj
+
+
+def semear_estrutura(db):
+    turnos = {n: obter_ou_criar(db, Turno, "nome", n) for n in TURNOS}
+    classes = {n: obter_ou_criar(db, Classe, "designacao", n) for n in CLASSES}
+    cursos = {n: obter_ou_criar(db, Curso, "nome", n) for n in CURSOS}
+    for nome, ano, turno, curso, classe in TURMAS:
+        if not db.scalar(select(Turma).where(Turma.nome == nome, Turma.ano_lectivo == ano)):
+            db.add(Turma(nome=nome, ano_lectivo=ano, turno=turnos[turno], curso=cursos[curso], classe=classes[classe]))
+
 
 def main() -> None:
     with SessionLocal() as db:
@@ -20,6 +44,7 @@ def main() -> None:
                 continue
             db.add(Utilizador(nome=nome, email=email, perfil=perfil,
                               password_hash=hash_password(SENHA_DEMO)))
+        semear_estrutura(db)
         db.commit()
         print(f"Utilizadores na base de dados: {len(db.scalars(select(Utilizador)).all())}")
 
