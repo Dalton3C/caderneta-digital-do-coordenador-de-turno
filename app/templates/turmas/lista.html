@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Turmas - Caderneta Digital{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold">Turmas</h1>
+    {% if user.role == 'admin' %}
+    <a href="/turmas/nova" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        Nova Turma
+    </a>
+    {% endif %}
+</div>
+
+<div class="bg-white rounded-lg shadow overflow-hidden">
+    <table class="w-full text-left border-collapse">
+        <caption class="sr-only">Lista de turmas registadas</caption>
+        <thead class="bg-gray-100 border-b">
+            <tr>
+                <th scope="col" class="p-4 font-semibold">Turma</th>
+                <th scope="col" class="p-4 font-semibold">Ano Letivo</th>
+                <th scope="col" class="p-4 font-semibold">Turno</th>
+                <th scope="col" class="p-4 font-semibold">Curso</th>
+                <th scope="col" class="p-4 font-semibold">Classe</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for turma in turmas %}
+            <tr class="border-b hover:bg-gray-50">
+                <td class="p-4 font-medium">{{ turma.nome }}</td>
+                <td class="p-4">{{ turma.ano_lectivo }}</td>
+                <td class="p-4">{{ turma.turno.nome }}</td>
+                <td class="p-4">{{ turma.curso.nome }}</td>
+                <td class="p-4">{{ turma.classe.designacao }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="p-4 text-center text-gray-500">Nenhuma turma registada.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
