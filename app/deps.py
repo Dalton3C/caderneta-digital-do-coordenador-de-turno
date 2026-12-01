@@ -1,33 +1,34 @@
-from typing import Annotated
+from collections.abc import Callable
 
-from fastapi import Depends, HTTPException, Request, status
-from sqlalchemy.orm import Session
-
-from app.database import get_db
-from app.models import Utilizador
+from fastapi import HTTPException, Request, status
 
 
-# 1. Adiciona o Annotated no get_db
-def get_current_user(
-    request: Request,
-    db: Annotated[Session, Depends(get_db)],
-) -> Utilizador:
-    user_id = request.session.get("user", {}).get("id")
-    if not user_id:
-        raise HTTPException(status_code=status.HTTP_303_SEE_OTHER, headers={"Location": "/login"})
-    user = db.get(Utilizador, user_id)
-    if not user or not user.activo:
-        request.session.clear()
-        raise HTTPException(status_code=status.HTTP_303_SEE_OTHER, headers={"Location": "/login"})
-    return user
+def get_current_user(request: Request) -> dict | None:
+    """Recupera o utilizador autenticado da sessão (cookie assinado)."""
+    return request.session.get("user")
 
-# 2. Adiciona o Annotated no require_role
-def require_role(*perfis: str):
-    def verificar(user: Annotated[Utilizador, Depends(get_current_user)]) -> Utilizador:
-        if user.perfil not in perfis:
+
+def require_role(*allowed_roles: str) -> Callable:
+    """Verifica se o utilizador está autenticado e se pertence a um dos perfis autorizados."""
+
+    def role_checker(request: Request) -> dict:
+        user = get_current_user(request)
+
+        # 1. Se não tiver sessão iniciada -> 401 (Não autenticado)
+        if not user:
             raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN, 
-                detail="Não tem permissão para aceder a esta página."
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Sessão não iniciada. Por favor, inicie sessão.",
             )
+
+        # 2. Se o perfil não estiver na lista permitida -> 403 (Proibido)
+        user_role = user.get("perfil") or user.get("role")
+        if user_role not in allowed_roles:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Não tem permissão para aceder a este recurso.",
+            )
+
         return user
-    return verificar
+
+    return role_checker

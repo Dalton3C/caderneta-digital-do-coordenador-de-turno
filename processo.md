@@ -49,7 +49,9 @@ Estes são os quatro valores do Manifesto Ágil e o que o nosso grupo decide faz
 Centralizar a gestão do coordenador de turno numa única aplicação web, eliminando a dispersão por cadernos e folhas de cálculo. A aplicação deve permitir registar ocorrências disciplinares complexas (com múltiplos alunos e testemunhas), acompanhar as medidas aplicadas e consultar o histórico dos alunos de forma rápida, segura e acessível.
 
 **Objectivo da Sprint 1 (Sprint Goal):**
-Estabelecer a fundação do projecto: configurar o repositório, o quadro Kanban e o processo Scrum, tomar as decisões técnicas estruturantes (ADR) e preparar o esqueleto da aplicação, garantindo que a equipa domina o fluxo de trabalho (issues, ramos, PRs e reviews).
+Ter o repositório, o quadro e o acordo de processo (`processo.md`) operacionais, os requisitos
+iniciais e o modelo de dados definidos, e uma aplicação FastAPI a correr localmente com login
+funcional ligado à base de dados escolhida.
 
 **Definição de Pronto (Definition of Done - DoD):**
 Um item do Sprint Backlog só é considerado "Pronto" (e conta como Incremento) quando:
@@ -59,6 +61,9 @@ Um item do Sprint Backlog só é considerado "Pronto" (e conta como Incremento) 
 4. Passa nos testes (quando aplicável) e não quebra funcionalidades anteriores.
 5. Os dados de teste usados são fictícios (em conformidade com a Lei n.º 22/11).
 6. A documentação associada (README, `processo.md` ou ficheiros da sprint) foi actualizada.
+7. CI verde.
+8. Um PR por issue (só os ficheiros da issue).
+9. A página alterada foi aberta no browser, com o teclado e a 360 px.
 
 **Porque cada artefacto tem um compromisso associado? (Baseado no Scrum Guide 2020)**
 O Scrum Guide estabelece que cada artefacto contém um compromisso que lhe dá foco e valor:
@@ -71,19 +76,25 @@ Se um item não cumprir a DoD, **não é apresentado na Sprint Review** como par
 
 ## Regras do quadro
 
-(Actividade 5 — Sprint 2)
-
-## Como combinamos o Scrum e o Kanban
-
 Para organizarmos o nosso dia a dia, usamos o GitHub Projects. O objetivo é simples: manter o trabalho a fluir sem nos atropelarmos.
 
 O nosso quadro funciona de forma muito direta: o que está pronto a arrancar fica em Ready, o que estamos a desenvolver passa para In Progress, os Pull Requests à espera de revisão vão para In Review e, assim que o código estiver aceite e integrado (merged), passa a Done.
 
-Para garantirmos foco e qualidade, temos algumas regras de ouro:
+**As 3 práticas do Kanban aplicadas ao nosso quadro:**
+1. **Visualizar o fluxo:** As colunas representam os estados reais do nosso trabalho.
+2. **Limitar o WIP:** O quadro tem limites configurados (máx. 3 em In Progress; máx. 2 em In Review).
+3. **Gerir o fluxo:** A regra "Ajudar os colegas vem primeiro" garante que os PRs não ficam parados à espera de revisão.
 
-Menos é mais: Não queremos tarefas infinitas abertas ao mesmo tempo. A equipa só deve ter até 3 coisas em desenvolvimento em simultâneo (no máximo duas por pessoa) e apenas 2 Pull Requests a aguardar revisão.
-Ajudar os colegas vem primeiro: Antes de puxares uma tarefa nova, vê se há algum PR pendente. A nossa prioridade é 'acabar o que começámos', por isso tentamos sempre rever o código dos colegas no próprio dia.
-Automatizar para não esquecer: Quando abrires um PR, adiciona um simples Closes #n na descrição. Assim, quando o código for aprovado, a tarefa fecha-se sozinha no quadro."
+Para garantirmos foco e qualidade, temos algumas regras de ouro:
+*   **Menos é mais:** Não queremos tarefas infinitas abertas ao mesmo tempo. A equipa só deve ter até 3 coisas em desenvolvimento em simultâneo (no máximo duas por pessoa) e apenas 2 Pull Requests a aguardar revisão.
+*   **Ajudar os colegas vem primeiro:** Antes de puxares uma tarefa nova, vê se há algum PR pendente. A nossa prioridade é 'acabar o que começámos', por isso tentamos sempre rever o código dos colegas no próprio dia.
+*   **Automatizar para não esquecer:** Quando abrires um PR, adiciona um simples `Closes #n` na descrição. Assim, quando o código for aprovado, a tarefa fecha-se sozinha no quadro.
+
+*Fonte: Kanban Guide (2020).*
+
+## Como combinamos o Scrum e o Kanban
+
+*(Actividade 7 — Sprint 2)*
 
 ## Ferramentas
 
@@ -93,6 +104,7 @@ Automatizar para não esquecer: Quando abrires um PR, adiciona um simples Closes
 | ruff | Verificação de estilo e erros simples | Rodolf e Dalton | CI (`ruff check .`) |
 | GitHub Actions | Executar ruff e pytest em cada PR | Rodolf e Dalton | Separador Actions; PR #57 |
 | Tailwind CSS (CLI) | Compilar o CSS responsivo | Rodolf e Dalton | `app/static/css/app.css` |
+| Mermaid (nativo do GitHub) | Diagramas versionados como texto | Rodolf | `docs/uml` |
 
 ## Regras de uso da IA
 
