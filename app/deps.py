@@ -22,7 +22,7 @@ def require_role(*allowed_roles: str) -> Callable:
             )
 
         # 2. Se o perfil não estiver na lista permitida -> 403 (Proibido)
-        user_role = user.get("role")
+        user_role = user.get("perfil") or user.get("role")
         if user_role not in allowed_roles:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,

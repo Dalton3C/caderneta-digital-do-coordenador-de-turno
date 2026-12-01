@@ -34,11 +34,10 @@ async def unauthorized_handler(request: Request, exc: HTTPException):
 
 @app.exception_handler(status.HTTP_403_FORBIDDEN)
 async def forbidden_handler(request: Request, exc: HTTPException):
-    """Renderiza a página 403.html caso não tenha o perfil exigido."""
     return templates.TemplateResponse(
         request=request,
         name="403.html",
-        context={"titulo": "Acesso proibido", "detail": exc.detail},
+        context={"titulo": "Acesso Proibido", "detail": exc.detail},  
         status_code=status.HTTP_403_FORBIDDEN,
     )
 
@@ -54,10 +53,9 @@ def inicio(request: Request):
     user = request.session.get("user")
     return templates.TemplateResponse(
         request=request,
-        name="index.html",
+        name="index.html",  # <--- ALTERA AQUI PARA index.html
         context={"titulo": "Caderneta Digital", "user": user},
     )
-
 
 # Rota protegida exclusiva para Administradores
 # Criar a dependência fora da função (evita a chamada repetida)
@@ -70,5 +68,5 @@ def painel_admin(request: Request, user: Annotated[dict, Depends(exigir_admin)])
     return templates.TemplateResponse(
         request=request,
         name="base.html",
-        context={"titulo": f"Painel de Administração - Bem-vindo {user['nome']}"},
+        context={"titulo": f"Painel de Administração - Bem-vindo {user.get('nome', '')}"},
     )
