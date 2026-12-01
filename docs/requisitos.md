@@ -15,7 +15,7 @@ Com base nos pedidos e nos cenários do enunciado (ex.: o professor que testemun
 | ID | Descrição (mapeada aos pedidos do cliente) | Prioridade |
 |---|---|---|
 | RF01 | O sistema deve permitir a autenticação por palavra-passe e acesso restrito por perfil. | [1] |
-| RF02 | O Coordenador deve poder gerir turmas e alunos. | [1] |
+| RF02 | O Administrador gere a estrutura académica (turnos, cursos, classes e turmas) e o Coordenador gere os alunos. | [1] |
 | RF03 | O sistema deve permitir o registo de ocorrências escolares. | [1] |
 | RF04 | O sistema deve permitir associar vários alunos a uma única ocorrência. | [1] |
 | RF05 | O Coordenador deve poder registar as medidas aplicadas e acompanhar o seu cumprimento. | [1] |
@@ -44,9 +44,9 @@ Para gerir o âmbito do projecto (20 dias reais), alguns pedidos do coordenador 
 *   **Adiados para Sprints futuras:** Encarregados de educação, reuniões e relatórios. O grupo vai ordená-los e desenvolvê-los se houver tempo.
 *   **Simplificados/Rejeitados:** O pedido de "enviar notificações e lembretes" (ex: SMS ou e-mail externo) foi simplificado para **alertas internos no sistema** (dashboard), evitando custos com APIs de terceiros e focando no que é demonstrável localmente.
 
-## 5. Histórias de Utilizador (Exemplos para o Sprint Backlog)
+## 5. Histórias de Utilizador (produto mínimo)
 
-### US01: Autenticação de Utilizadores (Módulo 1)
+### US01: Autenticação de Utilizadores (Módulo 1, issue #53)
 **Como** Coordenador de Turno ou Administrador,
 **quero** fazer login com as minhas credenciais (email e palavra-passe),
 **para** aceder ao sistema de forma segura e ver apenas as funcionalidades do meu perfil.
@@ -59,13 +59,13 @@ Para gerir o âmbito do projecto (20 dias reais), alguns pedidos do coordenador 
 - [ ] Se um utilizador tentar aceder a uma página sem estar autenticado, é redirecionado para o login.
 - [ ] O sistema deve permitir fazer logout.
 
-### US02: Gestão de Turmas e Alunos (Módulo 2)
+### US02: Gestão de Turmas e Alunos (Módulo 2, issue #54)
 **Como** Coordenador de Turno,
 **quero** registar e consultar turmas e os seus respetivos alunos,
 **para** organizar a população escolar e preparar o registo de futuras ocorrências.
 
 **Critérios de Aceitação:**
-- [ ] O Coordenador deve poder criar, editar e listar turmas (com nome, ano, turno/curso).
+- [ ] O Administrador deve poder criar, editar e listar turmas (nome, ano lectivo, turno, curso e classe); o Coordenador e o Professor consultam-nas.
 - [ ] O Coordenador deve poder registar um aluno (nome, número de processo, data de nascimento) e associá-lo a uma turma.
 - [ ] A aplicação deve validar se o número de processo do aluno já existe (não permitir duplicados).
 - [ ] Deve ser possível consultar a lista de todos os alunos de uma determinada turma.
@@ -96,14 +96,14 @@ Para gerir o âmbito do projecto (20 dias reais), alguns pedidos do coordenador 
 - [ ] Lista os contactos e reuniões com os encarregados de educação.
 - [ ] A página é acessível apenas a utilizadores autenticados (admin/coordenador).
 
-## 2. Justificação da Ordem do Backlog
+## 6. Justificação da Ordem do Backlog
 
 A ordem do Product Backlog foi definida com base em **dependências técnicas** (o que precisa de existir primeiro) e no **valor para o cliente** (o que desbloqueia o trabalho do coordenador mais depressa):
 
-1.  **Autenticação (#11) e Estrutura Académica (#21):** São a fundação. Não há ocorrências se não houver alunos e turmas, e não há segurança sem login.
+1.  **Autenticação (#11), controlo de acesso por perfil (#19) e estrutura académica (#21):** São a fundação. Não há ocorrências se não houver alunos e turmas, e não há segurança sem login.
 2.  **Gestão de Alunos (#22):** É o pré-requisito direto para as ocorrências.
 3.  **Ocorrências (#26):** É o *core* da aplicação (Módulo 3). Sem isto, o coordenador não consegue fazer o seu trabalho principal.
 4.  **Medidas (#29):** Depende intrinsecamente da ocorrência (Módulo 4). O valor da ocorrência só é completo quando se regista a consequência.
-5.  **Histórico (#31):** Depende de todas as anteriores (Módulo 5). Só faz sentido consultar o histórico quando já existem ocorrências e medidas registadas.
+5.  **Histórico (#34):** Depende de todas as anteriores (Módulo 5). Só faz sentido consultar o histórico quando já existem ocorrências e medidas registadas.
 6.  **Encarregados e Reuniões:** Foram colocados mais abaixo porque, embora importantes, o sistema consegue registar incidentes sem eles (ficam para a Sprint 4).
 7.  **Relatórios:** Ficam para o fim, pois requerem que todos os dados anteriores já estejam limpos e consistentes na base de dados.

@@ -37,8 +37,8 @@ Autenticação por palavra-passe com acesso por perfil a funcionar, estrutura ac
 - **Dalton:** Fiz – Issue #11 (Login e logout), correção da rota para POST e revisão do PR #66 e do fix do layout. Vou fazer – Amanhã começo a issue #19 (require_role) e o #7 (Modelo de dados). Impedimentos – Nenhum. WIP: 0.
 
 ### Dia 3 (30/11)
-- **Rodolf:** Fiz – Testes do login e `conftest.py` partilhado, correção do `auth.py` (PR fundido). Conclusão do Diagrama de Casos de Uso (#14, PR #73). Arranque da Estrutura Académica (#21, Draft PR #72). **Apoio à equipa: concluí o Modelo de Dados v1 (#7, PR #74)**. Revisão do PR do Dalton. Vou fazer – Aguardar o #19 para fechar o #21; avançar para as Histórias dos módulos 3 a 5 (#13). Impedimentos – O #21 está bloqueado à espera do #19. WIP: 3.
-- **Dalton:** Fiz – Arranque do #19 (Controlo de acesso). Revisão do PR #73 (Casos de uso) com 2 comentários de linha. Vou fazer – Terminar o #19. Impedimentos – Nenhum. WIP: 2.
+- **Rodolf:** Fiz – Testes do login e `conftest.py` partilhado, correção do `auth.py` (PR fundido). Conclusão do Diagrama de Casos de Uso (#14, PR #73). Arranque da Estrutura Académica (#21, Draft PR #72). **Apoio à equipa: concluí o Modelo de Dados v1 (#7, PR #74)**. Sem revisões de PRs neste dia. Vou fazer – Aguardar o #19 para fechar o #21; avançar para as Histórias dos módulos 3 a 5 (#13). Impedimentos – O #21 está bloqueado à espera do #19. WIP: 3.
+- **Dalton:** Fiz – Revisão do PR #73 (Casos de uso) com 2 comentários de linha. Vou fazer – Arranque do #19 (Controlo de acesso). Impedimentos – Nenhum. WIP: 1.
 
 > **Nota de Transparência:** A issue #11 (Login) foi movida para *Done* no quadro a 29/11 por ação do workflow automático. No entanto, não tinha testes e a implementação ainda estava a usar dados falsos (`MOCK_USERS`). A Definição de Pronto (DoD) só ficou verdadeiramente cumprida a 30/11, após o merge do PR de testes, que adicionou a cobertura e a ligação à base de dados.
 

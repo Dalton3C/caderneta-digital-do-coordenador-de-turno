@@ -10,7 +10,6 @@ erDiagram
     CURSO ||--o{ TURMA : "tem"
     CLASSE ||--o{ TURMA : "tem"
     TURMA ||--o{ ALUNO : "inclui"
-    TURNO |o--o{ UTILIZADOR : "coordenado por (planeado)"
     UTILIZADOR ||--o{ OCORRENCIA : "regista"
     OCORRENCIA ||--|{ OCORRENCIA_ALUNO : "envolve"
     ALUNO ||--o{ OCORRENCIA_ALUNO : "participa"
@@ -36,7 +35,6 @@ erDiagram
         string perfil "admin, coordenador ou professor"
         boolean activo
         datetime criado_em
-        int turno_id FK "planeado"
     }
     TURNO {
         int id PK
@@ -161,7 +159,6 @@ erDiagram
 | utilizador | perfil | texto (20) | CHECK | `admin`, `coordenador`, `professor` |
 | utilizador | activo | booleano | por defeito verdadeiro | desactivar em vez de apagar |
 | utilizador | criado_em | data e hora | por defeito agora | |
-| utilizador | turno_id | inteiro | FK → turno, opcional | planeado (#31) |
 | turno | id, nome | inteiro, texto (40) | PK; nome único | Manhã, Tarde, Noite |
 | curso | id, nome | inteiro, texto (120) | PK; nome único | |
 | classe | id, designacao | inteiro, texto (20) | PK; designação única | 10.ª a 13.ª |
@@ -237,15 +234,11 @@ stateDiagram-v2
     state "Não cumprida" as NaoCumprida
     [*] --> Pendente
     Pendente --> EmCumprimento : iniciar
-    Pendente --> Cancelada : anular
     EmCumprimento --> Cumprida : confirmar cumprimento
     EmCumprimento --> NaoCumprida : prazo ultrapassado
     NaoCumprida --> EmCumprimento : reabrir
     Cumprida --> [*]
-    Cancelada --> [*]
 ```
-
-Se acrescentares o estado `cancelada`, o `CHECK` da coluna `medida.estado` também o tem de aceitar. A tabela acima ainda não o inclui, e tens de decidir: ou o aceitas nos dois sítios ou apagas-o do diagrama.
 
 ```mermaid
 stateDiagram-v2
@@ -338,3 +331,9 @@ classDiagram
     Encarregado "1" --> "*" Contacto : é contactado em
     Aluno "1" --> "*" Reuniao : é tema de
 ```
+
+## Alterações previstas
+| Alteração | Issue | Sprint |
+|---|---|---|
+| `utilizador.turno_id` (o coordenador só vê o seu turno) | #31 | 3 |
+| Valores definitivos de `tipo` de ocorrência e de medida (a validar com o coordenador) | #26, #29 | 3 |
