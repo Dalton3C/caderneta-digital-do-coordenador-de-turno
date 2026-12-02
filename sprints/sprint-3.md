@@ -56,8 +56,8 @@ O Coordenador gere alunos de forma segura (com protecção CSRF), regista ocorr�
 ## Daily
 
 ### Dia 1 (2/12)
-- **Rodolf:** Fiz — planeamento da sprint (PR #85); #22 implementado localmente, a rever antes do push. Vou fazer — abrir o PR do #22; o #28 só depois do #26. Impedimentos — nenhum. WIP: 0.
-- **Dalton:** Fiz — #24 Protecção CSRF (PR #84, fundido). Vou fazer — #26 (a migração só depois do #22 na `main`). Impedimentos — nenhum. WIP: 0
+- **Rodolf:** Fiz — planeamento da sprint (PR #85); #22 Alunos implementado, revisto e enviado (PR #86). Vou fazer — iniciar a issue #15 (Act. 6) enquanto o Dalton avança no #26. Impedimentos — Nenhum (o erro de conversão de data no SQLite foi resolvido). WIP: 1 em curso + 1 em revisão. Ponto de situação (12:00): CSRF e Alunos prontos para integração.
+- **Dalton:** Fiz — #24 Protecção CSRF (PR #84, fundido). Vou fazer — #26 (a migração só depois do #22 na `main`). Impedimentos — Nenhum. WIP: 1 em curso.
 
 ### Dia 2 (3/12)
 
