@@ -1,6 +1,6 @@
 # Sprint 3 (2–5 Dez 2026; semanas simuladas 5–6)
 
-> **Nota de ordem.** O planeamento foi decidido a 2/12 (manhã), mas o PR do planeamento (#[__]) só foi aberto às [hora] de 2/12, depois de o Dalton ter fundido o PR do #24 (#84, 21:35): o Rodolf não o tinha empurrado antes de começar o #22.
+> **Nota de ordem.** O planeamento foi decidido a 2/12 (manhã), mas o PR do planeamento (#85) só foi aberto às 22:32 de 2/12, depois de o Dalton ter fundido o PR do #24 (#84, 21:35): o Rodolf não o tinha empurrado antes de começar o #22.
 
 ## Sprint Goal
 O Coordenador gere alunos de forma segura (com protecção CSRF), regista ocorrências com vários alunos, consulta-as numa lista com detalhe e regista as medidas aplicadas; se houver folga, acompanha o seu cumprimento.
@@ -56,7 +56,7 @@ O Coordenador gere alunos de forma segura (com protecção CSRF), regista ocorr�
 ## Daily
 
 ### Dia 1 (2/12)
-- **Rodolf:** Fiz — planeamento da sprint (PR #[__]); #22 implementado localmente, a rever antes do push. Vou fazer — abrir o PR do #22; o #28 só depois do #26. Impedimentos — nenhum. WIP: 0.
+- **Rodolf:** Fiz — planeamento da sprint (PR #85); #22 implementado localmente, a rever antes do push. Vou fazer — abrir o PR do #22; o #28 só depois do #26. Impedimentos — nenhum. WIP: 0.
 - **Dalton:** Fiz — #24 Protecção CSRF (PR #84, fundido). Vou fazer — #26 (a migração só depois do #22 na `main`). Impedimentos — nenhum. WIP: 0
 
 ### Dia 2 (3/12)
