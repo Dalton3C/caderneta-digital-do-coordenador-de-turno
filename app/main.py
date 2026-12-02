@@ -8,6 +8,7 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from app.config import settings
 from app.deps import require_role
+from app.middleware.csrf import CSRFMiddleware
 from app.routers import auth, estrutura
 from app.templating import templates
 
@@ -16,8 +17,8 @@ BASE_DIR = Path(__file__).resolve().parent
 app = FastAPI(title="Caderneta Digital")
 
 # Middleware de Sessão
+app.add_middleware(CSRFMiddleware)
 app.add_middleware(SessionMiddleware, secret_key=settings.SECRET_KEY)
-
 # Estáticos
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 
