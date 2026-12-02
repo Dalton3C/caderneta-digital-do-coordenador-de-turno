@@ -13,6 +13,7 @@
 </div>
 
 <form method="get" action="/alunos" class="mb-4 flex gap-2">
+	<input type="hidden" name="csrf_token" value="{{ request.session.get('csrf_token', '') }}">
     <input type="text" name="q" value="{{ q }}" placeholder="Pesquisar por nome ou processo..." class="flex-1 px-3 py-2 border rounded-md">
     <button type="submit" class="bg-gray-200 px-4 py-2 rounded-md hover:bg-gray-300">Pesquisar</button>
 </form>
