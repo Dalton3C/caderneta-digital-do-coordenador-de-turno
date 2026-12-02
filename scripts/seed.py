@@ -37,6 +37,7 @@ def semear_estrutura(db):
     for nome, ano, turno, curso, classe in TURMAS:
         if not db.scalar(select(Turma).where(Turma.nome == nome, Turma.ano_lectivo == ano)):
             db.add(Turma(nome=nome, ano_lectivo=ano, turno=turnos[turno], curso=cursos[curso], classe=classes[classe]))
+    db.flush()
 
 def semear_alunos(db):
     # Procura a primeira turma criada (ex: INF10A)
