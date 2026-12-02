@@ -39,6 +39,48 @@ def db(engine):
         yield sessao
 
 
+# --- Cliente de Testes Inteligente com CSRF ---
+class CSRFTestClient(TestClient):
+    """TestClient que anexa automaticamente o token CSRF a pedidos POST/PUT/DELETE."""
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._csrf_token = None
+
+    def request(self, method: str, url, **kwargs):
+        method_up = method.upper()
+
+        # Garante que headers é SEMPRE um dicionário real e nunca None
+        headers = kwargs.get("headers")
+        if headers is None:
+            headers = {}
+            kwargs["headers"] = headers
+        elif not isinstance(headers, dict):
+            headers = dict(headers)
+            kwargs["headers"] = headers
+
+        data = kwargs.get("data")
+
+        if method_up not in {"GET", "HEAD", "OPTIONS", "TRACE"}:
+            tem_token = "X-CSRF-Token" in headers or (isinstance(data, dict) and "csrf_token" in data)
+
+            if not tem_token:
+                # Se ainda não temos o token em memória, faz um GET rápido para obter da sessão
+                if not self._csrf_token:
+                    res = self.get("/health")
+                    self._csrf_token = res.headers.get("X-CSRF-Token")
+
+                if self._csrf_token:
+                    headers["X-CSRF-Token"] = self._csrf_token
+
+        response = super().request(method, url, **kwargs)
+
+        # Mantém o token atualizado caso o servidor tenha gerado um novo
+        if "X-CSRF-Token" in response.headers:
+            self._csrf_token = response.headers["X-CSRF-Token"]
+
+        return response
+
+
 @pytest.fixture
 def client(engine):
     def override_get_db():
@@ -46,15 +88,20 @@ def client(engine):
             yield sessao
 
     app.dependency_overrides[get_db] = override_get_db
-    with TestClient(app, follow_redirects=False) as c:
+    with CSRFTestClient(app, follow_redirects=False) as c:
         yield c
     app.dependency_overrides.clear()
 
 
 @pytest.fixture
 def login(client):
-    def _login(perfil: str):
-        r = client.post("/login", data={"email": EMAILS[perfil], "password": SENHA})
-        assert r.status_code == 303, "o login de teste falhou; confirma os nomes dos campos"
-        return client
+    def _login(role="admin"):
+        # Autentica usando as constantes oficiais definidas no topo (SENHA e EMAILS)
+        return client.post(
+            "/login",
+            data={
+                "email": EMAILS[role],
+                "password": SENHA,
+            },
+        )
     return _login

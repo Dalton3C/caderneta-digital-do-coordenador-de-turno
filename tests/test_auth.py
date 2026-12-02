@@ -10,7 +10,9 @@ def test_login_valido_redirecciona_e_cria_sessao(client):
 def test_palavra_passe_errada_nao_cria_sessao(client):
     r = client.post("/login", data={"email": EMAILS["coordenador"], "password": "errada"})
     assert r.status_code == 401
-    assert "session" not in client.cookies
+    # Com o CSRF ativo, o cookie de sessão guarda o token CSRF anónimo.
+    # Provamos que o utilizador NÃO ficou autenticado tentando aceder a uma rota protegida:
+    assert client.get("/admin/painel").status_code == 303
 
 
 def test_email_inexistente_tem_a_mesma_resposta(client):
