@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Ocorrências - Caderneta Digital{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold">Ocorrências</h1>
+    <a href="/ocorrencias/nova" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        Nova Ocorrência
+    </a>
+</div>
+
+<form method="get" action="/ocorrencias" class="mb-4 flex gap-2 flex-wrap bg-white p-4 rounded shadow">
+    <input type="text" name="q" value="{{ q }}" placeholder="Pesquisar por local ou descrição..." class="flex-1 px-3 py-2 border rounded-md min-w-[200px]">
+    
+    <select name="gravidade" class="px-3 py-2 border rounded-md">
+        <option value="">Todas as gravidades</option>
+        <option value="leve" {% if gravidade == 'leve' %}selected{% endif %}>Leve</option>
+        <option value="grave" {% if gravidade == 'grave' %}selected{% endif %}>Grave</option>
+        <option value="muito_grave" {% if gravidade == 'muito_grave' %}selected{% endif %}>Muito Grave</option>
+    </select>
+
+    <button type="submit" class="bg-gray-200 px-4 py-2 rounded-md hover:bg-gray-300">Filtrar</button>
+</form>
+
+<div class="bg-white rounded-lg shadow overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+        <thead class="bg-gray-100 border-b">
+            <tr>
+                <th scope="col" class="p-4 font-semibold">Data</th>
+                <th scope="col" class="p-4 font-semibold">Local</th>
+                <th scope="col" class="p-4 font-semibold">Tipo</th>
+                <th scope="col" class="p-4 font-semibold">Gravidade</th>
+                <th scope="col" class="p-4 font-semibold">Alunos</th>
+                <th scope="col" class="p-4 font-semibold">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for oc in ocorrencias %}
+            <tr class="border-b hover:bg-gray-50">
+                <td class="p-4">{{ oc.data_hora.strftime('%d/%m/%Y %H:%M') }}</td>
+                <td class="p-4 font-medium">{{ oc.local }}</td>
+                <td class="p-4 capitalize">{{ oc.tipo }}</td>
+                <td class="p-4">
+                    <span class="px-2 py-1 rounded text-xs font-bold 
+                        {{ 'bg-green-100 text-green-800' if oc.gravidade == 'leve' else 'bg-red-100 text-red-800' }}">
+                        {{ oc.gravidade.replace('_', ' ').capitalize() }}
+                    </span>
+                </td>
+                <td class="p-4">{{ oc.alunos|length }} envolvido(s)</td>
+                <td class="p-4">
+                    <a href="/ocorrencias/{{ oc.id }}" class="text-blue-600 hover:underline">Ver Detalhe</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="p-4 text-center text-gray-500">Nenhuma ocorrência encontrada.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

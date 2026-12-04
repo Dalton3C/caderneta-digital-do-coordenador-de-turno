@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Detalhe da Ocorrência - Caderneta Digital{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex justify-between items-center">
+    <h1 class="text-2xl font-bold">Detalhe da Ocorrência #{{ ocorrencia.id }}</h1>
+    <a href="/ocorrencias" class="text-blue-600 hover:underline">&larr; Voltar à lista</a>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- Informação Principal -->
+    <div class="md:col-span-2 bg-white p-6 rounded-lg shadow">
+        <h2 class="text-lg font-bold mb-4 border-b pb-2">Descrição do Acontecimento</h2>
+        <p class="text-gray-800 whitespace-pre-wrap">{{ ocorrencia.descricao }}</p>
+        
+        <div class="mt-6 grid grid-cols-2 gap-4 text-sm">
+            <div>
+                <span class="text-gray-500 block">Registada por:</span>
+                <span class="font-medium">{{ ocorrencia.autor.nome }}</span>
+            </div>
+            <div>
+                <span class="text-gray-500 block">Data e Hora:</span>
+                <span class="font-medium">{{ ocorrencia.data_hora.strftime('%d/%m/%Y às %H:%M') }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meta e Alunos -->
+    <div class="bg-white p-6 rounded-lg shadow">
+        <h2 class="text-lg font-bold mb-4 border-b pb-2">Informação</h2>
+        <ul class="space-y-3 mb-6 text-sm">
+            <li><strong class="text-gray-600">Local:</strong> {{ ocorrencia.local }}</li>
+            <li><strong class="text-gray-600">Tipo:</strong> <span class="capitalize">{{ ocorrencia.tipo }}</span></li>
+            <li><strong class="text-gray-600">Gravidade:</strong> <span class="capitalize">{{ ocorrencia.gravidade.replace('_', ' ') }}</span></li>
+            <li><strong class="text-gray-600">Estado:</strong> <span class="capitalize">{{ ocorrencia.estado.replace('_', ' ') }}</span></li>
+        </ul>
+
+        <h2 class="text-lg font-bold mb-4 border-b pb-2">Alunos Envolvidos</h2>
+        <ul class="space-y-2">
+            {% for ligacao in ocorrencia.alunos %}
+            <li class="bg-gray-50 p-2 rounded text-sm flex justify-between">
+                <span>{{ ligacao.aluno.nome }}</span>
+                <span class="text-gray-500 font-mono text-xs">{{ ligacao.aluno.numero_processo }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}
