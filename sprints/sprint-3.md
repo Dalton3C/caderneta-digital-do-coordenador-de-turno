@@ -60,10 +60,19 @@ O Coordenador gere alunos de forma segura (com protecção CSRF), regista ocorr�
 - **Dalton:** Fiz — #24 Protecção CSRF (PR #84, fundido). Vou fazer — #26 (a migração só depois do #22 na `main`). Impedimentos — Nenhum. WIP: 1 em curso.
 
 ### Dia 2 (3/12)
+- **Rodolf:** Fiz — Sem entregas no GitHub. Impedimentos — Esqueci o carregador do computador no curso noturno, impossibilitando o trabalho de código. WIP: 0.
+- **Dalton:** Fiz — Revisão dos PRs #86 e #87. Impedimentos — O posto de energia do bairro queimou; sem eletricidade em casa.
 
-### Dia 3 (4/12)
+### Dia 3 (4/12) — Atualizado às 16:00
+- **Rodolf:** Fiz — Resolvi o problema do carregador. Devido à ausência de energia do Dalton, assumo a issue crítica #26 (Ocorrências) para desbloquear o fluxo. Vou fazer — Terminar a #26 e a #15. Impedimentos — O Dalton continua sem energia.
+- **Dalton:** Fiz — (Aguarda energia). Vou fazer — Assim que a energia voltar, fará a revisão dos PRs da #26 e #15. Impedimentos — Falta de energia elétrica.
 
 ### Dia 4 (5/12)
+
+### Alterações ao plano durante a sprint (04/12/2026)
+| Issue | Plano original | O que aconteceu | Motivo |
+|---|---|---|---|
+| #26 | Dalton | Passou de Dalton para Rodolf | Falha de energia no bairro do Dalton. |
 
 ## Revisão (5/12)
 - **Sprint Goal:**
