@@ -63,16 +63,19 @@ O Coordenador gere alunos de forma segura (com protecção CSRF), regista ocorr�
 - **Rodolf:** Fiz — Sem entregas no GitHub. Impedimentos — Esqueci o carregador do computador no curso noturno, impossibilitando o trabalho de código. WIP: 0.
 - **Dalton:** Fiz — Revisão dos PRs #86 e #87. Impedimentos — O posto de energia do bairro queimou; sem eletricidade em casa.
 
-### Dia 3 (4/12) — Atualizado às 16:00
-- **Rodolf:** Fiz — Resolvi o problema do carregador. Devido à ausência de energia do Dalton, assumo a issue crítica #26 (Ocorrências) para desbloquear o fluxo. Vou fazer — Terminar a #26 e a #15. Impedimentos — O Dalton continua sem energia.
-- **Dalton:** Fiz — (Aguarda energia). Vou fazer — Assim que a energia voltar, fará a revisão dos PRs da #26 e #15. Impedimentos — Falta de energia elétrica.
+### Dia 3 (4/12) — Atualizado no fim do dia
+- **Rodolf:** Fiz — #15 Desafio a vigiar (PR #88); #16 Scrum + Kanban; #26 Ocorrências N:N (PR #89); #28 Lista e detalhe (PR #91). O Dalton aprovou os PRs #88, #89 e #90 por telefone, permitindo o merge e o desbloqueio do fluxo. Vou fazer — Terminar os testes do #28 e preparar o fecho da sprint. Impedimentos — Nenhum (superados os problemas de energia e hardware). WIP: 0 em curso + 1 em revisão.
+- **Dalton:** Fiz — Revisão e aprovação dos PRs #88, #89 e #90 via telemóvel (mesmo sem energia em casa). Vou fazer — Revisão do PR #28 assim que a energia voltar. Impedimentos — Falta de eletricidade no bairro.
 
 ### Dia 4 (5/12)
 
-### Alterações ao plano durante a sprint (04/12/2026)
+### Alterações ao plano durante a sprint (atualizado a 4/12)
 | Issue | Plano original | O que aconteceu | Motivo |
 |---|---|---|---|
-| #26 | Dalton | Passou de Dalton para Rodolf | Falha de energia no bairro do Dalton. |
+| #16 | Dalton | Assumida por Rodolf | Ausência de energia do Dalton |
+| #26 | Dalton | Assumida por Rodolf | Ausência de energia do Dalton; caminho crítico |
+| #28 | Rodolf | Adiantada e concluída | Aproveitamento do bloqueio de hardware para manter o fluxo de trabalho |
+| #29 | Dalton | Pendente | Aguarda a recuperação do Dalton para a próxima sprint se não houver tempo |
 
 ## Revisão (5/12)
 - **Sprint Goal:**

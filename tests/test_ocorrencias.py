@@ -41,3 +41,39 @@ def test_registar_ocorrencia_multiplos_alunos(client, login, db):
     
     ligacoes = db.scalars(select(OcorrenciaAluno).where(OcorrenciaAluno.ocorrencia_id == ocorrencia.id)).all()
     assert len(ligacoes) == 2
+
+def test_listar_ocorrencias(client, login, db):
+    # Preparar dados (usa a tua função preparar_alunos)
+    preparar_alunos(db)
+    
+    # Criar uma ocorrência direto na BD
+    oc = Ocorrencia(local="Sala 1", tipo="disciplinar", gravidade="grave", descricao="Teste", registada_por=1)
+    db.add(oc)
+    db.commit()
+
+    login("professor")
+    r = client.get("/ocorrencias")
+    assert r.status_code == 200
+    assert "Sala 1" in r.text
+    assert "1 envolvido(s)" in r.text or "0 envolvido(s)" in r.text
+
+def test_filtrar_ocorrencias_por_gravidade(client, login, db):
+    login("coordenador")
+    # Testar filtro
+    r = client.get("/ocorrencias?gravidade=muito_grave")
+    assert r.status_code == 200
+    assert "Nenhuma ocorrência encontrada" in r.text
+
+def test_detalhe_ocorrencia(client, login, db):
+    a1_id, _ = preparar_alunos(db)
+    oc = Ocorrencia(local="Pátio", tipo="outro", gravidade="leve", descricao="Detalhe teste", registada_por=1)
+    db.add(oc)
+    db.flush()
+    db.add(OcorrenciaAluno(ocorrencia_id=oc.id, aluno_id=a1_id))
+    db.commit()
+
+    login("coordenador")
+    r = client.get(f"/ocorrencias/{oc.id}")
+    assert r.status_code == 200
+    assert "Detalhe teste" in r.text
+    assert "Aluno 1" in r.text
