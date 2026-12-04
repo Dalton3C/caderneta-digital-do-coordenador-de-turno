@@ -112,17 +112,16 @@ Para garantirmos foco e qualidade, temos algumas regras de ouro:
 
 ## Desafio a vigiar
 
-**Desafio actual (provisório, Sprint 1):** familiaridade com as ferramentas (GitHub Projects, Pull Requests, protecção da `main`) e dependência de um único computador/pessoa num item crítico.
+**Desafio actual (Sprint 3):** Gestão de dependências de hardware e infraestrutura externa.
 
 **O que aconteceu:** 
-1. Começámos a configuração do quadro às 23h de 24/11, o que atrasou o arranque da Sprint 1 em um dia.
-2. Na reta final da sprint, o computador do Dalton avariou, bloqueando a entrega do esqueleto FastAPI (#9), que era o caminho crítico para a base de dados (#10) e para o login (#11).
-3. O CI falhou no PR #57 porque o README foi apagado por engano durante uma edição cruzada da branch do colega.
+1. Na Sprint 1, o computador do Dalton avariou, bloqueando o caminho crítico (#9).
+2. Na Sprint 2, a falta de familiaridade com as ferramentas atrasou o arranque.
+3. Na Sprint 3, o posto de energia do bairro do Dalton queimou, deixando-o sem eletricidade durante 2 dias. O Rodolf assumiu o caminho crítico (#26) para não parar a sprint.
 
-**O que vamos fazer (Acções para a Sprint 2):** 
-- Ensaiar o fluxo completo (ramo, commit, push, PR, revisão, merge) no primeiro dia da sprint.
-- Consultar primeiro a documentação oficial (GitHub Docs) quando surgir um bloqueio.
-- **Mitigação do hardware:** Se o PC de um membro falhar, esse membro usará o editor web do GitHub para fazer alterações simples (ex: documentação) e o colega assumirá temporariamente os PRs de código, registando a alteração de responsabilidade no `sprint-N.md`.
-- **Regra de revisão:** Nunca editar a branch de outra pessoa. Se houver um erro, usar o botão "Request changes" no PR com um comentário a explicar o que deve ser corrigido.
+**Fundamentação teórica (Ahmad, Markkula & Oivo, 2013):**
+O estudo indica que a adoção de métodos ágeis traz benefícios claros, como **maior satisfação da equipa e capacidade de adaptação a mudanças**. No entanto, aponta desafios, como a **dificuldade em manter um ritmo sustentável (sustainable pace)** quando há bloqueios externos, e a necessidade de uma **comunicação e colaboração intensas** para superar imprevistos.
+*   **Decisão do grupo:** O desafio que escolhemos vigiar é a *dependência de infraestrutura externa* (falhas de hardware).
+*   **Acção concreta:** Implementámos a regra de "revezamento no caminho crítico". Se um membro ficar inoperacional por falha técnica, o outro assume a issue prioritária imediatamente (como aconteceu hoje com o #26), registando a alteração no `sprint-N.md`, em vez de deixar a equipa parada.
 
-*(Esta secção é revista em todas as retrospectivas. O desafio da Actividade 6, retirado do estudo de Ahmad, Markkula e Oivo (2013), será acrescentado na Sprint 2.)*
+*Fonte: Ahmad, Markkula e Oivo (2013). Kanban in software engineering: A systematic mapping study.*
