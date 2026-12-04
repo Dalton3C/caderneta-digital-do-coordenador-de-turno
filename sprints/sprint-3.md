@@ -64,8 +64,8 @@ O Coordenador gere alunos de forma segura (com protecção CSRF), regista ocorr�
 - **Dalton:** Fiz — Revisão dos PRs #86 e #87. Impedimentos — O posto de energia do bairro queimou; sem eletricidade em casa.
 
 ### Dia 3 (4/12) — Atualizado no fim do dia
-- **Rodolf:** Fiz — #15 Desafio a vigiar (PR #88); #16 Scrum + Kanban; #26 Ocorrências N:N (PR #89); #28 Lista e detalhe (PR a abrir). O Dalton aprovou os PRs #88 e #89 por telefone, permitindo o merge e o desbloqueio do fluxo. Vou fazer — Terminar os testes do #28 e preparar o fecho da sprint. Impedimentos — Nenhum (superados os problemas de energia e hardware). WIP: 0 em curso + 2 em revisão.
-- **Dalton:** Fiz — Revisão e aprovação dos PRs #88 e #89 via telemóvel (mesmo sem energia em casa). Vou fazer — Revisão do PR #28 assim que a energia voltar. Impedimentos — Falta de eletricidade no bairro.
+- **Rodolf:** Fiz — #15 Desafio a vigiar (PR #88); #16 Scrum + Kanban; #26 Ocorrências N:N (PR #89); #28 Lista e detalhe (PR #91). O Dalton aprovou os PRs #88, #89 e #90 por telefone, permitindo o merge e o desbloqueio do fluxo. Vou fazer — Terminar os testes do #28 e preparar o fecho da sprint. Impedimentos — Nenhum (superados os problemas de energia e hardware). WIP: 0 em curso + 1 em revisão.
+- **Dalton:** Fiz — Revisão e aprovação dos PRs #88, #89 e #90 via telemóvel (mesmo sem energia em casa). Vou fazer — Revisão do PR #28 assim que a energia voltar. Impedimentos — Falta de eletricidade no bairro.
 
 ### Dia 4 (5/12)
 
