@@ -69,6 +69,11 @@ O Coordenador gere alunos de forma segura (com protecção CSRF), regista ocorr�
 
 ### Dia 4 (5/12)
 
+### Alterações ao plano durante a sprint (04/12/2026)
+| Issue | Plano original | O que aconteceu | Motivo |
+|---|---|---|---|
+| #26 | Dalton | Passou de Dalton para Rodolf | Falha de energia no bairro do Dalton. |
+
 ## Revisão (5/12)
 - **Sprint Goal:**
 - **O que foi demonstrado:**
