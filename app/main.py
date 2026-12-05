@@ -9,7 +9,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from app.config import settings
 from app.deps import require_role
 from app.middleware.csrf import CSRFMiddleware
-from app.routers import alunos, auth, estrutura
+from app.routers import alunos, auth, estrutura, ocorrencias
 from app.templating import templates
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -26,6 +26,7 @@ app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 app.include_router(auth.router)
 app.include_router(estrutura.router)
 app.include_router(alunos.router)
+app.include_router(ocorrencias.router)
 
 
 # --- Tratamento de Erros de Permissão ---
