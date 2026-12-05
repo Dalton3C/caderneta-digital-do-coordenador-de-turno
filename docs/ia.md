@@ -24,3 +24,4 @@ Regras (do enunciado): verificar tudo nas fontes oficiais; indicar ferramenta, f
 | 04/12/2026 | Rodolf | DeepSeek | Estruturar a secção "Desafio a vigiar" com base no artigo de Ahmad et al. (2013) e atualizar a daily | processo.md e sprints/sprint-3.md (#15) | Verificado no artigo original e no Scrum Guide 2020 |
 | 04/12/2026 | Rodolf | DeepSeek | Propor os modelos SQLAlchemy N:N, rotas, formulário HTML e testes para o registo de ocorrências | Ocorrências N:N (#26) | Executado `ruff` e `pytest` |
 | 04/12/2026 | Rodolf | Claude | Criar rotas, templates e testes para a lista e detalhe de ocorrências (com filtros) | Lista de Ocorrências (#28) | Executado `ruff` e `pytest` |
+| 05/12/2026 | Rodolf | Claude | Criar modelo de Medida (FK composta), rota POST, interface no detalhe da ocorrência e testes de permissão | Registo de Medidas (#29) | Executado `ruff` e `pytest`; verificado na documentação do SQLAlchemy |
