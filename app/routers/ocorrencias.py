@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
@@ -8,7 +9,7 @@ from sqlalchemy.orm import Session, joinedload, selectinload
 from app.database import get_db
 from app.deps import require_role
 from app.flash import flash
-from app.models import Aluno, Ocorrencia, OcorrenciaAluno
+from app.models import Aluno, Medida, Ocorrencia, OcorrenciaAluno
 from app.templating import templates
 
 router = APIRouter(prefix="/ocorrencias")
@@ -93,3 +94,37 @@ def detalhe_ocorrencia(
         request, "ocorrencias/detalhe.html", 
         {"ocorrencia": ocorrencia, "titulo": f"Ocorrência #{id}", "user": user}
     )
+
+@router.post("/{id}/medidas/nova")
+def nova_medida(
+    request: Request,
+    id: int,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[dict, Depends(require_role("admin", "coordenador"))],
+    aluno_id: Annotated[int, Form()],
+    tipo: Annotated[str, Form()],
+    descricao: Annotated[str, Form()],
+    data_aplicacao: Annotated[str, Form()]
+):
+    ocorrencia = db.get(Ocorrencia, id)
+    if not ocorrencia:
+        raise HTTPException(status_code=404, detail="Ocorrência não encontrada")
+        
+    try:
+        data_obj = datetime.strptime(data_aplicacao, "%Y-%m-%d").date()
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Data inválida")
+
+    nova = Medida(
+        ocorrencia_id=id,
+        aluno_id=aluno_id,
+        tipo=tipo,
+        descricao=descricao,
+        decidida_por=user["id"],
+        data_aplicacao=data_obj
+    )
+    db.add(nova)
+    db.commit()
+    
+    flash(request, "sucesso", "Medida registada com sucesso.")
+    return RedirectResponse(f"/ocorrencias/{id}", status_code=303)
