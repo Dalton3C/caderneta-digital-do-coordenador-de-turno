@@ -94,7 +94,16 @@ Para garantirmos foco e qualidade, temos algumas regras de ouro:
 
 ## Como combinamos o Scrum e o Kanban
 
-*(Actividade 7 — Sprint 2)*
+Para gerir o nosso trabalho, usamos o Scrum para a estrutura de eventos e o Kanban para visualizar e controlar o fluxo.
+
+| Elemento | Scrum | Kanban (GitHub Projects) |
+|---|---|---|
+| **Planeamento** | Sprint Planning define o Sprint Goal. | O quadro visualiza a capacidade em cada Iteration. |
+| **Fluxo Diário** | A Daily Scrum sincroniza a equipa. | O limite de WIP (máx. 3 In Progress) impede o sobrecarregamento. |
+| **Métricas** | Velocity (pontos/horas entregues por sprint). | Cycle Time e Throughput (medidos pelo tempo que o item passa no quadro). |
+| **Inspeção** | Sprint Review e Retrospective. | O quadro mostra onde estão os gargalos (ex: muitos itens em Review). |
+
+**Como se complementam na nossa equipa:** O Scrum dá-nos o ritmo (sprints de 4 dias) e os objetivos (Sprint Goal). O Kanban ajuda-nos a não começar mais trabalho do que aquele que conseguimos terminar, puxando o trabalho apenas quando há capacidade (Pull System), o que se refletiu na melhoria das estimativas na Sprint 3.
 
 ## Ferramentas
 
