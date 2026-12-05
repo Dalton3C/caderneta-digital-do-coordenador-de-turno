@@ -1,9 +1,9 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Form, Request
+from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
-from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy import or_, select
+from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.database import get_db
 from app.deps import require_role
@@ -46,3 +46,50 @@ def nova(
     db.commit()
     flash(request, "sucesso", "Ocorrência registada com sucesso.")
     return RedirectResponse("/ocorrencias/nova", status_code=303)
+
+@router.get("")
+def listar_ocorrencias(
+    request: Request,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[dict, Depends(require_role("admin", "coordenador", "professor"))],
+    q: str = "",
+    gravidade: str = ""
+):
+    query = select(Ocorrencia).options(
+        joinedload(Ocorrencia.autor),
+        selectinload(Ocorrencia.alunos)
+    ).order_by(Ocorrencia.data_hora.desc())
+
+    if q:
+        query = query.where(or_(
+            Ocorrencia.local.ilike(f"%{q}%"),
+            Ocorrencia.descricao.ilike(f"%{q}%")
+        ))
+    if gravidade:
+        query = query.where(Ocorrencia.gravidade == gravidade)
+
+    ocorrencias = db.scalars(query).all()
+    return templates.TemplateResponse(
+        request, "ocorrencias/lista.html", 
+        {"ocorrencias": ocorrencias, "q": q, "gravidade": gravidade, "titulo": "Ocorrências", "user": user}
+    )
+
+@router.get("/{id}")
+def detalhe_ocorrencia(
+    request: Request,
+    id: int,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[dict, Depends(require_role("admin", "coordenador", "professor"))]
+):
+    ocorrencia = db.scalar(
+        select(Ocorrencia)
+        .options(joinedload(Ocorrencia.autor), selectinload(Ocorrencia.alunos).joinedload(OcorrenciaAluno.aluno))
+        .where(Ocorrencia.id == id)
+    )
+    if not ocorrencia:
+        raise HTTPException(status_code=404, detail="Ocorrência não encontrada")
+        
+    return templates.TemplateResponse(
+        request, "ocorrencias/detalhe.html", 
+        {"ocorrencia": ocorrencia, "titulo": f"Ocorrência #{id}", "user": user}
+    )

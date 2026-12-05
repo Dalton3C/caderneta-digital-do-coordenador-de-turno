@@ -21,3 +21,6 @@ Regras (do enunciado): verificar tudo nas fontes oficiais; indicar ferramenta, f
 | 01/12/2026 | Rodolf | Claude | Analisar o estado do repositório e do quadro e propor o plano do dia 4 | `sprints/sprint-2.md` | Comparado com `git log`, `gh` e o export do quadro |
 | 02/12/2026 | Rodolf | Claude | Propor o código do CRUD de alunos (modelo, rotas, templates, testes) e diagnosticar o erro de conversão de data no SQLite | Gestão de Alunos (#22) | Executado `ruff` e `pytest`; documentação do SQLAlchemy e do FastAPI |
 | 02/12/2026 | Rodolf | Claude | Analisar o estado da Sprint 3 e preparar as evidências do dia 1 | `sprints/sprint-3.md` e `docs/evidencias/` | Verificado com o `git log` e o quadro Kanban |
+| 04/12/2026 | Rodolf | DeepSeek | Estruturar a secção "Desafio a vigiar" com base no artigo de Ahmad et al. (2013) e atualizar a daily | processo.md e sprints/sprint-3.md (#15) | Verificado no artigo original e no Scrum Guide 2020 |
+| 04/12/2026 | Rodolf | DeepSeek | Propor os modelos SQLAlchemy N:N, rotas, formulário HTML e testes para o registo de ocorrências | Ocorrências N:N (#26) | Executado `ruff` e `pytest` |
+| 04/12/2026 | Rodolf | Claude | Criar rotas, templates e testes para a lista e detalhe de ocorrências (com filtros) | Lista de Ocorrências (#28) | Executado `ruff` e `pytest` |
