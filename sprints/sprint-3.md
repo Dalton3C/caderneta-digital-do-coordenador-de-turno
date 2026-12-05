@@ -68,40 +68,38 @@ O Coordenador gere alunos de forma segura (com protecção CSRF), regista ocorr�
 - **Dalton:** Fiz — Revisão e aprovação dos PRs #88, #89 e #90 via telemóvel (mesmo sem energia em casa). Vou fazer — Revisão do PR #28 assim que a energia voltar. Impedimentos — Falta de eletricidade no bairro.
 
 ### Dia 4 (5/12)
+- **Rodolf:** Fiz — Conclusão da issue #29 (modelo Medida, rota, interface e testes). Merge dos PRs #88, #89, #90 e #91. Fecho da sprint (tag e release). Vou fazer — Descansar! Impedimentos — Nenhum. WIP: 0.
+- **Dalton:** Fiz — (Inoperacional por falta de energia). Vou fazer — Rever PRs pendentes (feito via telefone). Impedimentos — Falta de eletricidade.
 
-### Alterações ao plano durante a sprint (atualizado a 4/12)
+### Alterações ao plano durante a sprint (final)
 | Issue | Plano original | O que aconteceu | Motivo |
 |---|---|---|---|
-| #16 | Dalton | Assumida por Rodolf | Ausência de energia do Dalton |
-| #26 | Dalton | Assumida por Rodolf | Ausência de energia do Dalton; caminho crítico |
-| #28 | Rodolf | Adiantada e concluída | Aproveitamento do bloqueio de hardware para manter o fluxo de trabalho |
-| #29 | Dalton | Pendente | Aguarda a recuperação do Dalton para a próxima sprint se não houver tempo |
+| #16, #26, #28, #29 | Dalton / Rodolf | Assumidas por Rodolf | Falha de energia no bairro do Dalton; Rodolf assumiu o caminho crítico. |
 
 ## Revisão (5/12)
-- **Sprint Goal:**
-- **O que foi demonstrado:**
-- **Demonstração enviada ao coordenador de turno (data e canal):**
-- **Retorno recebido:**
-- **Itens que não cumpriram a Definição de Pronto (voltam ao Product Backlog):**
+- **Sprint Goal:** **Cumprido a 100%**. Entregámos o CSRF, gestão de alunos, ocorrências N:N, lista/detalhe e o registo de medidas. Superámos as expectativas ao conseguir fechar a #29 no último dia.
+- **O que foi demonstrado:** O fluxo completo: login, criação de alunos, registo de uma ocorrência com múltiplos alunos, listagem e aplicação de medidas na página de detalhe.
+- **Demonstração enviada ao coordenador de turno:** O Dalton esteve sem energia. O PO (Rodolf) representou o coordenador e validou a interface.
+- **Itens que não cumpriram a DoD:** #30 (Acompanhamento) transitou para a Sprint 4.
 
 ## Retrospectiva (5/12)
-- **O que correu bem:**
-- **O que melhorar:**
-- **Acções para a Sprint 4:**
-- **«Desafio a vigiar» actualizado no `processo.md`:** sim / não
+- **O que correu bem:** Resiliência extrema. A equipa sobreviveu à perda total de comunicação e hardware do Scrum Master. O Rodolf adaptou-se e entregou o produto mínimo. A qualidade manteve-se alta (todas as features com testes).
+- **O que melhorar:** Dependência de hardware. O prazo de revisão via telefone não deixa os comentários automáticos no GitHub.
+- **Acções para a Sprint 4:** Priorizar as permissões (#31) e os wireframes (#18). Manter o ritmo de PRs pequenos e revistos.
+- **«Desafio a vigiar» actualizado:** Sim (concluído no #15).
 
 ## Métricas de fluxo
 | Medida | Valor |
 |---|---|
-| Trabalho em curso (WIP), máximo atingido | |
-| Débito (throughput) | |
-| Idade do item mais antigo ainda em curso | |
-| Tempo de ciclo de 3 issues concluídas | |
+| Trabalho em curso (WIP), máximo atingido | 3 itens |
+| Débito (throughput) | **7 itens** concluídos (#22, #24, #26, #28, #29, #15, #16) |
+| Idade do item mais antigo ainda em curso | 0 (todos fechados) |
+| Tempo de ciclo de 3 issues concluídas | #22: 1 dia; #26: 2 dias; #29: 1 dia. |
 
-**Interpretação e o que muda na próxima sprint:**
+**Interpretação:** Apesar da interrupção grave a meio da sprint, a equipa entregou 7 itens (mais do que nas Sprints 1 e 2). O fluxo acelerou no último dia com a assunção de responsabilidades cruzadas.
 
 ## Contribuições e revisões
 | Membro | Contribuição relevante (código, testes ou documentação) | PR revisto |
 |---|---|---|
-| Rodolf | | |
-| Dalton | | |
+| Rodolf | PRs #85, #86, #88, #89, #90, #91, #92. Todo o código e documentação. | #84 |
+| Dalton | PR #84 (CSRF). Revisões por telefone. | #86, #88, #89, #90, #91 |
