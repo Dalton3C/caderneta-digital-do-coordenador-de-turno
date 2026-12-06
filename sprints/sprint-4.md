@@ -1,37 +1,40 @@
 # Sprint 4 (6–9 Dez 2026; semanas simuladas 7–8)
 
-> **Nota de arranque.** O Dalton regressou ao projeto após a falha de energia da Sprint 3. A equipa está novamente a 100%. O foco desta sprint é concluir o Produto Mínimo Obrigatório (MVP) e produzir os entregáveis de avaliação.
-
 ## Sprint Goal
-Finalizar o Produto Mínimo Obrigatório com a consulta do histórico do aluno e as permissões de ocorrências por perfil, e concluir os entregáveis de avaliação (auditorias de usabilidade/acessibilidade, protótipo da interface, README e reflexão final).
+Finalizar o Produto Mínimo Obrigatório (MVP) com a consulta do histórico do aluno e as permissões de ocorrências por perfil. Concluir os entregáveis de avaliação (auditorias de usabilidade/acessibilidade, protótipo/wireframes, README completo e reflexão final).
 
 ## Planeamento (feito a 6/12/2026)
-**Participantes:** Rodolf (PO) e Dalton (SM). **Duração:** 45 min.
-**Capacidade:** 4 dias (6 a 9/12). Compromisso ≈ 24 h (estimativa baseada na velocidade de recuperação da equipa).
-**WIP:** «In progress» ≤ 3 (máx. 2 por pessoa); «In review» ≤ 2.
-**Regras de Ouro da Sprint 4:**
-- Zero tolerância para WIP > 2 por pessoa.
-- O Dalton foca-se no código em falta (#31, #34); o Rodolf foca-se na QA e Documentação (#18, #39, #40, #43, #45).
-- Todas as issues de código têm de ter testes.
+**Participantes:** Rodolf (PO) e Dalton (SM). 
+**Duração:** 45 min.
+**Capacidade:** 4 dias (6 a 9/12). A capacidade é semelhante às sprints anteriores (≈ 23 h).
+**WIP:** «In progress» ≤ 3; «In review» ≤ 2.
+**Regras novas:** O foco é a qualidade e os entregáveis obrigatórios. Nenhum PR de código deve ficar para o último dia.
 
-| Ordem | Issue | Título | Resp. | Estim. (h) |
-|:-:|:-:|---|---|:-:|
-| 1 | #31 | feat: Permissões de ocorrências por perfil | Dalton | 3 |
-| 2 | #34 | feat: Histórico do aluno (MVP) | Dalton | 4 |
-| 3 | #18 | docs: Protótipo e Wireframes | Rodolf | 3 |
-| 4 | #39 | a11y: Auditoria WCAG 2.2 | Rodolf | 2,5 |
-| 5 | #40 | ux: Revisão pelas 10 heurísticas de Nielsen | Rodolf | 2,5 |
-| 6 | #43 | docs: README (técnico, manual e testes) | Rodolf | 3,5 |
-| 7 | #45 | docs: Reflexão final (Act. 14) | Dalton | 2 |
-| 8 | #46 | docs: Guião da defesa | Rodolf | 2 |
+| Ordem | Issue | Título | Resp. | Estim. (h) | Estado |
+|:-:|:-:|---|---|:-:|---|
+| 1 | #31 | feat: Permissões de ocorrências por perfil | Dalton | 3 | Código concluído; PR a abrir |
+| 2 | #34 | feat: Histórico do aluno (MVP obrigatório) | Dalton | 4 | Por iniciar |
+| 3 | #18 | docs: Wireframes e Protótipo da interface | Rodolf | 3 | Transita para o Dia 2 (D2) |
+| 4 | #39 | docs: Auditoria WCAG 2.2 e correções | Rodolf | 2 | Por iniciar |
+| 5 | #40 | docs: Revisão pelas 10 heurísticas de Nielsen | Rodolf | 2 | Por iniciar |
+| 6 | #43 | docs: README (Doc. técnica, Manual, Relatório de testes) | Rodolf | 3 | Por iniciar |
+| 7 | #45 | docs: Reflexão final (Act. 14) e relatório | Dalton | 3 | Por iniciar |
+| 8 | #46 | docs: Guião da defesa e revisão final | Rodolf | 3 | Por iniciar |
 
-**Transitam da Sprint 3:** #30 (Acompanhamento), #27 (Intervenientes), #20 (Gestão de Utilizadores) e #25 (Testes de autenticação).
+**Total comprometido:** 23 h (Rodolf 12 h; Dalton 10 h).
+**Passam para a Sprint 5 (últimos dias):** #37 (Relatórios), #36 (Contactos), #38 (Reuniões), #41 (Publicação online) e #44 (Segurança extra). Apenas se houver tempo.
+
+### Calendário Previsto
+*   **D1 (6/12):** Dalton abre PR da #31; Rodolf faz a abertura da sprint.
+*   **D2 (7/12):** Dalton inicia o #34 (Histórico). Rodolf faz o #18 (Protótipo) e #39 (Auditoria WCAG).
+*   **D3 (8/12):** Dalton faz o #45 (Reflexão). Rodolf faz o #43 (README) e #40 (Heurísticas).
+*   **D4 (9/12):** Revisão geral, #46 (Guião da defesa), cerimónias de fecho.
 
 ## Daily
 
 ### Dia 1 (6/12)
-- **Rodolf:** Fiz — Abertura do planeamento da Sprint 4. Vou fazer — O #18 (Protótipo) transitou para amanhã (Dia 2) por motivos pessoais. Impedimentos — Nenhum para amanhã. WIP: 1 (planeamento).
-- **Dalton:** Fiz — Arranque do #31 (Permissões de ocorrências). Vou fazer — Terminar a lógica de permissões. Impedimentos — A resolver um bug. WIP: 1.
+- **Rodolf:** Fiz — Abertura da Sprint 4 (PR aberto). Vou fazer — Pausa por motivos pessoais (o #18 transita para o Dia 2). Impedimentos — Motivos pessoais imprevistos. WIP: 0 em curso + 1 em revisão.
+- **Dalton:** Fiz — Conclusão do código da issue #31 (Permissões) localmente. Vou fazer — Abrir o PR da #31 após o merge da abertura da sprint. Impedimentos — Aguardar a abertura da sprint (resolvido com este PR). WIP: 1 em curso.
 
 ### Dia 2 (7/12)
 
@@ -42,7 +45,7 @@ Finalizar o Produto Mínimo Obrigatório com a consulta do histórico do aluno e
 ## Revisão (9/12)
 - **Sprint Goal:**
 - **O que foi demonstrado:**
-- **Demonstração enviada ao coordenador de turno:**
+- **Demonstração enviada ao coordenador de turno (data e canal):**
 - **Retorno recebido:**
 - **Itens que não cumpriram a Definição de Pronto (voltam ao Product Backlog):**
 
