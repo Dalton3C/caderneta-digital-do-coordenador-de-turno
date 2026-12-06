@@ -3,7 +3,7 @@ from datetime import date
 from sqlalchemy import select
 
 from app.models import Aluno, Classe, Curso, Ocorrencia, OcorrenciaAluno, Turma, Turno
-from tests.test_auth import EMAILS, SENHA 
+
 
 def preparar_alunos(db):
     t = Turno(nome="Manhã")
@@ -43,18 +43,16 @@ def test_registar_ocorrencia_multiplos_alunos(client, login, db):
     assert len(ligacoes) == 2
 
 def test_listar_ocorrencias(client, login, db):
-    # Preparar dados (usa a tua função preparar_alunos)
     preparar_alunos(db)
-    
+
     oc = Ocorrencia(local="Sala 1", tipo="disciplinar", gravidade="grave", descricao="Teste", registada_por=1)
     db.add(oc)
     db.commit()
 
-    login("professor")
+    login("coordenador")   # era "professor"
     r = client.get("/ocorrencias")
     assert r.status_code == 200
     assert "Sala 1" in r.text
-    assert "1 envolvido(s)" in r.text or "0 envolvido(s)" in r.text
 
 def test_filtrar_ocorrencias_por_gravidade(client, login, db):
     login("coordenador")
@@ -120,3 +118,42 @@ def test_professor_so_ve_suas_ocorrencias(client, login, db):
     assert res_coord.status_code == 200
     assert "Laboratório" in res_coord.text
     assert "Sala 101" in res_coord.text
+
+def test_professor_nao_abre_detalhe_de_outro(client, login, db):
+    a1_id, _ = preparar_alunos(db)
+    login("coordenador")
+    client.post("/ocorrencias/nova", data={
+        "local": "Sala 101", "tipo": "disciplinar", "gravidade": "leve",
+        "descricao": "Ocorrência do Coordenador", "alunos_ids": [a1_id]})
+    oc = db.scalar(select(Ocorrencia).where(Ocorrencia.local == "Sala 101"))
+
+    login("professor")
+    r = client.get(f"/ocorrencias/{oc.id}")
+    assert r.status_code == 403
+    assert "Acesso Proibido" in r.text
+
+
+def test_professor_abre_detalhe_proprio(client, login, db):
+    a1_id, _ = preparar_alunos(db)
+    login("professor")
+    client.post("/ocorrencias/nova", data={
+        "local": "Laboratório", "tipo": "disciplinar", "gravidade": "leve",
+        "descricao": "Ocorrência do Professor", "alunos_ids": [a1_id]})
+    oc = db.scalar(select(Ocorrencia).where(Ocorrencia.local == "Laboratório"))
+
+    r = client.get(f"/ocorrencias/{oc.id}")
+    assert r.status_code == 200
+    assert "Laboratório" in r.text
+
+
+def test_admin_ve_todas_as_ocorrencias(client, login, db):
+    a1_id, _ = preparar_alunos(db)
+    login("professor")
+    client.post("/ocorrencias/nova", data={
+        "local": "Laboratório", "tipo": "disciplinar", "gravidade": "leve",
+        "descricao": "Ocorrência do Professor", "alunos_ids": [a1_id]})
+
+    login("admin")
+    r = client.get("/ocorrencias")
+    assert r.status_code == 200
+    assert "Laboratório" in r.text

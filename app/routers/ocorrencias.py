@@ -62,7 +62,7 @@ def listar_ocorrencias(
     ).order_by(Ocorrencia.data_hora.desc())
 
         
-    if user.get("perfil") == "professor":
+    if user["role"] == "professor":
         query = query.where(Ocorrencia.registada_por == user["id"])
 
     if q:
@@ -94,8 +94,8 @@ def detalhe_ocorrencia(
     if not ocorrencia:
         raise HTTPException(status_code=404, detail="Ocorrência não encontrada")
         
-    if user.get("perfil") == "professor" and ocorrencia.registada_por != user["id"]:
-        raise HTTPException(status_code=403, detail="Acesso Proibido")
+    if user["role"] == "professor" and ocorrencia.registada_por != user["id"]:
+        raise HTTPException(status_code=403, detail="Não tem permissão para ver esta ocorrência.")
     
     return templates.TemplateResponse(
         request, "ocorrencias/detalhe.html", 
