@@ -3,7 +3,7 @@ from datetime import date
 from sqlalchemy import select
 
 from app.models import Aluno, Classe, Curso, Ocorrencia, OcorrenciaAluno, Turma, Turno
-
+from tests.test_auth import EMAILS, SENHA 
 
 def preparar_alunos(db):
     t = Turno(nome="Manhã")
@@ -46,7 +46,6 @@ def test_listar_ocorrencias(client, login, db):
     # Preparar dados (usa a tua função preparar_alunos)
     preparar_alunos(db)
     
-    # Criar uma ocorrência direto na BD
     oc = Ocorrencia(local="Sala 1", tipo="disciplinar", gravidade="grave", descricao="Teste", registada_por=1)
     db.add(oc)
     db.commit()
@@ -59,7 +58,6 @@ def test_listar_ocorrencias(client, login, db):
 
 def test_filtrar_ocorrencias_por_gravidade(client, login, db):
     login("coordenador")
-    # Testar filtro
     r = client.get("/ocorrencias?gravidade=muito_grave")
     assert r.status_code == 200
     assert "Nenhuma ocorrência encontrada" in r.text
@@ -77,3 +75,48 @@ def test_detalhe_ocorrencia(client, login, db):
     assert r.status_code == 200
     assert "Detalhe teste" in r.text
     assert "Aluno 1" in r.text
+
+def test_professor_so_ve_suas_ocorrencias(client, login, db):
+    # 1. Cria os alunos e obtém o ID do primeiro
+    a1_id, _ = preparar_alunos(db)
+
+    # 2. Coordenador regista uma ocorrência ("Sala 101")
+    login("coordenador")
+    r1 = client.post(
+        "/ocorrencias/nova",
+        data={
+            "local": "Sala 101",
+            "tipo": "disciplinar",
+            "gravidade": "leve",
+            "descricao": "Ocorrência do Coordenador",
+            "alunos_ids": [a1_id],
+        },
+    )
+    assert r1.status_code == 303
+
+    # 3. Professor regista a sua ocorrência ("Laboratório")
+    login("professor")
+    r2 = client.post(
+        "/ocorrencias/nova",
+        data={
+            "local": "Laboratório",
+            "tipo": "disciplinar",
+            "gravidade": "leve",
+            "descricao": "Ocorrência do Professor",
+            "alunos_ids": [a1_id],
+        },
+    )
+    assert r2.status_code == 303
+
+    # 4. Professor consulta a lista: só deve ver "Laboratório"
+    res_prof = client.get("/ocorrencias")
+    assert res_prof.status_code == 200
+    assert "Laboratório" in res_prof.text
+    assert "Sala 101" not in res_prof.text
+
+    # 5. Coordenador consulta a lista: deve ver ambas
+    login("coordenador")
+    res_coord = client.get("/ocorrencias")
+    assert res_coord.status_code == 200
+    assert "Laboratório" in res_coord.text
+    assert "Sala 101" in res_coord.text

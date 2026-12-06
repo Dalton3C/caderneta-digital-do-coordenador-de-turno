@@ -61,6 +61,10 @@ def listar_ocorrencias(
         selectinload(Ocorrencia.alunos)
     ).order_by(Ocorrencia.data_hora.desc())
 
+        
+    if user.get("perfil") == "professor":
+        query = query.where(Ocorrencia.registada_por == user["id"])
+
     if q:
         query = query.where(or_(
             Ocorrencia.local.ilike(f"%{q}%"),
@@ -90,6 +94,9 @@ def detalhe_ocorrencia(
     if not ocorrencia:
         raise HTTPException(status_code=404, detail="Ocorrência não encontrada")
         
+    if user.get("perfil") == "professor" and ocorrencia.registada_por != user["id"]:
+        raise HTTPException(status_code=403, detail="Acesso Proibido")
+    
     return templates.TemplateResponse(
         request, "ocorrencias/detalhe.html", 
         {"ocorrencia": ocorrencia, "titulo": f"Ocorrência #{id}", "user": user}
