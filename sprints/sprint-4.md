@@ -33,10 +33,12 @@ Finalizar o Produto Mínimo Obrigatório (MVP) com a consulta do histórico do a
 ## Daily
 
 ### Dia 1 (6/12)
-- **Rodolf:** Fiz — Abertura da Sprint 4 (PR aberto). Vou fazer — Pausa por motivos pessoais (o #18 transita para o Dia 2). Impedimentos — Motivos pessoais imprevistos. WIP: 0 em curso + 1 em revisão.
-- **Dalton:** Fiz — Conclusão do código da issue #31 (Permissões) localmente. Vou fazer — Abrir o PR da #31 após o merge da abertura da sprint. Impedimentos — Aguardar a abertura da sprint (resolvido com este PR). WIP: 1 em curso.
+- **Rodolf:** Fiz — Abertura da Sprint 4 (PR #93, fundido). Início da revisão do PR da #31. Vou fazer — Pausa por motivos pessoais (o #18 transita para o Dia 2). Impedimentos — Motivos pessoais imprevistos. WIP: 0 em curso + 1 em revisão.
+- **Dalton:** Fiz — Conclusão do código da issue #31 (Permissões) e abertura do PR (#94). Vou fazer — Aguardar a revisão do Rodolf. Impedimentos — Nenhum. WIP: 1 em curso + 1 em revisão.
 
 ### Dia 2 (7/12)
+- **Rodolf:** Fiz — Revisão e aprovação do PR #94 (#31). Vou fazer — Issue #18 (Protótipo/Wireframes) e Issue #39 (Auditoria WCAG 2.2). Impedimentos — Nenhum. WIP: 2 em curso.
+- **Dalton:** Fiz — Aguardar merge do PR #94. Vou fazer — Arrancar com a issue #34 (Histórico do Aluno - MVP). Impedimentos — Nenhum. WIP: 1 em curso.
 
 ### Dia 3 (8/12)
 
