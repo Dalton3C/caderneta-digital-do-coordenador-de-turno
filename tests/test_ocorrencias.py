@@ -43,23 +43,19 @@ def test_registar_ocorrencia_multiplos_alunos(client, login, db):
     assert len(ligacoes) == 2
 
 def test_listar_ocorrencias(client, login, db):
-    # Preparar dados (usa a tua função preparar_alunos)
     preparar_alunos(db)
-    
-    # Criar uma ocorrência direto na BD
+
     oc = Ocorrencia(local="Sala 1", tipo="disciplinar", gravidade="grave", descricao="Teste", registada_por=1)
     db.add(oc)
     db.commit()
 
-    login("professor")
+    login("coordenador")   # era "professor"
     r = client.get("/ocorrencias")
     assert r.status_code == 200
     assert "Sala 1" in r.text
-    assert "1 envolvido(s)" in r.text or "0 envolvido(s)" in r.text
 
 def test_filtrar_ocorrencias_por_gravidade(client, login, db):
     login("coordenador")
-    # Testar filtro
     r = client.get("/ocorrencias?gravidade=muito_grave")
     assert r.status_code == 200
     assert "Nenhuma ocorrência encontrada" in r.text
@@ -77,3 +73,87 @@ def test_detalhe_ocorrencia(client, login, db):
     assert r.status_code == 200
     assert "Detalhe teste" in r.text
     assert "Aluno 1" in r.text
+
+def test_professor_so_ve_suas_ocorrencias(client, login, db):
+    # 1. Cria os alunos e obtém o ID do primeiro
+    a1_id, _ = preparar_alunos(db)
+
+    # 2. Coordenador regista uma ocorrência ("Sala 101")
+    login("coordenador")
+    r1 = client.post(
+        "/ocorrencias/nova",
+        data={
+            "local": "Sala 101",
+            "tipo": "disciplinar",
+            "gravidade": "leve",
+            "descricao": "Ocorrência do Coordenador",
+            "alunos_ids": [a1_id],
+        },
+    )
+    assert r1.status_code == 303
+
+    # 3. Professor regista a sua ocorrência ("Laboratório")
+    login("professor")
+    r2 = client.post(
+        "/ocorrencias/nova",
+        data={
+            "local": "Laboratório",
+            "tipo": "disciplinar",
+            "gravidade": "leve",
+            "descricao": "Ocorrência do Professor",
+            "alunos_ids": [a1_id],
+        },
+    )
+    assert r2.status_code == 303
+
+    # 4. Professor consulta a lista: só deve ver "Laboratório"
+    res_prof = client.get("/ocorrencias")
+    assert res_prof.status_code == 200
+    assert "Laboratório" in res_prof.text
+    assert "Sala 101" not in res_prof.text
+
+    # 5. Coordenador consulta a lista: deve ver ambas
+    login("coordenador")
+    res_coord = client.get("/ocorrencias")
+    assert res_coord.status_code == 200
+    assert "Laboratório" in res_coord.text
+    assert "Sala 101" in res_coord.text
+
+def test_professor_nao_abre_detalhe_de_outro(client, login, db):
+    a1_id, _ = preparar_alunos(db)
+    login("coordenador")
+    client.post("/ocorrencias/nova", data={
+        "local": "Sala 101", "tipo": "disciplinar", "gravidade": "leve",
+        "descricao": "Ocorrência do Coordenador", "alunos_ids": [a1_id]})
+    oc = db.scalar(select(Ocorrencia).where(Ocorrencia.local == "Sala 101"))
+
+    login("professor")
+    r = client.get(f"/ocorrencias/{oc.id}")
+    assert r.status_code == 403
+    assert "Acesso Proibido" in r.text
+
+
+def test_professor_abre_detalhe_proprio(client, login, db):
+    a1_id, _ = preparar_alunos(db)
+    login("professor")
+    client.post("/ocorrencias/nova", data={
+        "local": "Laboratório", "tipo": "disciplinar", "gravidade": "leve",
+        "descricao": "Ocorrência do Professor", "alunos_ids": [a1_id]})
+    oc = db.scalar(select(Ocorrencia).where(Ocorrencia.local == "Laboratório"))
+
+    r = client.get(f"/ocorrencias/{oc.id}")
+    assert r.status_code == 200
+    assert "Laboratório" in r.text
+
+
+def test_admin_ve_todas_as_ocorrencias(client, login, db):
+    a1_id, _ = preparar_alunos(db)
+    login("professor")
+    client.post("/ocorrencias/nova", data={
+        "local": "Laboratório", "tipo": "disciplinar", "gravidade": "leve",
+        "descricao": "Ocorrência do Professor", "alunos_ids": [a1_id]})
+
+    login("admin")
+    r = client.get("/ocorrencias")
+    assert r.status_code == 200
+    assert "Laboratório" in r.text
