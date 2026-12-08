@@ -41,7 +41,7 @@ Finalizar o Produto Mínimo Obrigatório (MVP) com a consulta do histórico do a
 - **Dalton:** Fiz — Aguardar merge do PR #94. Vou fazer — Arrancar com a issue #34 (Histórico do Aluno - MVP). Impedimentos — Nenhum. WIP: 1 em curso.
 
 ### Dia 3 (8/12)
-- **Rodolf:** Fiz — Auditoria de acessibilidade e usabilidade (docs/auditorias.md), wireframes (docs/prototipo.md), correção de UI (erros duplicados e alinhamento) e conclusão da US02 (edição de turmas e perfil do aluno). Vou fazer — Iniciar o README (#43) e assumir a issue #34. Impedimentos — Nenhum. WIP: 0 em curso + 1 em revisão.
+- **Rodolf:** Fiz — Auditoria de acessibilidade e usabilidade (docs/auditorias.md), wireframes (docs/prototipo.md), correção de UI (erros duplicados e alinhamento), conclusão da US02 (edição de turmas e perfil do aluno) e **assunção da issue #34 (Histórico do Aluno)**. Vou fazer — Iniciar o README (#43) e assumir a issue #34. Impedimentos — Nenhum. WIP: 0 em curso + 1 em revisão.
 - **Dalton:** Fiz — Revisão e aprovação do PR #96 (#18, #39, #40). Vou fazer — Revisão do PR #97. Impedimentos — Nenhum. WIP: 0.
 
 ### Dia 4 (9/12)
