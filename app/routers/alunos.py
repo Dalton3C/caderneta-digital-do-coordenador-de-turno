@@ -19,9 +19,14 @@ def listar_alunos(
     request: Request,
     db: Annotated[Session, Depends(get_db)],
     user: Annotated[dict, Depends(require_role("admin", "coordenador", "professor"))],
-    q: str = ""
+    q: str = "",
+    turma_id: int | None = None
 ):
     query = select(Aluno).options(joinedload(Aluno.turma)).order_by(Aluno.nome)
+
+    if turma_id:
+        query = query.where(Aluno.turma_id == turma_id)
+        
     if q:
         query = query.where(or_(
             Aluno.nome.ilike(f"%{q}%"),
