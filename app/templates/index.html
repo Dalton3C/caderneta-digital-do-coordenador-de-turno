@@ -1,15 +1,33 @@
 {% extends "base.html" %}
-
-{% block title %}Início - Caderneta Digital{% endblock %}
-
+{% block title %}Dashboard - Caderneta Digital{% endblock %}
 {% block content %}
-<div class="bg-white p-6 rounded-lg shadow">
+<div class="bg-white p-8 rounded-lg shadow-md">
     {% if user %}
-        <h1 class="text-3xl font-bold mb-4">Bem-vindo à Caderneta Digital, {{ user.nome }}!</h1>
-        <p class="text-gray-700">Sessão iniciada com sucesso. Use o menu acima para navegar.</p>
+        <h1 class="text-3xl font-bold mb-2">Bem-vindo, {{ user.nome }}!</h1>
+        <p class="text-gray-600 mb-8">Selecione um dos módulos abaixo para começar a trabalhar.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <a href="/turmas" class="block p-6 bg-blue-50 border border-blue-200 rounded-lg hover:shadow-lg transition-shadow">
+                <h2 class="text-xl font-bold text-blue-800 mb-2">Turmas</h2>
+                <p class="text-sm text-gray-700">Consulte e gerencie a estrutura académica.</p>
+            </a>
+            
+            <a href="/alunos" class="block p-6 bg-green-50 border border-green-200 rounded-lg hover:shadow-lg transition-shadow">
+                <h2 class="text-xl font-bold text-green-800 mb-2">Alunos</h2>
+                <p class="text-sm text-gray-700">Pesquise alunos e consulte o seu histórico.</p>
+            </a>
+            
+            <a href="/ocorrencias" class="block p-6 bg-red-50 border border-red-200 rounded-lg hover:shadow-lg transition-shadow">
+                <h2 class="text-xl font-bold text-red-800 mb-2">Ocorrências</h2>
+                <p class="text-sm text-gray-700">Registe incidentes e aplique medidas.</p>
+            </a>
+        </div>
     {% else %}
-        <h1 class="text-3xl font-bold mb-4">Bem-vindo à Caderneta Digital</h1>
-        <p class="text-gray-700">Por favor, inicie sessão para aceder ao sistema.</p>
+        <div class="text-center py-12">
+            <h1 class="text-3xl font-bold mb-4">Bem-vindo à Caderneta Digital</h1>
+            <p class="text-gray-600 mb-8">Por favor, inicie sessão para aceder ao sistema.</p>
+            <a href="/login" class="bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700 text-lg">Entrar no Sistema</a>
+        </div>
     {% endif %}
 </div>
 {% endblock %}

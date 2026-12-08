@@ -17,13 +17,21 @@
 	<header class="bg-blue-700 text-white shadow-md">
 		<nav class="container mx-auto px-4 py-4 flex justify-between items-center" aria-label="Navegação principal">
 			<a href="/" class="text-xl font-bold focus:outline-none focus:ring-2 focus:ring-white rounded p-1">Caderneta Digital</a>
-			<ul class="flex space-x-4  items-center">
+			<ul class="flex space-x-4 items-center text-sm md:text-base flex-wrap justify-end">
 				{% if user %}
 					<li><a href="/" class="hover:underline focus:outline-none focus:ring-2 focus:ring-white rounded p-1">Início</a></li>
-					<li>
+					<li><a href="/turmas" class="hover:underline focus:outline-none focus:ring-2 focus:ring-white rounded p-1">Turmas</a></li>
+					<li><a href="/alunos" class="hover:underline focus:outline-none focus:ring-2 focus:ring-white rounded p-1">Alunos</a></li>
+					<li><a href="/ocorrencias" class="hover:underline focus:outline-none focus:ring-2 focus:ring-white rounded p-1">Ocorrências</a></li>
+					
+					{% if user.role == 'admin' %}
+						<li><a href="/admin/painel" class="text-yellow-300 hover:underline focus:outline-none focus:ring-2 focus:ring-white rounded p-1">Admin</a></li>
+					{% endif %}
+					
+					<li class="pl-4 border-l border-blue-400">
 						<form action="/logout" method="post" class="inline">
 							<input type="hidden" name="csrf_token" value="{{ request.session.get('csrf_token', '') }}">
-							<button type="submit" class="hover:underline focus:outline-none focus:ring-2 focus:ring-white rounded p-1">Sair</button>
+							<button type="submit" class="hover:underline focus:outline-none focus:ring-2 focus:ring-white rounded p-1">Sair ({{ user.nome.split(' ')[0] }})</button>
 						</form>
 					</li>
 				{% else %}
