@@ -6,17 +6,58 @@
     <a href="/alunos" class="text-blue-600 hover:underline">&larr; Voltar à lista</a>
 </div>
 
-<div class="bg-white p-6 rounded-lg shadow">
-    <h2 class="text-xl font-bold mb-4">{{ aluno.nome }}</h2>
-    <ul class="space-y-2 text-sm text-gray-700">
-        <li><strong class="text-gray-900">Nº de Processo:</strong> {{ aluno.numero_processo }}</li>
-        <li><strong class="text-gray-900">Data de Nascimento:</strong> {{ aluno.data_nascimento.strftime('%d/%m/%Y') }}</li>
-        <li><strong class="text-gray-900">Turma:</strong> {{ aluno.turma.nome }} ({{ aluno.turma.ano_lectivo }})</li>
-        <li><strong class="text-gray-900">Estado:</strong> {% if aluno.activo %}Ativo{% else %}Inativo{% endif %}</li>
-    </ul>
-    
-    <div class="mt-8 p-4 bg-blue-50 border border-blue-200 rounded text-blue-800 text-sm">
-        <strong>Nota:</strong> O histórico de ocorrências e medidas deste aluno estará disponível aqui assim que a issue #34 for concluída.
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- Coluna Esquerda: Informação do Aluno -->
+    <div class="md:col-span-1">
+        <div class="bg-white p-6 rounded-lg shadow h-fit">
+            <h2 class="text-xl font-bold mb-4 border-b pb-2">{{ aluno.nome }}</h2>
+            <ul class="space-y-2 text-sm text-gray-700">
+                <li><strong class="text-gray-900">Nº de Processo:</strong> {{ aluno.numero_processo }}</li>
+                <li><strong class="text-gray-900">Data de Nascimento:</strong> {{ aluno.data_nascimento.strftime('%d/%m/%Y') }}</li>
+                <li><strong class="text-gray-900">Turma:</strong> {{ aluno.turma.nome }} ({{ aluno.turma.ano_lectivo }})</li>
+                <li><strong class="text-gray-900">Estado:</strong> 
+                    <span class="px-2 py-1 rounded text-xs font-bold {{ 'bg-green-100 text-green-800' if aluno.activo else 'bg-red-100 text-red-800' }}">
+                        {{ 'Ativo' if aluno.activo else 'Inativo' }}
+                    </span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Coluna Direita: Histórico -->
+    <div class="md:col-span-2">
+        <div class="bg-white p-6 rounded-lg shadow">
+            <h2 class="text-xl font-bold mb-4 border-b pb-2">Histórico de Ocorrências</h2>
+            
+            <div class="space-y-6">
+                {% for oc_aluno in ocorrencias %}
+                <div class="border-l-4 border-red-500 pl-4 py-1">
+                    <div class="flex justify-between items-start mb-1">
+                        <h3 class="font-bold text-gray-800">Ocorrência em {{ oc_aluno.ocorrencia.local }}</h3>
+                        <span class="text-xs text-gray-500">{{ oc_aluno.ocorrencia.data_hora.strftime('%d/%m/%Y') }}</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-2"><strong>Papel:</strong> <span class="capitalize">{{ oc_aluno.papel }}</span></p>
+                    <p class="text-sm text-gray-700 bg-gray-50 p-2 rounded mb-2">{{ oc_aluno.ocorrencia.descricao }}</p>
+                    
+                    <!-- Medidas associadas -->
+                    {% if oc_aluno.medidas %}
+                    <div class="mt-2 pl-2 border-l-2 border-blue-300">
+                        <p class="text-xs font-bold text-blue-800 mb-1">Medidas Aplicadas:</p>
+                        <ul class="space-y-1 text-sm text-gray-700">
+                            {% for medida in oc_aluno.medidas %}
+                            <li>• <strong>{{ medida.tipo }}</strong> - {{ medida.descricao }} 
+                                <span class="text-xs px-1 rounded bg-blue-100 text-blue-800">{{ medida.estado }}</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                </div>
+                {% else %}
+                <p class="text-gray-500 italic text-sm">Este aluno não tem ocorrências registadas.</p>
+                {% endfor %}
+            </div>
+        </div>
     </div>
 </div>
 {% endblock %}

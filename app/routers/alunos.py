@@ -4,12 +4,12 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
 from sqlalchemy import or_, select
-from sqlalchemy.orm import Session, joinedload
+from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.database import get_db
 from app.deps import require_role
 from app.flash import flash
-from app.models import Aluno, Turma
+from app.models import Aluno, Ocorrencia, OcorrenciaAluno, Turma
 from app.templating import templates
 
 router = APIRouter(prefix="/alunos")
@@ -96,13 +96,23 @@ def detalhe_aluno(
     db: Annotated[Session, Depends(get_db)],
     user: Annotated[dict, Depends(require_role("admin", "coordenador", "professor"))],
 ):
-    aluno = db.scalar(
-        select(Aluno).options(joinedload(Aluno.turma)).where(Aluno.id == id)
-    )
+    aluno = db.scalar(select(Aluno).options(joinedload(Aluno.turma)).where(Aluno.id == id))
     if not aluno:
         raise HTTPException(status_code=404, detail="Aluno não encontrado")
         
+    # Procurar todas as ocorrências onde este aluno está envolvido
+    ocorrencias = db.scalars(
+        select(OcorrenciaAluno)
+        .options(
+            joinedload(OcorrenciaAluno.ocorrencia).joinedload(Ocorrencia.autor),
+            selectinload(OcorrenciaAluno.medidas)
+        )
+        .where(OcorrenciaAluno.aluno_id == id)
+        .join(Ocorrencia, OcorrenciaAluno.ocorrencia_id == Ocorrencia.id)
+        .order_by(Ocorrencia.data_hora.desc())
+    ).all()
+
     return templates.TemplateResponse(
         request, "alunos/detalhe.html", 
-        {"aluno": aluno, "titulo": f"Perfil de {aluno.nome}", "user": user}
+        {"aluno": aluno, "ocorrencias": ocorrencias, "titulo": f"Perfil de {aluno.nome}", "user": user}
     )
