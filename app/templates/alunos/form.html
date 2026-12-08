@@ -6,12 +6,6 @@
 <div class="max-w-lg mx-auto bg-white p-8 rounded-lg shadow-md mt-10">
     <h1 class="text-2xl font-bold mb-6 text-center">Registar Novo Aluno</h1>
 
-    {% if erro %}
-    <div class="mb-4 bg-red-100 border-l-4 border-red-500 text-red-700 p-4">
-        {{ erro }}
-    </div>
-    {% endif %}
-
     <form method="post" action="/alunos/novo" class="space-y-4">
 		<input type="hidden" name="csrf_token" value="{{ request.session.get('csrf_token', '') }}">
         <div>
