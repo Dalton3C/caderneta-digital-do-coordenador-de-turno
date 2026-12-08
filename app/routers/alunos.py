@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Form, Request
+from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session, joinedload
@@ -88,3 +88,21 @@ def novo_aluno(
     
     flash(request, "sucesso", "Aluno registado com sucesso.")
     return RedirectResponse("/alunos", status_code=303)
+
+@router.get("/{id}")
+def detalhe_aluno(
+    request: Request,
+    id: int,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[dict, Depends(require_role("admin", "coordenador", "professor"))],
+):
+    aluno = db.scalar(
+        select(Aluno).options(joinedload(Aluno.turma)).where(Aluno.id == id)
+    )
+    if not aluno:
+        raise HTTPException(status_code=404, detail="Aluno não encontrado")
+        
+    return templates.TemplateResponse(
+        request, "alunos/detalhe.html", 
+        {"aluno": aluno, "titulo": f"Perfil de {aluno.nome}", "user": user}
+    )

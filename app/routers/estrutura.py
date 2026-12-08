@@ -1,7 +1,7 @@
 import re
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Form, Request
+from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -80,11 +80,17 @@ def nova(
     erros = validar(db, nome, ano_lectivo, *ids)
     if not erros and db.scalar(select(Turma).where(Turma.nome == nome.strip(), Turma.ano_lectivo == ano_lectivo.strip())):
         erros["nome"] = "Já existe uma turma com este nome neste ano lectivo. Escolha outro nome."
+        
     if erros:
         valores = {"nome": nome, "ano_lectivo": ano_lectivo, "turno_id": ids[0], "curso_id": ids[1], "classe_id": ids[2]}
         return templates.TemplateResponse(request, "turmas/form.html",
                                           {"titulo": "Nova turma", "valores": valores, "erros": erros, **opcoes(db)},
                                           status_code=400)
+        
+    assert ids[0] is not None
+    assert ids[1] is not None
+    assert ids[2] is not None
+    
     db.add(Turma(nome=nome.strip(), ano_lectivo=ano_lectivo.strip(),
                  turno_id=ids[0], curso_id=ids[1], classe_id=ids[2]))
     try:
@@ -94,4 +100,94 @@ def nova(
         flash(request, "erro", "Não foi possível guardar a turma. Tente novamente.")
         return RedirectResponse("/turmas/nova", status_code=303)
     flash(request, "sucesso", "Turma criada com sucesso.")
+    return RedirectResponse("/turmas", status_code=303)
+
+# --- Rotas de Detalhe e Edição de Turmas ---
+
+@router.get("/{id}")
+def detalhe_turma(
+    request: Request,
+    id: int,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[dict, Depends(require_role("admin", "coordenador", "professor"))],
+):
+    turma = db.scalar(
+        select(Turma).options(
+            joinedload(Turma.turno), joinedload(Turma.curso), joinedload(Turma.classe)
+        ).where(Turma.id == id)
+    )
+    if not turma:
+        raise HTTPException(status_code=404, detail="Turma não encontrada")
+    
+    # Vamos buscar os alunos desta turma
+    from app.models import Aluno
+    alunos = db.scalars(select(Aluno).where(Aluno.turma_id == id).order_by(Aluno.nome)).all()
+    
+    return templates.TemplateResponse(
+        request, "turmas/detalhe.html", 
+        {"turma": turma, "alunos": alunos, "titulo": f"Turma {turma.nome}", "user": user}
+    )
+
+@router.get("/{id}/editar")
+def editar_turma_form(
+    request: Request,
+    id: int,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[dict, Depends(require_role("admin"))],
+):
+    turma = db.get(Turma, id)
+    if not turma:
+        raise HTTPException(status_code=404, detail="Turma não encontrada")
+        
+    valores = {
+        "nome": turma.nome, "ano_lectivo": turma.ano_lectivo,
+        "turno_id": turma.turno_id, "curso_id": turma.curso_id, "classe_id": turma.classe_id
+    }
+    return templates.TemplateResponse(
+        request, "turmas/form.html",
+        {"titulo": f"Editar Turma {turma.nome}", "valores": valores, "erros": {}, "form_action": f"/turmas/{id}/editar", **opcoes(db)}
+    )
+
+@router.post("/{id}/editar")
+def editar_turma(
+    request: Request,
+    id: int,
+    db: Annotated[Session, Depends(get_db)],       # <-- MOVIDO PARA CIMA
+    user: Annotated[dict, Depends(require_role("admin"))], # <-- MOVIDO PARA CIMA
+    nome: Annotated[str, Form()] = "",
+    ano_lectivo: Annotated[str, Form()] = "",
+    turno_id: Annotated[str, Form()] = "",
+    curso_id: Annotated[str, Form()] = "",
+    classe_id: Annotated[str, Form()] = "",
+):
+    turma = db.get(Turma, id)
+    if not turma:
+        raise HTTPException(status_code=404, detail="Turma não encontrada")
+
+    ids = (como_int(turno_id), como_int(curso_id), como_int(classe_id))
+    erros = validar(db, nome, ano_lectivo, *ids)
+    
+    if not erros and db.scalar(select(Turma).where(Turma.nome == nome.strip(), Turma.ano_lectivo == ano_lectivo.strip(), Turma.id != id)):
+        erros["nome"] = "Já existe outra turma com este nome neste ano lectivo."
+
+    if erros:
+        valores = {"nome": nome, "ano_lectivo": ano_lectivo, "turno_id": ids[0], "curso_id": ids[1], "classe_id": ids[2]}
+        return templates.TemplateResponse(
+            request, "turmas/form.html",
+            {"titulo": "Editar Turma", "valores": valores, "erros": erros, "form_action": f"/turmas/{id}/editar", **opcoes(db)},
+            status_code=400
+        )
+        
+    assert ids[0] is not None
+    assert ids[1] is not None
+    assert ids[2] is not None
+        
+    turma.nome = nome.strip()
+    turma.ano_lectivo = ano_lectivo.strip()
+    turma.turno_id = ids[0]
+    turma.curso_id = ids[1]
+    turma.classe_id = ids[2]
+    db.commit()
+    
+    flash(request, "sucesso", "Turma atualizada com sucesso.")
     return RedirectResponse("/turmas", status_code=303)

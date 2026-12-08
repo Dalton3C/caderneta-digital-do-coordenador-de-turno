@@ -6,8 +6,8 @@
 <div class="max-w-lg mx-auto bg-white p-8 rounded-lg shadow-md mt-10">
     <h1 class="text-2xl font-bold mb-6 text-center">Criar Nova Turma</h1>
 
-    <form method="post" action="/turmas/nova" class="space-y-4">
-         <input type="hidden" name="csrf_token" value="{{ request.session.get('csrf_token', '') }}">
+    <form method="post" action="{{ form_action | default('/turmas/nova') }}" class="space-y-4">
+		<input type="hidden" name="csrf_token" value="{{ request.session.get('csrf_token', '') }}">
         <div>
             <label for="nome" class="block text-sm font-medium text-gray-700 mb-1">Nome da Turma</label>
             <input type="text" id="nome" name="nome" value="{{ valores.nome or '' }}" required
