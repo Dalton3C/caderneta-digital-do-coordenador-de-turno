@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Perfil de {{ aluno.nome }} - Caderneta Digital{% endblock %}
+{% block content %}
+<div class="mb-6 flex justify-between items-center">
+    <h1 class="text-2xl font-bold">Perfil do Aluno</h1>
+    <a href="/alunos" class="text-blue-600 hover:underline">&larr; Voltar à lista</a>
+</div>
+
+<div class="bg-white p-6 rounded-lg shadow">
+    <h2 class="text-xl font-bold mb-4">{{ aluno.nome }}</h2>
+    <ul class="space-y-2 text-sm text-gray-700">
+        <li><strong class="text-gray-900">Nº de Processo:</strong> {{ aluno.numero_processo }}</li>
+        <li><strong class="text-gray-900">Data de Nascimento:</strong> {{ aluno.data_nascimento.strftime('%d/%m/%Y') }}</li>
+        <li><strong class="text-gray-900">Turma:</strong> {{ aluno.turma.nome }} ({{ aluno.turma.ano_lectivo }})</li>
+        <li><strong class="text-gray-900">Estado:</strong> {% if aluno.activo %}Ativo{% else %}Inativo{% endif %}</li>
+    </ul>
+    
+    <div class="mt-8 p-4 bg-blue-50 border border-blue-200 rounded text-blue-800 text-sm">
+        <strong>Nota:</strong> O histórico de ocorrências e medidas deste aluno estará disponível aqui assim que a issue #34 for concluída.
+    </div>
+</div>
+{% endblock %}

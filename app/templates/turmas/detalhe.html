@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ turma.nome }} - Caderneta Digital{% endblock %}
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold">Turma {{ turma.nome }}</h1>
+    <div class="space-x-2">
+        {% if user.role == 'admin' %}
+        <a href="/turmas/{{ turma.id }}/editar" class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700">Editar Turma</a>
+        {% endif %}
+        <a href="/turmas" class="text-blue-600 hover:underline py-2">&larr; Voltar</a>
+    </div>
+</div>
+
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h2 class="text-lg font-bold border-b pb-2 mb-4">Informação da Turma</h2>
+    <ul class="grid grid-cols-2 gap-4 text-sm">
+        <li><strong class="text-gray-600">Ano Lectivo:</strong> {{ turma.ano_lectivo }}</li>
+        <li><strong class="text-gray-600">Turno:</strong> {{ turma.turno.nome }}</li>
+        <li><strong class="text-gray-600">Curso:</strong> {{ turma.curso.nome }}</li>
+        <li><strong class="text-gray-600">Classe:</strong> {{ turma.classe.designacao }}</li>
+    </ul>
+</div>
+
+<div class="bg-white rounded-lg shadow overflow-hidden">
+    <div class="p-4 border-b bg-gray-50"><h2 class="font-bold">Alunos Inscritos ({{ alunos|length }})</h2></div>
+    <table class="w-full text-left border-collapse">
+        <thead class="bg-gray-100 border-b">
+            <tr>
+                <th scope="col" class="p-4 font-semibold">Nº Processo</th>
+                <th scope="col" class="p-4 font-semibold">Nome</th>
+                <th scope="col" class="p-4 font-semibold">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for aluno in alunos %}
+            <tr class="border-b hover:bg-gray-50">
+                <td class="p-4">{{ aluno.numero_processo }}</td>
+                <td class="p-4 font-medium">{{ aluno.nome }}</td>
+                <td class="p-4"><a href="/alunos/{{ aluno.id }}" class="text-blue-600 hover:underline">Ver Perfil</a></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3" class="p-4 text-center text-gray-500">Nenhum aluno nesta turma.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
