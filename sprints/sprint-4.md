@@ -45,7 +45,7 @@ Finalizar o Produto Mínimo Obrigatório (MVP) com a consulta do histórico do a
 - **Dalton:** Fiz — Revisão e aprovação do PR #96 (#18, #39, #40). Vou fazer — Revisão do PR #97. Impedimentos — Nenhum. WIP: 0.
 
 ### Dia 4 (9/12)
-- **Rodolf:** Fiz — Fecho do README (#43), regras de uso de IA, seed com ocorrências/medidas, e preparação das evidências e fecho da Sprint. Vou fazer — Tag e Release. Impedimentos — Nenhum. WIP: 0.
+- **Rodolf:** Fiz — Fecho do README (#43), regras de uso de IA, seed com ocorrências/medidas (#32), melhorias de UI (links de navegação e botões de voltar dinâmicos) e preparação do fecho da Sprint. Vou fazer — Tag e Release. Impedimentos — Nenhum. WIP: 0.
 - **Dalton:** Fiz — Revisão dos PRs abertos. Vou fazer — Preparar a defesa. Impedimentos — Nenhum. WIP: 0.
 
 ## Revisão (9/12)
