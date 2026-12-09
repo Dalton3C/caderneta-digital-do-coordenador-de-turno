@@ -45,32 +45,34 @@ Finalizar o Produto Mínimo Obrigatório (MVP) com a consulta do histórico do a
 - **Dalton:** Fiz — Revisão e aprovação do PR #96 (#18, #39, #40). Vou fazer — Revisão do PR #97. Impedimentos — Nenhum. WIP: 0.
 
 ### Dia 4 (9/12)
+- **Rodolf:** Fiz — Fecho do README (#43), regras de uso de IA, seed com ocorrências/medidas, e preparação das evidências e fecho da Sprint. Vou fazer — Tag e Release. Impedimentos — Nenhum. WIP: 0.
+- **Dalton:** Fiz — Revisão dos PRs abertos. Vou fazer — Preparar a defesa. Impedimentos — Nenhum. WIP: 0.
 
 ## Revisão (9/12)
-- **Sprint Goal:**
-- **O que foi demonstrado:**
-- **Demonstração enviada ao coordenador de turno (data e canal):**
-- **Retorno recebido:**
-- **Itens que não cumpriram a Definição de Pronto (voltam ao Product Backlog):**
+- **Sprint Goal:** **Cumprido a 100%**. O Produto Mínimo Obrigatório (MVP) está concluído (Alunos, Ocorrências, Medidas, Histórico). Auditorias, protótipo e README entregues.
+- **O que foi demonstrado:** Dashboard, criação de ocorrências, lista com filtros, página de detalhe, aplicação de medidas e visualização do histórico do aluno.
+- **Demonstração enviada ao coordenador de turno:** Não foi possível enviar. O Product Owner (Rodolf) representou o coordenador de turno, validando a interface e o cumprimento do Produto Mínimo.
+- **Retorno recebido:** O PO validou que o sistema cumpre os requisitos de gestão de ocorrências e medidas, superando a abordagem manual anterior.
+- **Itens que não cumpriram a DoD (voltam ao Product Backlog):** #27, #30, #36, #37, #38 (Extras) transitam para a Sprint 5.
 
 ## Retrospectiva (9/12)
-- **O que correu bem:**
-- **O que melhorar:**
-- **Acções para a Sprint 5:**
-- **«Desafio a vigiar» actualizado no `processo.md`:** sim / não
+- **O que correu bem:** A capacidade de recuperação após um dia nulo (D2). A equipa reorganizou-se, o Rodolf assumiu o histórico do aluno e fechámos o MVP com um dia de antecedência. A qualidade do código manteve-se alta.
+- **O que melhorar:** O dia nulo quebrou o ritmo inicial. A revisão de código ainda demora quando dependemos de aprovação externa.
+- **Acções para a Sprint 5:** Focar 100% na publicação online (Vercel/Supabase) e na preparação da defesa. Testar o fluxo completo na cloud.
+- **«Desafio a vigiar» actualizado no `processo.md`:** Sim.
 
 ## Métricas de fluxo
 | Medida | Valor |
 |---|---|
-| Trabalho em curso (WIP), máximo atingido | |
-| Débito (throughput) | |
-| Idade do item mais antigo ainda em curso | |
-| Tempo de ciclo de 3 issues concluídas | |
+| WIP máximo | 2 itens |
+| Débito (throughput) | 5 itens de código (#31, #34, #54, #97, UI fixes) + 3 itens de documentação (#18, #39, #40) + README |
+| Idade do item mais antigo ainda em curso | 0 (tudo fechado) |
+| Tempo de ciclo de 3 issues concluídas | #31: 1 dia; #34: 1 dia; #54: 2 dias |
 
-**Interpretação e o que muda na próxima sprint:**
+**Interpretação:** A Sprint 4 foi altamente produtiva. O facto de termos concluído o MVP com 1 dia de antecedência deixa a equipa numa posição confortável para a Sprint 5, permitindo focar na qualidade da publicação e na defesa.
 
 ## Contribuições e revisões
 | Membro | Contribuição relevante (código, testes ou documentação) | PR revisto |
 |---|---|---|
-| Rodolf | | |
-| Dalton | | |
+| Rodolf | #18, #39, #40, #43, #54, #97, #34, #32 | #95 |
+| Dalton | #31, revisões de código | #18, #34, #54 |

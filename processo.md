@@ -117,20 +117,29 @@ Para gerir o nosso trabalho, usamos o Scrum para a estrutura de eventos e o Kanb
 
 ## Regras de uso da IA
 
-(Actividade 8 — Sprint 2. Ver também [docs/ia.md](docs/ia.md).)
+(Actividade 8 — Concluída na Sprint 4)
+
+Seguimos as 4 regras estipuladas no enunciado para o uso de Inteligência Artificial:
+1. **Verificação:** Todas as sugestões da IA (código ou texto) foram verificadas nas fontes oficiais (Scrum Guide, documentação do FastAPI, SQLAlchemy, etc.).
+2. **Registo:** O uso da IA está registado no ficheiro [docs/ia.md](docs/ia.md), indicando a ferramenta, a finalidade e a parte do trabalho.
+3. **Domínio individual:** Cada membro da equipa consegue explicar sozinho qualquer trecho de código ou decisão documental que tenha usado IA para ajudar a estruturar.
+4. **Autoria do processo:** O processo ágil (commits, PRs, issues, gestão do quadro) foi realizado exclusivamente pelos membros do grupo.
+
+*Fonte: Enunciado do Lab02 (página 4).*
 
 ## Desafio a vigiar
 
-**Desafio actual (Sprint 3):** Gestão de dependências de hardware e infraestrutura externa.
+**Desafio actual (Sprint 4):** Gestão de dependências de hardware/infraestrutura externa e imprevistos pessoais.
 
 **O que aconteceu:** 
 1. Na Sprint 1, o computador do Dalton avariou, bloqueando o caminho crítico (#9).
 2. Na Sprint 2, a falta de familiaridade com as ferramentas atrasou o arranque.
 3. Na Sprint 3, o posto de energia do bairro do Dalton queimou, deixando-o sem eletricidade durante 2 dias. O Rodolf assumiu o caminho crítico (#26) para não parar a sprint.
+4. Na Sprint 4, o Dia 2 foi um dia nulo (imprevistos pessoais de ambos os membros). A equipa recuperou no Dia 3 com o Rodolf a assumir a issue #34 (Histórico do Aluno) e concluiu o MVP (Produto Mínimo Obrigatório) com um dia de antecedência.
 
 **Fundamentação teórica (Ahmad, Markkula & Oivo, 2013):**
 O estudo indica que a adoção de métodos ágeis traz benefícios claros, como **maior satisfação da equipa e capacidade de adaptação a mudanças**. No entanto, aponta desafios, como a **dificuldade em manter um ritmo sustentável (sustainable pace)** quando há bloqueios externos, e a necessidade de uma **comunicação e colaboração intensas** para superar imprevistos.
-*   **Decisão do grupo:** O desafio que escolhemos vigiar é a *dependência de infraestrutura externa* (falhas de hardware).
-*   **Acção concreta:** Implementámos a regra de "revezamento no caminho crítico". Se um membro ficar inoperacional por falha técnica, o outro assume a issue prioritária imediatamente (como aconteceu hoje com o #26), registando a alteração no `sprint-N.md`, em vez de deixar a equipa parada.
+*   **Decisão do grupo:** O desafio que escolhemos vigiar é a *dependência de infraestrutura externa* (falhas de hardware) e a *ocorrência de imprevistos pessoais*.
+*   **Acção concreta:** Implementámos a regra de "revezamento no caminho crítico". Se um membro ficar inoperacional por falha técnica ou motivos pessoais, o outro assume a issue prioritária imediatamente (como aconteceu com o #26 na Sprint 3 e com o #34 na Sprint 4), registando a alteração no `sprint-N.md`, em vez de deixar a equipa parada e comprometer o Sprint Goal.
 
 *Fonte: Ahmad, Markkula e Oivo (2013). Kanban in software engineering: A systematic mapping study.*

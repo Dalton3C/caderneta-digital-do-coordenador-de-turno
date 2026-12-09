@@ -26,3 +26,5 @@ Regras (do enunciado): verificar tudo nas fontes oficiais; indicar ferramenta, f
 | 04/12/2026 | Rodolf | Claude | Criar rotas, templates e testes para a lista e detalhe de ocorrências (com filtros) | Lista de Ocorrências (#28) | Executado `ruff` e `pytest` |
 | 05/12/2026 | Rodolf | Claude | Criar modelo de Medida (FK composta), rota POST, interface no detalhe da ocorrência e testes de permissão | Registo de Medidas (#29) | Executado `ruff` e `pytest`; verificado na documentação do SQLAlchemy |
 | 08/12/2026 | Rodolf | DeepSeek | Correção de bugs visuais (alinhamento, erros duplicados), criação dos wireframes e auditorias (WCAG/Nielsen), e expansão da US02 (editar turma, ver perfil do aluno) | Protótipo, Auditorias e UI (#18, #39, #40, #54) | Verificado nas WCAG 2.2 e Heurísticas de Nielsen |
+| 08/12/2026 | Rodolf | DeepSeek | Corrigir erros de tipagem no VS Code, criar o dashboard e a barra de navegação | UI e Navegação (#34) | Verificado no browser e com `pytest` |
+| 09/12/2026 | Rodolf | DeepSeek | Escrever o conteúdo do README e as funções de seed com dados fictícios | README (#43) e seed (#32) | Verificado com `ruff` e a correr a app localmente |

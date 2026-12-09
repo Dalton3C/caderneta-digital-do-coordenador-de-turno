@@ -3,7 +3,17 @@ from datetime import date
 from sqlalchemy import select
 
 from app.database import SessionLocal
-from app.models import Aluno, Classe, Curso, Turma, Turno, Utilizador
+from app.models import (
+    Aluno,
+    Classe,
+    Curso,
+    Medida,
+    Ocorrencia,
+    OcorrenciaAluno,
+    Turma,
+    Turno,
+    Utilizador,
+)
 from app.security import hash_password
 
 # Dados FICTÍCIOS, só para desenvolvimento e demonstração local.
@@ -64,6 +74,43 @@ def semear_alunos(db):
                 turma_id=turma.id
             ))
 
+def semear_ocorrencias(db):
+    # Procura o admin e os alunos
+    admin = db.query(Utilizador).filter_by(perfil="admin").first()
+    alunos = db.query(Aluno).limit(3).all()
+    if not admin or not alunos:
+        return
+
+    # Ocorrência 1 (Já com medida)
+    if not db.query(Ocorrencia).filter_by(local="Pátio Principal").first():
+        oc1 = Ocorrencia(
+            local="Pátio Principal", tipo="disciplinar", gravidade="grave",
+            descricao="Discussão acesa entre alunos durante o intervalo.", registada_por=admin.id
+        )
+        db.add(oc1)
+        db.flush()
+
+        # Associar os 2 primeiros alunos
+        db.add(OcorrenciaAluno(ocorrencia_id=oc1.id, aluno_id=alunos[0].id, papel="autor"))
+        db.add(OcorrenciaAluno(ocorrencia_id=oc1.id, aluno_id=alunos[1].id, papel="vitima"))
+        db.flush()
+
+        # Adicionar uma medida ao aluno 1
+        db.add(Medida(
+            ocorrencia_id=oc1.id, aluno_id=alunos[0].id, tipo="Advertência Escrita",
+            descricao="Aluno advertido formalmente.", decidida_por=admin.id, data_aplicacao=date.today()
+        ))
+
+    # Ocorrência 2 (Sem medida ainda)
+    if not db.query(Ocorrencia).filter_by(local="Sala 12").first():
+        oc2 = Ocorrencia(
+            local="Sala 12", tipo="pedagogico", gravidade="leve",
+            descricao="Aluno recorrentemente sem material.", registada_por=admin.id
+        )
+        db.add(oc2)
+        db.flush()
+        db.add(OcorrenciaAluno(ocorrencia_id=oc2.id, aluno_id=alunos[2].id, papel="envolvido"))
+
 def main() -> None:
     with SessionLocal() as db:
         for nome, email, perfil in UTILIZADORES:
@@ -73,6 +120,7 @@ def main() -> None:
                               password_hash=hash_password(SENHA_DEMO)))
         semear_estrutura(db)
         semear_alunos(db)
+        semear_ocorrencias(db)
         db.commit()
         print(f"Utilizadores na base de dados: {len(db.scalars(select(Utilizador)).all())}")
 
