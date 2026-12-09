@@ -33,7 +33,11 @@
             <tr class="border-b hover:bg-gray-50">
                 <td class="p-4">{{ aluno.numero_processo }}</td>
                 <td class="p-4 font-medium">{{ aluno.nome }}</td>
-                <td class="p-4">{{ aluno.turma.nome }}</td>
+                <td class="p-4">
+					<a href="/turmas/{{ aluno.turma.id }}" class="text-blue-600 hover:underline">
+						{{ aluno.turma.nome }}
+					</a>
+				</td>
                 <td class="p-4">
                     <!-- Futura página de histórico (#34) -->
                     <a href="/alunos/{{ aluno.id }}" class="text-blue-600 hover:underline">Ver Perfil</a>
