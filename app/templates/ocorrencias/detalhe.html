@@ -5,7 +5,7 @@
 {% block content %}
 <div class="mb-6 flex justify-between items-center">
     <h1 class="text-2xl font-bold">Detalhe da Ocorrência #{{ ocorrencia.id }}</h1>
-    <a href="/ocorrencias" class="text-blue-600 hover:underline">&larr; Voltar à lista</a>
+    <a href="javascript:history.back()" class="text-blue-600 hover:underline">&larr; Voltar</a>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -78,11 +78,13 @@
             <li><strong class="text-gray-600">Gravidade:</strong> <span class="capitalize">{{ ocorrencia.gravidade.replace('_', ' ') }}</span></li>
             <li><strong class="text-gray-600">Estado:</strong> <span class="capitalize">{{ ocorrencia.estado.replace('_', ' ') }}</span></li>
         </ul>
-        <h2 class="text-lg font-bold mb-4 border-b pb-2">Alunos Envolvidos</h2>
+		<h2 class="text-lg font-bold mb-4 border-b pb-2">Alunos Envolvidos</h2>
         <ul class="space-y-2">
             {% for ligacao in ocorrencia.alunos %}
-            <li class="bg-gray-50 p-2 rounded text-sm flex justify-between">
-                <span>{{ ligacao.aluno.nome }}</span>
+            <li class="bg-gray-50 p-2 rounded text-sm flex justify-between hover:bg-gray-100 transition-colors">
+                <a href="/alunos/{{ ligacao.aluno.id }}" class="font-medium text-blue-700 hover:underline">
+                    {{ ligacao.aluno.nome }}
+                </a>
                 <span class="text-gray-500 font-mono text-xs">{{ ligacao.aluno.numero_processo }}</span>
             </li>
             {% endfor %}

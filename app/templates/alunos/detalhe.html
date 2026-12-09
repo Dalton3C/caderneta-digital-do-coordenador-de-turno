@@ -3,18 +3,25 @@
 {% block content %}
 <div class="mb-6 flex justify-between items-center">
     <h1 class="text-2xl font-bold">Perfil do Aluno</h1>
-    <a href="/alunos" class="text-blue-600 hover:underline">&larr; Voltar à lista</a>
-</div>
+	<a href="javascript:history.back()" class="text-blue-600 hover:underline">&larr; Voltar</a></div>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
     <!-- Coluna Esquerda: Informação do Aluno -->
     <div class="md:col-span-1">
         <div class="bg-white p-6 rounded-lg shadow h-fit">
             <h2 class="text-xl font-bold mb-4 border-b pb-2">{{ aluno.nome }}</h2>
-            <ul class="space-y-2 text-sm text-gray-700">
+			<ul class="space-y-2 text-sm text-gray-700">
                 <li><strong class="text-gray-900">Nº de Processo:</strong> {{ aluno.numero_processo }}</li>
                 <li><strong class="text-gray-900">Data de Nascimento:</strong> {{ aluno.data_nascimento.strftime('%d/%m/%Y') }}</li>
-                <li><strong class="text-gray-900">Turma:</strong> {{ aluno.turma.nome }} ({{ aluno.turma.ano_lectivo }})</li>
+                
+                <!-- Link adicionado aqui -->
+                <li>
+                    <strong class="text-gray-900">Turma:</strong> 
+                    <a href="/turmas/{{ aluno.turma.id }}" class="text-blue-600 hover:underline">
+                        {{ aluno.turma.nome }} ({{ aluno.turma.ano_lectivo }})
+                    </a>
+                </li>
+
                 <li><strong class="text-gray-900">Estado:</strong> 
                     <span class="px-2 py-1 rounded text-xs font-bold {{ 'bg-green-100 text-green-800' if aluno.activo else 'bg-red-100 text-red-800' }}">
                         {{ 'Ativo' if aluno.activo else 'Inativo' }}
