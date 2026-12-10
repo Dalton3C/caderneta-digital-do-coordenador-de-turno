@@ -142,4 +142,6 @@ O estudo indica que a adoção de métodos ágeis traz benefícios claros, como 
 *   **Decisão do grupo:** O desafio que escolhemos vigiar é a *dependência de infraestrutura externa* (falhas de hardware) e a *ocorrência de imprevistos pessoais*.
 *   **Acção concreta:** Implementámos a regra de "revezamento no caminho crítico". Se um membro ficar inoperacional por falha técnica ou motivos pessoais, o outro assume a issue prioritária imediatamente (como aconteceu com o #26 na Sprint 3 e com o #34 na Sprint 4), registando a alteração no `sprint-N.md`, em vez de deixar a equipa parada e comprometer o Sprint Goal.
 
+**Limitação Conhecida (Sprint 5):** A filtragem de alunos por tutela exige uma alteração profunda na base de dados. A equipa decidiu manter a listagem global de alunos para garantir a estabilidade do MVP, documentando esta limitação em vez de introduzir um risco desnecessário a 48 horas da entrega.
+
 *Fonte: Ahmad, Markkula e Oivo (2013). Kanban in software engineering: A systematic mapping study.*

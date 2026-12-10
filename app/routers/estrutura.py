@@ -191,3 +191,25 @@ def editar_turma(
     
     flash(request, "sucesso", "Turma atualizada com sucesso.")
     return RedirectResponse("/turmas", status_code=303)
+
+@router.post("/{id}/apagar")
+def apagar_turma(
+    request: Request,
+    id: int,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[dict, Depends(require_role("admin"))]
+):
+    turma = db.get(Turma, id)
+    if not turma:
+        raise HTTPException(status_code=404, detail="Turma não encontrada")
+    
+    try:
+        db.delete(turma)
+        db.commit()
+        flash(request, "sucesso", "Turma apagada com sucesso.")
+    except IntegrityError:
+        db.rollback()
+        # A FK protegeu a base de dados. Avisamos o utilizador.
+        flash(request, "erro", "Não é possível apagar: esta turma tem alunos associados. Mova os alunos primeiro ou edite a turma.")
+        
+    return RedirectResponse("/turmas", status_code=303)
