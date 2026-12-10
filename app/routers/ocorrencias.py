@@ -153,3 +153,73 @@ def apagar_ocorrencia(
     
     flash(request, "sucesso", "Ocorrência apagada com sucesso.")
     return RedirectResponse("/ocorrencias", status_code=303)
+
+@router.get("/{id}/editar")
+def editar_ocorrencia_form(
+    request: Request,
+    id: int,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[dict, Depends(require_role("admin", "coordenador"))]
+):
+    oc = db.get(Ocorrencia, id)
+    if not oc:
+        raise HTTPException(status_code=404, detail="Ocorrência não encontrada")
+    return templates.TemplateResponse(
+        request, "ocorrencias/form.html", 
+        {"ocorrencia": oc, "titulo": "Editar Ocorrência", "user": user}
+    )
+
+@router.post("/{id}/editar")
+def editar_ocorrencia(
+    request: Request,
+    id: int,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[dict, Depends(require_role("admin", "coordenador"))],
+    local: Annotated[str, Form()],
+    tipo: Annotated[str, Form()],
+    gravidade: Annotated[str, Form()],
+    descricao: Annotated[str, Form()]
+):
+    oc = db.get(Ocorrencia, id)
+    if not oc:
+        raise HTTPException(status_code=404, detail="Ocorrência não encontrada")
+        
+    oc.local = local
+    oc.tipo = tipo
+    oc.gravidade = gravidade
+    oc.descricao = descricao
+    db.commit()
+    
+    flash(request, "sucesso", "Ocorrência atualizada.")
+    return RedirectResponse(f"/ocorrencias/{id}", status_code=303)
+
+@router.post("/{id}/medidas/{medida_id}/apagar")
+def apagar_medida(
+    request: Request,
+    id: int,
+    medida_id: int,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[dict, Depends(require_role("admin", "coordenador"))]
+):
+    medida = db.get(Medida, medida_id)
+    if medida and medida.ocorrencia_id == id:
+        db.delete(medida)
+        db.commit()
+        flash(request, "sucesso", "Medida apagada.")
+    return RedirectResponse(f"/ocorrencias/{id}", status_code=303)
+
+@router.post("/{id}/medidas/{medida_id}/estado")
+def alterar_estado_medida(
+    request: Request,
+    id: int,
+    medida_id: int,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[dict, Depends(require_role("admin", "coordenador"))],
+    estado: Annotated[str, Form()]
+):
+    medida = db.get(Medida, medida_id)
+    if medida and medida.ocorrencia_id == id:
+        medida.estado = estado
+        db.commit()
+        flash(request, "sucesso", "Estado da medida atualizado.")
+    return RedirectResponse(f"/ocorrencias/{id}", status_code=303)
