@@ -29,3 +29,5 @@ Regras (do enunciado): verificar tudo nas fontes oficiais; indicar ferramenta, f
 | 08/12/2026 | Rodolf | DeepSeek | Corrigir erros de tipagem no VS Code, criar o dashboard e a barra de navegação | UI e Navegação (#34) | Verificado no browser e com `pytest` |
 | 09/12/2026 | Rodolf | DeepSeek | Criar os links de navegação entre ocorrências, alunos e turmas, e implementar botões de voltar dinâmicos | UI/UX (#34, #54) | Verificado no browser e nas Heurísticas de Nielsen |
 | 09/12/2026 | Rodolf | DeepSeek | Criar o seed de ocorrências e medidas fictícias e escrever as regras de uso de IA no `processo.md` | Seed (#32) e processo.md | Verificado a correr a app localmente |
+| 10/12/2026 | Rodolf | DeepSeek | Correção de CSS e estilos dos botões, e criação do Painel de Administração | UI e Admin (#20) | Verificado com `npm run css:build` e no browser |
+| 11/12/2026 | Rodolf | DeepSeek | Criação das rotas de apagar turma (com tratamento de IntegrityError), apagar/editar ocorrências e gerir medidas, e respetivos testes automatizados | CRUDs e Testes (#54, #34) | Verificado com `pytest` e `ruff` |
