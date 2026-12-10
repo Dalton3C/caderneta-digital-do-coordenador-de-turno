@@ -1,1 +1,65 @@
-# Sprint 5
+# Sprint 5 (10–13 Dez 2026; semanas simuladas 9–10)
+
+## Sprint Goal
+Preparar a entrega final e a defesa do projeto. Publicar a aplicação online (com base de dados na cloud), concluir a reflexão individual e o guião de defesa, e implementar extras de valor (relatórios e reuniões) se o tempo permitir.
+
+## Planeamento (feito a 10/12/2026)
+**Participantes:** Rodolf (PO) e Dalton (SM). 
+**Duração:** 45 min.
+**Capacidade:** 4 dias (10 a 13/12). Como o prazo termina a 13/12, a capacidade efetiva é de cerca de 16 a 20 h.
+**WIP:** «In progress» ≤ 2 (foco total em finalizar).
+**Regras novas:** Nenhum PR de código depois das 18:00 de 12/12. Foco máximo na qualidade da defesa.
+
+| Ordem | Issue | Título | Resp. | Estim. (h) |
+|:-:|:-:|---|---|:-:|
+| 1 | #45 | docs: Reflexão final (Act. 14) e relatório | Dalton | 3 |
+| 2 | #41 | chore: Publicação online (Supabase + Vercel) | Rodolf | 4 |
+| 3 | #46 | docs: Guião da defesa e revisão final | Rodolf | 3 |
+| 4 | #37 | feat: Relatórios (Ocorrências por turma) | Dalton | 3 |
+| 5 | #38 | feat: Reuniões e lembretes (Extra) | Rodolf | 3 |
+
+**Total comprometido:** 16 h (Rodolf 10 h; Dalton 6 h).
+
+### Calendário Previsto
+*   **D1 (10/12):** Rodolf faz o setup do Supabase e prepara a Vercel. Dalton começa a Reflexão Final (#45).
+*   **D2 (11/12):** Rodolf finaliza a publicação. Dalton faz o Relatório de Ocorrências (#37).
+*   **D3 (12/12):** Rodolf prepara o Guião da Defesa (#46) e ensaia a demo. Revisão final do código.
+*   **D4 (13/12):** Entrega final e Defesa. Fecho da Sprint.
+
+## Daily
+
+### Dia 1 (10/12)
+- **Rodolf:** Fiz — Abertura da Sprint 5 e planeamento. Vou fazer — Iniciar configuração do Supabase e Vercel (#41). Impedimentos — Nenhum. WIP: 1 em curso.
+- **Dalton:** Fiz — Sem entregas no GitHub. Vou fazer — Iniciar a reflexão final (#45). Impedimentos — Nenhum. WIP: 1 em curso.
+
+### Dia 2 (11/12)
+
+### Dia 3 (12/12)
+
+### Dia 4 (13/12)
+
+## Revisão (13/12)
+- **Sprint Goal:** 
+- **O que foi demonstrado:** 
+- **Demonstração enviada:** 
+- **Retorno recebido:** 
+- **Itens que não cumpriram a DoD:** 
+
+## Retrospectiva (13/12)
+- **O que correu bem:** 
+- **O que melhorar:** 
+- **«Desafio a vigiar» actualizado:** 
+
+## Métricas de fluxo
+| Medida | Valor |
+|---|---|
+| WIP máximo | |
+| Débito (throughput) | |
+| Idade do item mais antigo ainda em curso | |
+| Tempo de ciclo de 3 issues concluídas | |
+
+## Contribuições e revisões
+| Membro | Contribuição relevante (código, testes ou documentação) | PR revisto |
+|---|---|---|
+| Rodolf | | |
+| Dalton | | |
