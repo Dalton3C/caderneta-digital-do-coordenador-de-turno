@@ -35,7 +35,6 @@ def test_coordenador_nao_acede_ao_painel(client, login):
 # --- Testes de Apagar Turma ---
 def test_apagar_turma_vazia(client, login, db):
     turma_id, _ = criar_dados_base(db)
-    # Desassociar o aluno para a turma ficar vazia
     aluno = db.get(Aluno, 1)
     db.delete(aluno)
     db.commit()
@@ -43,6 +42,7 @@ def test_apagar_turma_vazia(client, login, db):
     login("admin")
     r = client.post(f"/turmas/{turma_id}/apagar")
     assert r.status_code == 303
+    db.expire_all()
     assert db.get(Turma, turma_id) is None
 
 def test_nao_apagar_turma_com_alunos(client, login, db):
@@ -50,7 +50,7 @@ def test_nao_apagar_turma_com_alunos(client, login, db):
     login("admin")
     r = client.post(f"/turmas/{turma_id}/apagar")
     assert r.status_code == 303
-    # A turma deve continuar na base de dados devido à proteção (ForeignKey)
+    db.expire_all()
     assert db.get(Turma, turma_id) is not None
 
 # --- Testes de Estado do Aluno ---
@@ -60,12 +60,13 @@ def test_alternar_estado_aluno(client, login, db):
     
     r = client.post(f"/alunos/{aluno_id}/alternar-estado")
     assert r.status_code == 303
+    db.expire_all()
     aluno = db.get(Aluno, aluno_id)
     assert aluno.activo is False
 
 # --- Testes de Editar e Apagar Ocorrência ---
 def test_editar_ocorrencia(client, login, db):
-    _, aluno_id = criar_dados_base(db)
+    criar_dados_base(db) # O ruff fica feliz porque não estamos a guardar variáveis que não usamos
     login("coordenador")
     
     oc = Ocorrencia(local="Sala 1", tipo="leve", gravidade="leve", descricao="Antes", registada_por=1)
@@ -82,7 +83,7 @@ def test_editar_ocorrencia(client, login, db):
     assert oc.descricao == "Depois"
 
 def test_apagar_ocorrencia(client, login, db):
-    _, aluno_id = criar_dados_base(db)
+    criar_dados_base(db)
     login("admin")
     
     oc = Ocorrencia(local="Sala 1", tipo="leve", gravidade="leve", descricao="Teste", registada_por=1)
@@ -92,6 +93,8 @@ def test_apagar_ocorrencia(client, login, db):
     
     r = client.post(f"/ocorrencias/{oc_id}/apagar")
     assert r.status_code == 303
+    
+    db.expire_all() # <--- LIMPA A CACHE
     assert db.get(Ocorrencia, oc_id) is None
 
 # --- Testes de Medidas ---
@@ -109,6 +112,7 @@ def test_alterar_estado_medida(client, login, db):
     
     r = client.post(f"/ocorrencias/{oc.id}/medidas/{med.id}/estado", data={"estado": "cumprida"})
     assert r.status_code == 303
+    db.expire_all()
     db.refresh(med)
     assert med.estado == "cumprida"
 
@@ -127,4 +131,6 @@ def test_apagar_medida(client, login, db):
     
     r = client.post(f"/ocorrencias/{oc.id}/medidas/{med_id}/apagar")
     assert r.status_code == 303
+    
+    db.expire_all() # <--- LIMPA A CACHE
     assert db.get(Medida, med_id) is None
