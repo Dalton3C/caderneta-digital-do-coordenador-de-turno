@@ -21,7 +21,16 @@ def nova_form(
     user: Annotated[dict, Depends(require_role("admin", "coordenador", "professor"))]
 ):
     alunos = db.scalars(select(Aluno).order_by(Aluno.nome)).all()
-    return templates.TemplateResponse(request, "ocorrencias/form.html", {"alunos": alunos, "titulo": "Nova Ocorrência", "user": user})
+    return templates.TemplateResponse(
+        request, 
+        "ocorrencias/form.html", 
+        {
+            "alunos": alunos, 
+            "titulo": "Nova Ocorrência", 
+            "user": user, 
+            "ocorrencia": None  # <-- ADICIONA ESTA LINHA
+        }
+    )
 
 @router.post("/nova")
 def nova(
@@ -164,9 +173,13 @@ def editar_ocorrencia_form(
     oc = db.get(Ocorrencia, id)
     if not oc:
         raise HTTPException(status_code=404, detail="Ocorrência não encontrada")
+        
+    # Vamos buscar os alunos para evitar erros no template (mesmo que não os mostremos na edição)
+    alunos = db.scalars(select(Aluno).order_by(Aluno.nome)).all()
+    
     return templates.TemplateResponse(
         request, "ocorrencias/form.html", 
-        {"ocorrencia": oc, "titulo": "Editar Ocorrência", "user": user}
+        {"ocorrencia": oc, "alunos": alunos, "titulo": "Editar Ocorrência", "user": user}
     )
 
 @router.post("/{id}/editar")
@@ -184,13 +197,14 @@ def editar_ocorrencia(
     if not oc:
         raise HTTPException(status_code=404, detail="Ocorrência não encontrada")
         
+    # Atualiza os campos
     oc.local = local
     oc.tipo = tipo
     oc.gravidade = gravidade
     oc.descricao = descricao
     db.commit()
     
-    flash(request, "sucesso", "Ocorrência atualizada.")
+    flash(request, "sucesso", "Ocorrência atualizada com sucesso.")
     return RedirectResponse(f"/ocorrencias/{id}", status_code=303)
 
 @router.post("/{id}/medidas/{medida_id}/apagar")
