@@ -116,3 +116,18 @@ def detalhe_aluno(
         request, "alunos/detalhe.html", 
         {"aluno": aluno, "ocorrencias": ocorrencias, "titulo": f"Perfil de {aluno.nome}", "user": user}
     )
+
+@router.post("/{id}/alternar-estado")
+def alternar_estado_aluno(
+    request: Request, 
+    id: int, 
+    db: Annotated[Session, Depends(get_db)], 
+    user: Annotated[dict, Depends(require_role("admin", "coordenador"))]
+):
+    aluno = db.get(Aluno, id)
+    if aluno:
+        aluno.activo = not aluno.activo
+        db.commit()
+        estado = "ativado" if aluno.activo else "desativado"
+        flash(request, "sucesso", f"Aluno {estado} com sucesso.")
+    return RedirectResponse(f"/alunos/{id}", status_code=303) # Redireciona para o perfil dele

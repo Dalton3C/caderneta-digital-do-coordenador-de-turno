@@ -135,3 +135,21 @@ def nova_medida(
     
     flash(request, "sucesso", "Medida registada com sucesso.")
     return RedirectResponse(f"/ocorrencias/{id}", status_code=303)
+
+@router.post("/{id}/apagar")
+def apagar_ocorrencia(
+    request: Request,
+    id: int,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[dict, Depends(require_role("admin", "coordenador"))]
+):
+    ocorrencia = db.get(Ocorrencia, id)
+    if not ocorrencia:
+        raise HTTPException(status_code=404, detail="Ocorrência não encontrada")
+    
+    # O cascade="all, delete-orphan" no modelo Ocorrencia tratará de apagar as medidas e ligações N:N
+    db.delete(ocorrencia)
+    db.commit()
+    
+    flash(request, "sucesso", "Ocorrência apagada com sucesso.")
+    return RedirectResponse("/ocorrencias", status_code=303)

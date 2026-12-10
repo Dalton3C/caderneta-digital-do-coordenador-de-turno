@@ -22,10 +22,22 @@
                     </a>
                 </li>
 
-                <li><strong class="text-gray-900">Estado:</strong> 
-                    <span class="px-2 py-1 rounded text-xs font-bold {{ 'bg-green-100 text-green-800' if aluno.activo else 'bg-red-100 text-red-800' }}">
-                        {{ 'Ativo' if aluno.activo else 'Inativo' }}
-                    </span>
+				<li class="flex items-center justify-between">
+                    <div>
+                        <strong class="text-gray-900">Estado:</strong> 
+                        <span class="px-2 py-1 rounded text-xs font-bold {{ 'bg-green-100 text-green-800' if aluno.activo else 'bg-red-100 text-red-800' }}">
+                            {{ 'Ativo' if aluno.activo else 'Inativo' }}
+                        </span>
+                    </div>
+                    
+                    {% if user.role in ['admin', 'coordenador'] %}
+                    <form method="post" action="/alunos/{{ aluno.id }}/alternar-estado" class="inline">
+                        <input type="hidden" name="csrf_token" value="{{ request.session.get('csrf_token', '') }}">
+                        <button type="submit" class="text-xs font-medium text-blue-600 hover:underline">
+                            {{ 'Desativar' if aluno.activo else 'Ativar' }}
+                        </button>
+                    </form>
+                    {% endif %}
                 </li>
             </ul>
         </div>
