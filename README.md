@@ -7,7 +7,7 @@ Projecto integrador de Engenharia de Software I (ISPTEC, 2026/2027).
 - **Membros:** Dalton da Costa (20231175, @Dalton3C), Rodolf Gouveia (20210247, @Andadeuane221)
 - **Repositório:** https://github.com/Dalton3C/caderneta-digital-do-coordenador-de-turno
 - **Quadro Kanban:** https://github.com/users/Dalton3C/projects/1
-- **Aplicação publicada:** (A preencher na Sprint 5)
+- **Aplicação publicada:** https://caderneta-digital-do-coordenador-de.vercel.app
 - **Documentos:** [processo.md](processo.md) · [registo de IA](docs/ia.md) · [sprints](sprints/) · [evidencias](docs/evidencias/)
 
 ## 1. Documentação Técnica (Como Executar)

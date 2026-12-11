@@ -4,8 +4,13 @@ jinja2
 python-multipart
 sqlalchemy
 alembic
+psycopg2-binary
 psycopg[binary]
 bcrypt
 itsdangerous
 python-dotenv
 pydantic-settings
+pytest
+httpx
+ruff
+faker
