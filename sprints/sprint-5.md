@@ -33,8 +33,8 @@ Preparar a entrega final e a defesa do projeto. Publicar a aplicação online (c
 - **Dalton:** Fiz — []. Vou fazer — []. Impedimentos — Nenhum. WIP: 0.
 
 ### Dia 2 (11/12)
-- **Rodolf:** Fiz — Criação do Painel Admin (#20), lógica de apagar turmas (com proteção de FK) e apagar ocorrências. Adição de edição de ocorrências e gestão de medidas (alterar estado e apagar). Criação dos testes automatizados para todas estas rotas (`test_novos_cruds.py`). Documentação de limitações conhecidas nos requisitos e processo.md. Vou fazer — Iniciar a publicação (Vercel/Supabase) (#41). Impedimentos — Nenhum. WIP: 1 em curso.
-- **Dalton:** Fiz — []. Vou fazer — Revisão da PR da Abertura da Sprint 5 e planeamento. Impedimentos — Nenhum. WIP: 0.
+- **Rodolf:** Fiz — Sessão de madrugada/manhã altamente produtiva: Criação do Painel Admin (#20), alinhamento dos Requisitos e Casos de Uso ao modelo do Lab03, implementação de lógica de apagar turma (com proteção de FK), editar/apagar ocorrências, alterar estado de alunos e gerir medidas. Correções de CSS (botões invisíveis), navegação dinâmica e links cruzados. Criação do ficheiro de testes `test_novos_cruds.py` (47 passed) e elaboração da Reflexão (#45) e Guião da Defesa (#46). Vou fazer — Iniciar o deploy (Vercel/Supabase) (#41). Impedimentos — Nenhum. WIP: 1 em curso.
+- **Dalton:** Fiz — Revisão contínua e aprovação dos PRs e validação do planeamento. Vou fazer — Revisão do PR de publicação e defesa. Impedimentos — Impossibilidade de desenvolvimento local (apenas revisão). WIP: 0.
 
 ### Dia 3 (12/12)
 
