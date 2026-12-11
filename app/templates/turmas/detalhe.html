@@ -3,11 +3,18 @@
 {% block content %}
 <div class="flex justify-between items-center mb-6">
     <h1 class="text-2xl font-bold">Turma {{ turma.nome }}</h1>
-    <div class="space-x-2">
+	<div class="space-x-2 flex items-center">
         {% if user.role == 'admin' %}
         <a href="/turmas/{{ turma.id }}/editar" class="bg-gray-600 text-white px-4 py-2 rounded hover:bg-gray-700">Editar Turma</a>
+        
+        <!-- BOTÃO DE APAGAR -->
+        <form method="post" action="/turmas/{{ turma.id }}/apagar" class="inline" onsubmit="return confirm('Tem a certeza que deseja apagar esta turma?');">
+            <input type="hidden" name="csrf_token" value="{{ request.session.get('csrf_token', '') }}">
+            <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">Apagar</button>
+        </form>
         {% endif %}
-        <a href="javascript:history.back()" class="text-blue-600 hover:underline py-2">&larr; Voltar</a>
+        
+        <a href="javascript:history.back()" class="text-blue-600 hover:underline py-2 pl-4">&larr; Voltar</a>
     </div>
 </div>
 

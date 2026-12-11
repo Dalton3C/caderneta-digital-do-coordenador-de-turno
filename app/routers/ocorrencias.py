@@ -21,7 +21,16 @@ def nova_form(
     user: Annotated[dict, Depends(require_role("admin", "coordenador", "professor"))]
 ):
     alunos = db.scalars(select(Aluno).order_by(Aluno.nome)).all()
-    return templates.TemplateResponse(request, "ocorrencias/form.html", {"alunos": alunos, "titulo": "Nova Ocorrência", "user": user})
+    return templates.TemplateResponse(
+        request, 
+        "ocorrencias/form.html", 
+        {
+            "alunos": alunos, 
+            "titulo": "Nova Ocorrência", 
+            "user": user, 
+            "ocorrencia": None  # <-- ADICIONA ESTA LINHA
+        }
+    )
 
 @router.post("/nova")
 def nova(
@@ -134,4 +143,97 @@ def nova_medida(
     db.commit()
     
     flash(request, "sucesso", "Medida registada com sucesso.")
+    return RedirectResponse(f"/ocorrencias/{id}", status_code=303)
+
+@router.post("/{id}/apagar")
+def apagar_ocorrencia(
+    request: Request,
+    id: int,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[dict, Depends(require_role("admin", "coordenador"))]
+):
+    ocorrencia = db.get(Ocorrencia, id)
+    if not ocorrencia:
+        raise HTTPException(status_code=404, detail="Ocorrência não encontrada")
+    
+    # O cascade="all, delete-orphan" no modelo Ocorrencia tratará de apagar as medidas e ligações N:N
+    db.delete(ocorrencia)
+    db.commit()
+    
+    flash(request, "sucesso", "Ocorrência apagada com sucesso.")
+    return RedirectResponse("/ocorrencias", status_code=303)
+
+@router.get("/{id}/editar")
+def editar_ocorrencia_form(
+    request: Request,
+    id: int,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[dict, Depends(require_role("admin", "coordenador"))]
+):
+    oc = db.get(Ocorrencia, id)
+    if not oc:
+        raise HTTPException(status_code=404, detail="Ocorrência não encontrada")
+        
+    # Vamos buscar os alunos para evitar erros no template (mesmo que não os mostremos na edição)
+    alunos = db.scalars(select(Aluno).order_by(Aluno.nome)).all()
+    
+    return templates.TemplateResponse(
+        request, "ocorrencias/form.html", 
+        {"ocorrencia": oc, "alunos": alunos, "titulo": "Editar Ocorrência", "user": user}
+    )
+
+@router.post("/{id}/editar")
+def editar_ocorrencia(
+    request: Request,
+    id: int,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[dict, Depends(require_role("admin", "coordenador"))],
+    local: Annotated[str, Form()],
+    tipo: Annotated[str, Form()],
+    gravidade: Annotated[str, Form()],
+    descricao: Annotated[str, Form()]
+):
+    oc = db.get(Ocorrencia, id)
+    if not oc:
+        raise HTTPException(status_code=404, detail="Ocorrência não encontrada")
+        
+    # Atualiza os campos
+    oc.local = local
+    oc.tipo = tipo
+    oc.gravidade = gravidade
+    oc.descricao = descricao
+    db.commit()
+    
+    flash(request, "sucesso", "Ocorrência atualizada com sucesso.")
+    return RedirectResponse(f"/ocorrencias/{id}", status_code=303)
+
+@router.post("/{id}/medidas/{medida_id}/apagar")
+def apagar_medida(
+    request: Request,
+    id: int,
+    medida_id: int,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[dict, Depends(require_role("admin", "coordenador"))]
+):
+    medida = db.get(Medida, medida_id)
+    if medida and medida.ocorrencia_id == id:
+        db.delete(medida)
+        db.commit()
+        flash(request, "sucesso", "Medida apagada.")
+    return RedirectResponse(f"/ocorrencias/{id}", status_code=303)
+
+@router.post("/{id}/medidas/{medida_id}/estado")
+def alterar_estado_medida(
+    request: Request,
+    id: int,
+    medida_id: int,
+    db: Annotated[Session, Depends(get_db)],
+    user: Annotated[dict, Depends(require_role("admin", "coordenador"))],
+    estado: Annotated[str, Form()]
+):
+    medida = db.get(Medida, medida_id)
+    if medida and medida.ocorrencia_id == id:
+        medida.estado = estado
+        db.commit()
+        flash(request, "sucesso", "Estado da medida atualizado.")
     return RedirectResponse(f"/ocorrencias/{id}", status_code=303)

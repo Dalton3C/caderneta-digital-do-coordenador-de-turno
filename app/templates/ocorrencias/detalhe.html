@@ -5,7 +5,16 @@
 {% block content %}
 <div class="mb-6 flex justify-between items-center">
     <h1 class="text-2xl font-bold">Detalhe da Ocorrência #{{ ocorrencia.id }}</h1>
-    <a href="javascript:history.back()" class="text-blue-600 hover:underline">&larr; Voltar</a>
+    <div class="flex items-center space-x-4">
+        {% if user.role in ['admin', 'coordenador'] %}
+        <form method="post" action="/ocorrencias/{{ ocorrencia.id }}/apagar" class="inline" onsubmit="return confirm('Tem a certeza que deseja apagar esta ocorrência? Todas as medidas associadas serão apagadas.');">
+            <input type="hidden" name="csrf_token" value="{{ request.session.get('csrf_token', '') }}">
+            <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 text-sm">Apagar Ocorrência</button>
+			<a href="/ocorrencias/{{ ocorrencia.id }}/editar" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 text-sm">Editar Ocorrência</a>
+        </form>
+        {% endif %}
+        <a href="javascript:history.back()" class="text-blue-600 hover:underline">&larr; Voltar</a>
+    </div>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -51,20 +60,37 @@
             </form>
             {% endif %}
 
-            <ul class="space-y-3">
+			<ul class="space-y-3">
                 {% for oc_aluno in ocorrencia.alunos %}
                     {% for medida in oc_aluno.medidas %}
-                    <li class="border-l-4 border-red-500 pl-4 py-1">
-                        <p class="text-sm font-bold">{{ oc_aluno.aluno.nome }} - {{ medida.tipo }}</p>
-                        <p class="text-sm text-gray-700">{{ medida.descricao }}</p>
-                        <p class="text-xs text-gray-500 mt-1">Aplicada a {{ medida.data_aplicacao.strftime('%d/%m/%Y') }} | Estado: <strong>{{ medida.estado|capitalize }}</strong></p>
+                    <li class="border-l-4 border-red-500 pl-4 py-2 bg-gray-50 rounded-r-md">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-sm font-bold">{{ oc_aluno.aluno.nome }} - {{ medida.tipo }}</p>
+                                <p class="text-sm text-gray-700">{{ medida.descricao }}</p>
+                                <p class="text-xs text-gray-500 mt-1">Aplicada a {{ medida.data_aplicacao.strftime('%d/%m/%Y') }}</p>
+                            </div>
+                            
+                            {% if user.role in ['admin', 'coordenador'] %}
+                            <div class="flex items-center space-x-2">
+                                <form method="post" action="/ocorrencias/{{ ocorrencia.id }}/medidas/{{ medida.id }}/estado" class="flex items-center">
+                                    <input type="hidden" name="csrf_token" value="{{ request.session.get('csrf_token', '') }}">
+                                    <select name="estado" onchange="this.form.submit()" class="text-xs border rounded p-1">
+                                        <option value="pendente" {{ 'selected' if medida.estado == 'pendente' }}>Pendente</option>
+                                        <option value="cumprida" {{ 'selected' if medida.estado == 'cumprida' }}>Cumprida</option>
+                                    </select>
+                                </form>
+                                
+                                <form method="post" action="/ocorrencias/{{ ocorrencia.id }}/medidas/{{ medida.id }}/apagar" onsubmit="return confirm('Apagar esta medida?');">
+                                    <input type="hidden" name="csrf_token" value="{{ request.session.get('csrf_token', '') }}">
+                                    <button type="submit" class="text-xs text-red-600 hover:underline">Apagar</button>
+                                </form>
+                            </div>
+                            {% endif %}
+                        </div>
                     </li>
                     {% endfor %}
                 {% endfor %}
-                
-                {% if not ocorrencia.alunos or not ocorrencia.alunos[0].medidas %}
-                    <p class="text-sm text-gray-500 italic">Nenhuma medida aplicada.</p>
-                {% endif %}
             </ul>
         </div>
     </div>

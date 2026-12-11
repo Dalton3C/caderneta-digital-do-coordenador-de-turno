@@ -29,10 +29,12 @@ Preparar a entrega final e a defesa do projeto. Publicar a aplicação online (c
 ## Daily
 
 ### Dia 1 (10/12)
-- **Rodolf:** Fiz — Abertura da Sprint 5 e planeamento. Vou fazer — Iniciar configuração do Supabase e Vercel (#41). Impedimentos — Nenhum. WIP: 1 em curso.
-- **Dalton:** Fiz — Sem entregas no GitHub. Vou fazer — Iniciar a reflexão final (#45). Impedimentos — Nenhum. WIP: 1 em curso.
+- **Rodolf:** Fiz — Abertura da Sprint 5 e planeamento. Correção de UI (CSS dos botões, dashboard e navbar). Vou fazer — Concluir o painel de administração e as rotas de edição/apagar. Impedimentos — Nenhum. WIP: 1 em curso.
+- **Dalton:** Fiz — []. Vou fazer — []. Impedimentos — Nenhum. WIP: 0.
 
 ### Dia 2 (11/12)
+- **Rodolf:** Fiz — Criação do Painel Admin (#20), lógica de apagar turmas (com proteção de FK) e apagar ocorrências. Adição de edição de ocorrências e gestão de medidas (alterar estado e apagar). Criação dos testes automatizados para todas estas rotas (`test_novos_cruds.py`). Documentação de limitações conhecidas nos requisitos e processo.md. Vou fazer — Iniciar a publicação (Vercel/Supabase) (#41). Impedimentos — Nenhum. WIP: 1 em curso.
+- **Dalton:** Fiz — []. Vou fazer — Revisão da PR da Abertura da Sprint 5 e planeamento. Impedimentos — Nenhum. WIP: 0.
 
 ### Dia 3 (12/12)
 

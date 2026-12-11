@@ -1,109 +1,57 @@
-# Documento de Requisitos: Caderneta Digital do Coordenador de Turno
+# Documento de Requisitos: Caderneta Digital
 
 ## 1. Actores e Perfis de Utilizador
-Com base nos pedidos e nos cenários do enunciado (ex.: o professor que testemunha uma ocorrência; a direcção que pede relatórios), definimos os seguintes perfis de acesso:
-
-| Perfil | Justificação (com base no enunciado) | Permissões Principais |
-|---|---|---|
-| **Administrador (Direção)** | O cenário menciona que "a direcção pede ao coordenador um resumo das ocorrências". A direção precisa de visão global. | Gerir utilizadores, configurar turnos/cursos/turmas, gerar relatórios globais. |
-| **Coordenador de Turno** | É o utilizador principal; o seu papel é gerir ocorrências, contactar encarregados e acompanhar medidas. | Acesso total aos módulos de alunos, ocorrências, medidas e histórico. |
-| **Professor / Funcionário** | O cenário menciona que "um professor e um funcionário assistem à discussão". Eles precisam de participar como testemunhas. | Registar ocorrências (como testemunha) e consultar alunos (dados básicos). |
+| Actor | Tipo | Perfil em `docs/requisitos.md` | O que quer fazer com o sistema |
+|---|---|---|---|
+| Administrador (Direção) | Humano | Administrador | Gerir utilizadores, configurar a estrutura escolar e ver relatórios globais. |
+| Coordenador de Turno | Humano | Coordenador | Registar ocorrências, aplicar medidas, contactar encarregados e consultar históricos. |
+| Professor / Funcionário | Humano | Professor | Registar ocorrências (como testemunha) e consultar dados básicos de alunos. |
+| Sistema | Sistema | - | Calcular lembretes de prazos e gerar notificações internas. |
 
 ## 2. Requisitos Funcionais (RF)
-*Prioridade: [1] Essencial (Produto Mínimo Obrigatório), [2] Importante, [3] Desejável (Sprints futuras).*
+*Formato: "O sistema deve permitir que <quem> <faça o quê>".*
 
-| ID | Descrição (mapeada aos pedidos do cliente) | Prioridade |
+| ID | Requisito funcional | De onde veio (Enunciado) |
 |---|---|---|
-| RF01 | O sistema deve permitir a autenticação por palavra-passe e acesso restrito por perfil. | [1] |
-| RF02 | O Administrador gere a estrutura académica (turnos, cursos, classes e turmas) e o Coordenador gere os alunos. | [1] |
-| RF03 | O sistema deve permitir o registo de ocorrências escolares. | [1] |
-| RF04 | O sistema deve permitir associar vários alunos a uma única ocorrência. | [1] |
-| RF05 | O Coordenador deve poder registar as medidas aplicadas e acompanhar o seu cumprimento. | [1] |
-| RF06 | O sistema deve permitir consultar o histórico individual de ocorrências de um aluno. | [1] |
-| RF07 | O sistema deve permitir registar e associar encarregados de educação aos alunos. | [2] |
-| RF08 | O sistema deve permitir descrever detalhadamente os acontecimentos e registar testemunhas. | [2] |
-| RF09 | O Coordenador deve poder registar contactos com encarregados de educação. | [2] |
-| RF10 | O sistema deve permitir agendar reuniões de acompanhamento. | [3] |
-| RF11 | O sistema deve enviar notificações e lembretes. | [3] |
-| RF12 | O sistema deve gerar relatórios e indicadores (ex.: ocorrências por turma). | [3] |
+| RF01 | O sistema deve permitir que o utilizador faça login com e-mail e palavra-passe. | "Gerir utilizadores e permissões" |
+| RF02 | O sistema deve permitir que o Administrador faça a gestão de turnos, cursos, classes e turmas. | "Gerir turnos, cursos, classes e turmas" |
+| RF03 | O sistema deve permitir que o Coordenador registe e consulte alunos. | "Registar e consultar alunos" |
+| RF04 | O sistema deve permitir que o Coordenador registe ocorrências escolares. | "Registar ocorrências escolares" |
+| RF05 | O sistema deve permitir que o Coordenador associe vários alunos a uma ocorrência. | "Associar vários alunos a uma ocorrência" |
+| RF06 | O sistema deve permitir que o Coordenador descreva detalhadamente os acontecimentos. | "Descrever detalhadamente os acontecimentos" |
+| RF07 | O sistema deve permitir que o Coordenador registe testemunhas e intervenientes. | "Registar testemunhas e intervenientes" |
+| RF08 | O sistema deve permitir que o Coordenador registe medidas e decisões. | "Registar medidas e decisões" |
+| RF09 | O sistema deve permitir que o Coordenador acompanhe o cumprimento das medidas. | "Acompanhar o cumprimento das medidas" |
+| RF10 | O sistema deve permitir que o Coordenador consulte o histórico individual dos alunos. | "Consultar o histórico individual dos alunos" |
+| RF11 | O sistema deve permitir que o Coordenador registe contactos com encarregados. | "Registar contactos com encarregados" |
+| RF12 | O sistema deve permitir que o Coordenador agende reuniões. | "Agendar reuniões" |
+| RF13 | O sistema deve permitir que o Administrador gere relatórios e indicadores. | "Gerar relatórios e indicadores" |
 
 ## 3. Requisitos Não Funcionais (RNF)
+*Famílias: De produto, Organizacional, Externo. Devem ser mensuráveis.*
 
-| ID | Categoria | Descrição |
-|---|---|---|
-| RNF01 | Segurança | Autenticação por palavra-passe e controlo de acessos (cada perfil só vê o que lhe compete). |
-| RNF02 | Privacidade | Todos os dados pessoais usados na demo/publicação devem ser fictícios (Lei n.º 22/11). |
-| RNF03 | Usabilidade | A interface deve seguir as 10 heurísticas de Nielsen (ex.: mensagens de erro claras, consistência). |
-| RNF04 | Acessibilidade | A interface deve cumprir as WCAG 2.2 (contraste, uso exclusivo por teclado, texto alternativo em imagens). |
-| RNF05 | Responsividade | A aplicação web deve adaptar-se a ecrãs de computador e de telemóvel. |
-| RNF06 | Tecnologia | Backend em Python (FastAPI), Frontend com Tailwind CSS e base de dados relacional. |
+| ID | Requisito não funcional | Família | De onde veio |
+|---|---|---|---|
+| RNF01 | O sistema deve ter autenticação por palavra-passe e controlo de acessos (cada perfil só vê o que lhe compete). | De produto (Segurança) | "Segurança mínima: autenticação e acesso por perfil" |
+| RNF02 | A interface deve adaptar-se a ecrãs de computador e de telemóvel (responsiva). | De produto (Usabilidade) | "Solução web que possa ser usada no computador e no telemóvel" |
+| RNF03 | A interface deve cumprir as WCAG 2.2 (contraste, uso exclusivo por teclado, texto alternativo). | De produto (Acessibilidade) | "A interface deve seguir as regras de usabilidade e acessibilidade" |
+| RNF04 | A aplicação deve executar localmente a partir do código do repositório (sem depender de internet para testes offline). | Organizacional | "A aplicação deve executar localmente a partir do código do repositório" |
+| RNF05 | Todos os dados pessoais usados na demonstração/publicação devem ser fictícios. | Externo (Legal) | "Lei n.º 22/11, de 17 de Junho (Lei da Protecção de Dados Pessoais)" |
 
-## 4. Pedidos Propostos e Rejeitados/Adiados
-Para gerir o âmbito do projecto (20 dias reais), alguns pedidos do coordenador foram analisados:
-*   **Propostos (MVP):** Autenticação, gestão de turmas/alunos, ocorrências (com múltiplos alunos), medidas e histórico. São os 5 módulos obrigatórios definidos na página 6 do enunciado.
-*   **Adiados para Sprints futuras:** Encarregados de educação, reuniões e relatórios. O grupo vai ordená-los e desenvolvê-los se houver tempo.
-*   **Simplificados/Rejeitados:** O pedido de "enviar notificações e lembretes" (ex: SMS ou e-mail externo) foi simplificado para **alertas internos no sistema** (dashboard), evitando custos com APIs de terceiros e focando no que é demonstrável localmente.
+## 4. Regras de Negócio (RN)
+| ID | Regra de negócio |
+|---|---|
+| RN01 | O professor só pode visualizar as ocorrências que ele próprio registou. |
+| RN02 | O coordenador só pode aplicar uma medida a um aluno que esteja associado à respetiva ocorrência. |
+| RN03 | O sistema deve guardar o histórico completo de ocorrências do aluno, não permitindo a sua eliminação (apenas arquivo). |
 
-## 5. Histórias de Utilizador (produto mínimo)
+## 5. Histórias de Utilizador (Ágil/Scrum)
+*(Nota: Mantidas para o processo de desenvolvimento Scrum, mas os requisitos formais estão nas secções acima).*
+*   **US01 (Módulo 1):** Como Coordenador, quero fazer login com as minhas credenciais, para aceder ao sistema de forma segura.
+*   **US02 (Módulo 2):** Como Coordenador, quero registar e consultar turmas e os seus alunos...
+*   **US03 (Módulo 3):** Como Coordenador, quero registar uma ocorrência com vários alunos...
+*   **US04 (Módulo 4):** Como Coordenador, quero aplicar uma medida a um aluno...
+*   **US05 (Módulo 5):** Como Coordenador, quero consultar o histórico do aluno...
 
-### US01: Autenticação de Utilizadores (Módulo 1, issue #53)
-**Como** Coordenador de Turno ou Administrador,
-**quero** fazer login com as minhas credenciais (email e palavra-passe),
-**para** aceder ao sistema de forma segura e ver apenas as funcionalidades do meu perfil.
-
-**Critérios de Aceitação:**
-- [ ] O sistema deve ter uma página de login acessível a utilizadores não autenticados.
-- [ ] O formulário deve ter campos para email e palavra-passe, devidamente etiquetados.
-- [ ] Se as credenciais estiverem erradas, o sistema deve mostrar uma mensagem de erro clara (sem revelar se o email existe ou não, por segurança).
-- [ ] Após o login com sucesso, o utilizador é redirecionado para o dashboard correspondente ao seu perfil.
-- [ ] Se um utilizador tentar aceder a uma página sem estar autenticado, é redirecionado para o login.
-- [ ] O sistema deve permitir fazer logout.
-
-### US02: Gestão de Turmas e Alunos (Módulo 2, issue #54)
-**Como** Coordenador de Turno,
-**quero** registar e consultar turmas e os seus respetivos alunos,
-**para** organizar a população escolar e preparar o registo de futuras ocorrências.
-
-**Critérios de Aceitação:**
-- [ ] O Administrador deve poder criar, editar e listar turmas (nome, ano lectivo, turno, curso e classe); o Coordenador e o Professor consultam-nas.
-- [ ] O Coordenador deve poder registar um aluno (nome, número de processo, data de nascimento) e associá-lo a uma turma.
-- [ ] A aplicação deve validar se o número de processo do aluno já existe (não permitir duplicados).
-- [ ] Deve ser possível consultar a lista de todos os alunos de uma determinada turma.
-- [ ] Deve ser possível aceder à página de perfil de um aluno específico.
-
-### US03: Registo de Ocorrências (Módulo 3)
-**Como** Coordenador de Turno, **quero** registar uma ocorrência associando vários alunos, **para** documentar um incidente coletivo e registar as testemunhas num único sítio.
-**Critérios de Aceitação:**
-- [ ] Formulário com data/hora, local, tipo e gravidade.
-- [ ] Campo de descrição detalhada dos acontecimentos.
-- [ ] Seleção múltipla de alunos (N:N) para associar à ocorrência.
-- [ ] Possibilidade de registar intervenientes/testemunhas (professores, funcionários).
-- [ ] O sistema guarda quem registou a ocorrência e a data/hora da criação.
-
-### US04: Registo de Medidas (Módulo 4)
-**Como** Coordenador de Turno, **quero** aplicar uma medida a um aluno numa ocorrência e acompanhar o seu cumprimento, **para** garantir que a resolução do incidente é monitorizada.
-**Critérios de Aceitação:**
-- [ ] Adicionar medida (ex: suspensão, advertência) ligada à ocorrência e ao aluno específico (FK composta).
-- [ ] Registar a data de aplicação e o prazo (se aplicável).
-- [ ] Alterar o estado da medida (pendente, em cumprimento, cumprida).
-- [ ] O sistema exibe os lembretes de medidas com prazo a expirar no painel.
-
-### US05: Histórico do Aluno (Módulo 5)
-**Como** Coordenador de Turno, **quero** consultar o histórico individual de um aluno, **para** avaliar o seu comportamento ao longo do tempo e fundamentar decisões.
-**Critérios de Aceitação:**
-- [ ] A página do aluno lista cronologicamente todas as ocorrências em que está envolvido.
-- [ ] Para cada ocorrência, mostra as medidas aplicadas e o seu estado.
-- [ ] Lista os contactos e reuniões com os encarregados de educação.
-- [ ] A página é acessível apenas a utilizadores autenticados (admin/coordenador).
-
-## 6. Justificação da Ordem do Backlog
-
-A ordem do Product Backlog foi definida com base em **dependências técnicas** (o que precisa de existir primeiro) e no **valor para o cliente** (o que desbloqueia o trabalho do coordenador mais depressa):
-
-1.  **Autenticação (#11), controlo de acesso por perfil (#19) e estrutura académica (#21):** São a fundação. Não há ocorrências se não houver alunos e turmas, e não há segurança sem login.
-2.  **Gestão de Alunos (#22):** É o pré-requisito direto para as ocorrências.
-3.  **Ocorrências (#26):** É o *core* da aplicação (Módulo 3). Sem isto, o coordenador não consegue fazer o seu trabalho principal.
-4.  **Medidas (#29):** Depende intrinsecamente da ocorrência (Módulo 4). O valor da ocorrência só é completo quando se regista a consequência.
-5.  **Histórico (#34):** Depende de todas as anteriores (Módulo 5). Só faz sentido consultar o histórico quando já existem ocorrências e medidas registadas.
-6.  **Encarregados e Reuniões:** Foram colocados mais abaixo porque, embora importantes, o sistema consegue registar incidentes sem eles (ficam para a Sprint 4).
-7.  **Relatórios:** Ficam para o fim, pois requerem que todos os dados anteriores já estejam limpos e consistentes na base de dados.
+## 6. Limitações Conhecidas (Gestão de Risco)
+- **Filtragem de Turmas/Alunos por Tutela:** A filtragem de turmas e alunos por tutela (turno do coordenador / turma do professor) requer uma evolução do modelo de dados (tabela de associação N:N entre Utilizador e Turma). A restrição de segurança foi implementada com sucesso nas Ocorrências (o professor só vê as suas). No entanto, a listagem global de alunos e turmas mantém-se para não comprometer a entrega do MVP, estando prevista a sua refinação para versões futuras.

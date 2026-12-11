@@ -71,6 +71,6 @@ exigir_admin = require_role("admin")
 def painel_admin(request: Request, user: Annotated[dict, Depends(exigir_admin)]):
     return templates.TemplateResponse(
         request=request,
-        name="base.html",
-        context={"titulo": f"Painel de Administração - Bem-vindo {user.get('nome', '')}"},
+        name="admin/painel.html",
+        context={"titulo": "Painel de Administração", "user": user},
     )
