@@ -33,8 +33,8 @@ Preparar a entrega final e a defesa do projeto. Publicar a aplicação online (c
 - **Dalton:** Fiz — []. Vou fazer — []. Impedimentos — Nenhum. WIP: 0.
 
 ### Dia 2 (11/12)
-- **Rodolf:** Fiz — Sessão de madrugada/manhã altamente produtiva: Criação do Painel Admin (#20), alinhamento dos Requisitos e Casos de Uso ao modelo do Lab03, implementação de lógica de apagar turma (com proteção de FK), editar/apagar ocorrências, alterar estado de alunos e gerir medidas. Correções de CSS (botões invisíveis), navegação dinâmica e links cruzados. Criação do ficheiro de testes `test_novos_cruds.py` (47 passed) e elaboração da Reflexão (#45) e Guião da Defesa (#46). Vou fazer — Iniciar o deploy (Vercel/Supabase) (#41). Impedimentos — Nenhum. WIP: 1 em curso.
-- **Dalton:** Fiz — Revisão contínua e aprovação dos PRs e validação do planeamento. Vou fazer — Revisão do PR de publicação e defesa. Impedimentos — Impossibilidade de desenvolvimento local (apenas revisão). WIP: 0.
+- **Rodolf:** Fiz — Sessão altamente produtiva: Criação do Painel Admin (#20), alinhamento dos Requisitos e Casos de Uso ao modelo do Lab03, implementação de lógica de apagar turma (com proteção de FK), editar/apagar ocorrências, alterar estado de alunos e gerir medidas. Correções de CSS, navegação dinâmica e links cruzados. Criação do ficheiro de testes `test_novos_cruds.py` (47 passed) e elaboração da Reflexão (#45) e Guião da Defesa (#46). **Publicação online concluída com sucesso (Supabase PostgreSQL + Vercel)**, resolvendo problemas de dependências (psycopg) e configuração do ambiente cloud. Vou fazer — Preparar os últimos detalhes para a entrega final. Impedimentos — Nenhum. WIP: 0.
+- **Dalton:** Fiz — Revisão contínua, aprovação e merge dos PRs #102 (Painel Admin e CRUDs) e #103 (Reflexão e Deploy). Vou fazer — Preparar a apresentação final. Impedimentos — Impossibilidade de desenvolvimento local, foco total em revisão. WIP: 0.
 
 ### Dia 3 (12/12)
 
