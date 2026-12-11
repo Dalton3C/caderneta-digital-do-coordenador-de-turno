@@ -31,3 +31,4 @@ Regras (do enunciado): verificar tudo nas fontes oficiais; indicar ferramenta, f
 | 09/12/2026 | Rodolf | DeepSeek | Criar o seed de ocorrências e medidas fictícias e escrever as regras de uso de IA no `processo.md` | Seed (#32) e processo.md | Verificado a correr a app localmente |
 | 10/12/2026 | Rodolf | DeepSeek | Correção de CSS e estilos dos botões, e criação do Painel de Administração | UI e Admin (#20) | Verificado com `npm run css:build` e no browser |
 | 11/12/2026 | Rodolf | DeepSeek | Criação das rotas de apagar turma (com tratamento de IntegrityError), apagar/editar ocorrências e gerir medidas, e respetivos testes automatizados | CRUDs e Testes (#54, #34) | Verificado com `pytest` e `ruff` |
+| 11/12/2026 | Rodolf | DeepSeek | Elaborar o documento de reflexão final e o guião da defesa, e preparar a configuração da Vercel | Reflexão e Defesa (#45, #46) | Verificado com as regras do ISPTEC e o estado real do projeto |
