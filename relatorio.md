@@ -1,168 +1,198 @@
-# Relatório do Projeto: Caderneta Digital do Coordenador de Turno
+<div style="text-align: center; margin-top: 100px;">
+  <h1>INSTITUTO SUPERIOR POLITÉCNICO DE TECNOLOGIAS E CIÊNCIAS (ISPTEC)</h1>
+  <h2>DEPARTAMENTO DE ENGENHARIAS E TECNOLOGIAS</h2>
+  <h3>CURSO DE ENGENHARIA INFORMÁTICA</h3>
+  <br><br><br><br>
+  <h1>RELATÓRIO DE PROJETO PRÁTICO</h1>
+  <h2>SISTEMA DE GESTÃO DE OCORRÊNCIAS: CADERNETA DIGITAL</h2>
+  <br><br>
+  <p>Trabalho elaborado para a avaliação da disciplina de Engenharia de Software I.</p>
+  <br><br><br><br><br>
+  <p><strong>Disciplina:</strong> Engenharia de Software I</p>
+  <p><strong>Docente:</strong> Eng. Judson Paiva</p>
+  <p><strong>Estudantes:</strong> Dalton Costa (20231175) e Rodolf Gouveia (20210247)</p>
+  <br><br><br>
+  <p>Luanda</p>
+  <p>2026</p>
+</div>
 
-**Instituição:** ISPTEC  
-**Disciplina:** Engenharia de Software I 
-**Turma:** EIN5_M3  
-**Grupo:** 12  
-**Membros:** Dalton Costa (20231175) e Rodolf Ommar Quimuanga Gouveia (20210247)  
-**Aplicação Publicada:** [https://caderneta-digital-do-coordenador-de.vercel.app](https://caderneta-digital-do-coordenador-de.vercel.app)  
-**Repositório:** [https://github.com/Dalton3C/caderneta-digital-do-coordenador-de-turno](https://github.com/Dalton3C/caderneta-digital-do-coordenador-de-turno)  
+<div style="page-break-after: always;"></div>
 
----
+## ÍNDICE
 
-## 1. Introdução e Objetivos
+1. [INTRODUÇÃO](#1-introdução)<br>
+2. [JUSTIFICATIVA](#2-justificativa)<br>
+3. [OBJETIVOS](#3-objetivos)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;3.1. [Objetivo Geral](#31-objetivo-geral)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;3.2. [Objetivos Específicos](#32-objetivos-específicos)<br>
+4. [DESENVOLVIMENTO E REQUISITOS](#4-desenvolvimento-e-requisitos)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;4.1. [Atores e Perfis de Utilizador](#41-atores-e-perfis-de-utilizador)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;4.2. [Requisitos Funcionais (RF) e Regras de Negócio (RN)](#42-requisitos-funcionais-rf-e-regras-de-negócio-rn)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;4.3. [Diagramas UML e Casos de Uso](#43-diagramas-uml-e-casos-de-uso)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;4.4. [Arquitetura do Sistema](#44-arquitetura-do-sistema)<br>
+5. [IMPLEMENTAÇÃO TÉCNICA E GESTÃO ÁGIL](#5-implementação-técnica-e-gestão-ágil)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;5.1. [Segurança e Middlewares](#51-segurança-e-middlewares)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;5.2. [Integração Contínua e Testes](#52-integração-contínua-e-testes)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;5.3. [Execução das Sprints (Scrum)](#53-execução-das-sprints-scrum)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;5.4. [Uso de Inteligência Artificial (Actividade 8)](#54-uso-de-inteligência-artificial-actividade-8)<br>
+6. [CONCLUSÃO](#6-conclusão)<br>
+7. [REFERÊNCIAS](#7-referências)<br>
+8. [ANEXOS](#8-anexos)<br>
 
-### 1.1 Contextualização
-O projeto "Caderneta Digital" foi desenvolvido no âmbito da unidade curricular de Engenharia de Software I. O desafio consistiu em criar uma aplicação web centralizada para os Coordenadores de Turno do ensino técnico-profissional, substituindo a gestão manual de ocorrências, alunos e medidas disciplinares (que gerava perda de dados e falta de histórico) por uma solução digital segura.
+<div style="page-break-after: always;"></div>
 
-### 1.2 Objetivo do Produto (Product Goal)
-Centralizar a gestão do coordenador de turno numa única aplicação web, eliminando a dispersão por cadernos e folhas de cálculo. A aplicação deve permitir registar ocorrências disciplinares complexas (com múltiplos alunos e testemunhas), acompanhar as medidas aplicadas e consultar o histórico dos alunos de forma rápida, segura e acessível.
+## 1. INTRODUÇÃO
+Nas instituições de ensino médio técnico-profissional, os coordenadores de turno desempenham um papel importante na gestão e no acompanhamento dos alunos. Entre as suas responsabilidades encontram-se a identificação dos alunos, o contacto com os encarregados de educação, a gestão de ocorrências disciplinares, o acompanhamento das medidas tomadas e a organização de reuniões.
 
----
+Acontece, porém, que estas atividades se encontram muitas vezes dispersas por cadernos, documentos, folhas de cálculo e comunicações informais, o que dificulta a organização, a consulta e o acompanhamento das informações.
 
-## 2. Parte I: Compreender o Scrum e o Kanban (Actividades 1 a 8)
+O projeto "Caderneta Digital" foi desenvolvido no âmbito da unidade curricular de Engenharia de Software I para resolver este problema, criando uma aplicação web centralizada, segura e acessível. O desenvolvimento seguiu as diretrizes do Laboratório 02, utilizando métodos ágeis (Scrum e Kanban) e ferramentas modernas (Git, GitHub, FastAPI e Tailwind CSS).
 
-### 2.1 Valores do Grupo (Act. 1)
-| Valor do Manifesto | Decisão concreta do grupo | O que continua a ter valor |
-|---|---|---|
-| **Indivíduos e interações** | Quando um de nós fica bloqueado, avisa o colega por WhatsApp. Cada PR é revisto pelo colega. | A Definição de Pronto (DoD) e a revisão obrigatória nos PRs. |
-| **Software funcional** | No fim de cada sprint existe um Incremento que cumpre a DoD e corre localmente, marcado com a etiqueta `sprint-N`. | Os documentos exigidos (requisitos, UML, relatório de testes). |
-| **Colaboração com o cliente** | No fim de cada sprint enviamos a demonstração ao coordenador. Quando não há retorno, o PO representa o cliente. | O enunciado e o produto mínimo. |
-| **Responder a mudanças** | Ajustamos o escopo se houver bloqueios. O Sprint Goal mantém-se; o âmbito renegocia-se. | O plano de 5 sprints e a data de entrega. |
+## 2. JUSTIFICATIVA
+A criação desta aplicação justifica-se pela necessidade urgente de digitalizar e centralizar a informação escolar. A gestão manual resulta em perda de histórico, dificuldade em cruzar dados (ex: gerar relatórios de ocorrências por turma) e falta de segurança no acesso à informação sensível. 
 
-### 2.2 Responsabilidades e Equipa (Act. 2)
-| Membro | Responsabilidade | Tarefas no Projeto |
-|---|---|---|
-| **Dalton** | Scrum Master e Developer | Facilitou eventos, garantiu o cumprimento do Scrum, vigiou o WIP e focou-se na autenticação e ocorrências. |
-| **Rodolf** | Product Owner e Developer | Definiu o Product Goal, escreveu as issues, ordenou o backlog, assumiu o caminho crítico em imprevistos e focou-se em docs, UI e alunos. |
-*Nota:* O Guia usa *accountabilities* (responsabilidades) e não papéis. Numa equipa de 2 pessoas, ambos são Developers e acumulam funções sem hierarquia.
+A "Caderneta Digital" resolve estas dores ao oferecer um sistema baseado em perfis (Administrador, Coordenador e Professor), onde as ocorrências podem ser registadas com múltiplos alunos (relação N:N), as medidas são acompanhadas e o histórico individual do aluno fica disponível de forma imediata e segura, cumprindo a Lei de Proteção de Dados (Lei n.º 22/11) ao usar apenas dados fictícios.
 
-### 2.3 Eventos Adaptados (Act. 3)
-| Evento | Guia (Sprint de 1 mês) | Nossa Duração (Sprint de 4 dias) | O que sai do evento |
-|---|---|---|---|
-| **Planeamento** | 8 h | 45 min (Dia 1) | Sprint Goal e issues no `sprint-N.md`. |
-| **Daily** | 15 min | Escrita, até 10 min | 3 linhas por membro no `sprint-N.md`. |
-| **Revisão** | 4 h | 30 min (Dia 4) | Demonstração e PO valida o Incremento. |
-| **Retrospectiva**| 3 h | 20 min (Dia 4) | Melhorias e atualização do "Desafio a vigiar". |
+## 3. OBJETIVOS
 
-### 2.4 Artefactos e Definição de Pronto (Act. 4)
-*   **Definição de Pronto (DoD):** Código funcional; Critérios de aceitação cumpridos; PR aprovado pelo colega; Testes e CI verdes; Dados fictícios; Documentação atualizada.
-*   **Compromissos:** Backlog ↔ Product Goal; Sprint Backlog ↔ Sprint Goal; Incremento ↔ DoD.
-*   **Item que falha a DoD:** Não conta como Incremento e volta ao Product Backlog. *(Exemplo: A issue #11 não cumpriu a DoD na Sprint 1 e transitou).*
+### 3.1. Objetivo Geral
+Desenvolver uma aplicação web funcional, responsiva e acessível para centralizar a gestão do coordenador de turno, permitindo o registo de ocorrências complexas, a aplicação de medidas e a consulta do histórico dos alunos, aplicando na prática os métodos ágeis Scrum e Kanban.
 
-### 2.5 Regras do Quadro e WIP (Act. 5)
-*   **Fluxo:** Ready -> In Progress -> In Review -> Done.
-*   **WIP (Work In Progress):** Máximo de 3 itens em execução e 2 em revisão. Regra de ouro: "Ajudar os colegas vem primeiro" (rever PRs alheios antes de puxar novos itens).
+### 3.2. Objetivos Específicos
+• Aplicar os quatro valores e doze princípios do Manifesto Ágil.
+• Definir e executar o processo de desenvolvimento usando Scrum (sprints, eventos e artefactos) e Kanban (fluxo de trabalho e limites de WIP).
+• Desenvolver o Produto Mínimo Obrigatório (MVP) composto por 5 módulos: Autenticação, Turmas/Alunos, Ocorrências, Medidas e Histórico.
+• Garantir a qualidade e segurança do código através de testes automatizados (pytest) e Integração Contínua (GitHub Actions).
+• Publicar a aplicação online (Vercel + Supabase), garantindo o acesso remoto à base de dados.
 
-### 2.6 Desafio a Vigiar (Act. 6)
-*   **Fundamentação (Ahmad, Markkula & Oivo, 2013):** O estudo indica que a adoção de métodos ágeis traz maior satisfação e adaptação, mas exige comunicação intensa e um ritmo sustentável.
-*   **Desafio escolhido:** Dependência de hardware/infraestrutura e imprevistos pessoais.
-*   **Ação:** "Revezamento no caminho crítico". Se um membro ficar inoperacional, o outro assume a issue prioritária imediatamente (ocorreu na Sprint 3 e 4).
+<div style="page-break-after: always;"></div>
 
-### 2.7 Scrum e Kanban (Act. 7)
-Usamos o Scrum para dar ritmo (sprints e eventos) e o Kanban no GitHub Projects para visualizar o fluxo. O WIP impede o multitasking, e o quadro mostra gargalos (ex: muitos itens em Review).
+## 4. DESENVOLVIMENTO E REQUISITOS
 
-### 2.8 Uso da Inteligência Artificial (Act. 8)
-*   **Pergunta à IA:** *"Qual é o propósito do Sprint Planning?"*
-*   **Resposta da IA:** *"Serve para definir o que será feito na sprint e dura até 8 horas."*
-*   **Verificação no Scrum Guide (2020):** A IA foi incompleta. O Guia define 3 tópicos obrigatórios: *Why* (valor), *What* (itens) e *How* (trabalho). Adaptámos os nossos planeamentos para responder a estes três pontos. Todas as utilizações de IA estão registadas em `docs/ia.md`.
+### 4.1. Atores e Perfis de Utilizador
+O sistema foi desenhado para atender a três perfis humanos e um sistema:
+*   **Administrador (Direção):** Gere utilizadores, configura a estrutura escolar (Turnos, Cursos, Classes, Turmas) e gera relatórios globais.
+*   **Coordenador de Turno:** O utilizador principal. Regista ocorrências, aplica medidas, contacta encarregados e consulta históricos.
+*   **Professor / Funcionário:** Regista ocorrências (como testemunha) e consulta dados básicos de alunos.
+*   **Sistema:** Ator não humano, responsável por calcular lembretes e gerar notificações internas.
 
----
+### 4.2. Requisitos Funcionais (RF) e Regras de Negócio (RN)
+*   **RF01 a RF13:** Cobrem todas as ações desde o login (RF01), gestão de turmas (RF02), alunos (RF03), ocorrências (RF04-RF07), medidas (RF08-RF09) e histórico (RF10). *(Detalhamento completo em `docs/requisitos.md`).*
+*   **RN01:** O professor só pode visualizar as ocorrências que ele próprio registou.
+*   **RN02:** O coordenador só pode aplicar uma medida a um aluno que esteja associado à respetiva ocorrência.
+*   **RN03:** O sistema guarda o histórico completo, não permitindo a eliminação de ocorrências (apenas a alteração de estado).
 
-## 3. Parte II: Desenvolvimento e Execução (Actividades 9 a 13)
+### 4.3. Diagramas UML e Casos de Uso
+*   **Diagrama de Casos de Uso:** Identificámos 14 casos de uso essenciais. A maior complexidade reside nas relações entre eles.
+    *   `<<include>>`: O caso de uso **UC08 (Registar Ocorrência)** obriga a que o utilizador execute o **UC09 (Associar vários alunos)**, pois uma ocorrência não existe sem alunos associados.
+    *   `<<extend>>`: O caso de uso **UC10 (Registar intervenientes e testemunhas)** estende o **UC08**, pois é uma ação opcional que acrescenta informação ao registo principal.
+*   **Diagrama de Classes:** Destaca-se a classe `Utilizador` (com perfis) e a associação N:N entre `Ocorrencia` e `Aluno` através da classe intermédia `OcorrenciaAluno`.
+*   **Modelo de Dados:** O domínio é fortemente relacional. A tabela `medida` possui uma chave estrangeira composta (`ocorrencia_id`, `aluno_id`) que garante, ao nível da base de dados, a integridade referencial (RN02).
+*   *(Os diagramas completos encontram-se no Anexo A deste relatório).*
 
-### Sprint 1 (24/11 a 27/11) - Fundações e Processo
-*   **Sprint Goal:** Configurar o repositório, o processo e o esqueleto da app.
-*   **O que foi entregue:** Esqueleto FastAPI (#9), Ligação à BD e Migração (#10), e documentação estrutural (ADRs #8, Requisitos #5).
-*   **Métricas e Fluxo:** 5 issues concluídas. CI a falhar no início (#9) mas corrigido. O Login (#11) não cumpriu a DoD (transitou).
-*   **PRs em destaque:** [PR #57](https://github.com/Dalton3C/caderneta-digital-do-coordenador-de-turno/pull/57) (Esqueleto).
-*   **Evidências:** `docs/evidencias/sprint-1/d4-quadro-fim-sprint.png`
+### 4.4. Arquitetura do Sistema
+O sistema foi estruturado para promover o baixo acoplamento (Padrão MVC adaptado):
+1.  **Camada de Modelo (app/models):** Classes SQLAlchemy (ORM) mapeadas para o PostgreSQL (no Supabase) em produção e SQLite localmente.
+2.  **Camada de Controladores/Rotas (app/routers):** Endpoints do FastAPI que validam as permissões (através da dependência customizada `require_role`) e processam os formulários.
+3.  **Camada de Apresentação (app/templates):** Templates Jinja2 renderizados no servidor e estilizados com Tailwind CSS, garantindo responsividade (Mobile-First) e acessibilidade (WCAG 2.2).
 
-### Sprint 2 (28/11 a 01/12) - Autenticação, Layout e Turmas
-*   **Sprint Goal:** Autenticação funcional, layout acessível e estrutura de turmas.
-*   **O que foi entregue:** Login com sessão (#11), Controlo de Acesso e página 403 (#19), Layout base Tailwind (#23), Estrutura Académica (#21).
-*   **Métricas e Fluxo:** 8 issues concluídas. 23h entregues (100% da capacidade). O CI apanhou erros críticos (README apagado, falta de CSS na 403).
-*   **PRs em destaque:** [PR #64](https://github.com/Dalton3C/caderneta-digital-do-coordenador-de-turno/pull/64) (Login com revisão de código a pedir alterações) e [PR #72](https://github.com/Dalton3C/caderneta-digital-do-coordenador-de-turno/pull/72) (Estrutura).
-*   **Evidências:** `docs/evidencias/sprint-2/d4-app-turmas.png`
+<div style="page-break-after: always;"></div>
 
-### Sprint 3 (02/12 a 05/12) - Alunos e Ocorrências N:N
-*   **Sprint Goal:** Gestão de alunos, ocorrências com múltiplos alunos e medidas.
-*   **O que foi entregue:** Proteção CSRF (#24), CRUD de Alunos (#22), Ocorrências N:N (#26), Lista de Ocorrências (#28), Medidas (#29).
-*   **Métricas e Fluxo:** 6 issues de código + 2 de documentação. O Dalton teve uma falha de energia no bairro (impedimento grave registado no `sprint-3.md`), e o Rodolf assumiu o código crítico (#26).
-*   **PRs em destaque:** [PR #89](https://github.com/Dalton3C/caderneta-digital-do-coordenador-de-turno/pull/89) (Ocorrências) e [PR #84](https://github.com/Dalton3C/caderneta-digital-do-coordenador-de-turno/pull/84) (CSRF).
-*   **Evidências:** `docs/evidencias/sprint-3/d4-medidas-form.png`
+## 5. IMPLEMENTAÇÃO TÉCNICA E GESTÃO ÁGIL
 
-### Sprint 4 (06/12 a 09/12) - Conclusão do MVP e Auditorias
-*   **Sprint Goal:** Fechar o MVP (Histórico e Permissões) e auditorias.
-*   **O que foi entregue:** Histórico do Aluno (#34), Permissões de Ocorrências (#31), Auditorias WCAG/Nielsen (#39, #40), Protótipos (#18) e README (#43).
-*   **Métricas e Fluxo:** MVP 100% concluído 1 dia antes do fim. A UI foi massivamente melhorada (navegação, botões, dashboard).
-*   **PRs em destaque:** [PR #99](https://github.com/Dalton3C/caderneta-digital-do-coordenador-de-turno/pull/99) (Histórico) e [PR #100](https://github.com/Dalton3C/caderneta-digital-do-coordenador-de-turno/pull/100) (Fecho e README).
-*   **Evidências:** `docs/evidencias/sprint-4/d4-historico-aluno.png`
+### 5.1. Segurança e Middlewares
+Para garantir a segurança (RNF01), implementámos um **Middleware ASGI customizado** para proteção contra ataques CSRF (Cross-Site Request Forgery). Todos os formulários POST recebem um token síncrono que é validado no backend. As palavras-passe são protegidas com hashing forte (`bcrypt`), nunca sendo guardadas em texto limpo.
 
-### Sprint 5 (10/12 a 13/12) - Publicação e Defesa
-*   **Sprint Goal:** Publicação online e preparação da entrega.
-*   **O que foi entregue:** Deploy no Vercel + Supabase (#41), Painel Admin e CRUDs completos (#20), Reflexão Final (#45) e Guião de Defesa (#46).
-*   **Métricas e Fluxo:** 5 PRs finais. Foco total em qualidade e estabilidade. A app está online e funcional.
-*   **PRs em destaque:** [PR #105](https://github.com/Dalton3C/caderneta-digital-do-coordenador-de-turno/pull/105) (Sincronização e Deploy).
-*   **Evidências:** `docs/evidencias/sprint-5/d2-vercel-online.png`
+### 5.2. Integração Contínua e Testes
+A qualidade do código foi garantida com uma pipeline de CI/CD (GitHub Actions). A cada Pull Request, o sistema executa automaticamente:
+*   **`ruff`**: Verificação de estilo e formatação do código Python.
+*   **`pytest`**: Execução da suite de testes. O projeto terminou com **47 testes** (cobrindo autenticação, permissões, CRUDs e N:N), todos com sucesso.
 
----
+### 5.3. Execução das Sprints (Scrum)
+*   **Sprint 1 (24-27/11):** Fundações. Criação do esqueleto FastAPI e documentação inicial (ADRs).
+*   **Sprint 2 (28/11-01/12):** Autenticação, Layout base e Estrutura Académica (Turmas).
+*   **Sprint 3 (02-05/12):** Ocorrências N:N, Alunos e Medidas. *(Nota: Esta sprint foi marcada por uma falha de energia no bairro do Dalton, que o Rodolf superou assumindo o caminho crítico).*
+*   **Sprint 4 (06-09/12):** Histórico, Permissões de Ocorrências e Auditorias de Acessibilidade.
+*   **Sprint 5 (10-13/12):** Publicação Online (Supabase + Vercel), Painel Admin e Relatório Final.
 
-## 4. O Produto Final (MVP)
+### 5.4. Uso de Inteligência Artificial (Actividade 8)
+A IA foi usada como copiloto. Para validar a sua utilidade, questionámos a IA sobre o "Propósito do Sprint Planning". A IA deu uma resposta incompleta (focada apenas no "o quê"). Ao verificarmos o **Scrum Guide (2020)**, percebemos que o evento deve responder a três tópicos: *Why* (valor), *What* (itens) e *How* (trabalho). Ajustámos as nossas reuniões para cobrir estes três pontos. O registo completo está no ficheiro `docs/ia.md`.
 
-A aplicação está publicada em: **[https://caderneta-digital-do-coordenador-de.vercel.app](https://caderneta-digital-do-coordenador-de.vercel.app)**
+<div style="page-break-after: always;"></div>
 
-**Entregáveis Obrigatórios Concluídos:**
-1.  **Documento de Requisitos:** Atores, RF, RNF, Histórias (em `docs/requisitos.md`).
-2.  **Diagramas UML:** Casos de Uso (`docs/uml/casos-de-uso.md`) e Modelo de Dados (`docs/modelo-dados.md`).
-3.  **Modelo de Dados:** Implementado no PostgreSQL do Supabase (diagrama em Mermaid).
-4.  **Protótipo:** Documento com wireframes (`docs/prototipo.md`).
-5.  **Repositório GitHub:** Com proteção da `main`, CI e revisões.
-6.  **Quadro Kanban:** GitHub Projects ativo.
-7.  **Registo das Sprints:** Ficheiros 1 a 5 em `sprints/`.
-8.  **Aplicação Funcional:** Online e testada.
-9.  **README:** Com documentação técnica, manual e relatório de testes.
+## 6. CONCLUSÃO
+O projeto permitiu consolidar os conhecimentos de Engenharia de Software, passando da teoria (Scrum, Kanban) para a prática. A implementação do sistema atingiu 100% do Produto Mínimo Obrigatório exigido, destacando-se a criação de uma arquitetura limpa (FastAPI + SQLAlchemy), a forte componente de segurança e a publicação online funcional.
 
----
+**Principais dificuldades encontradas:** A gestão de imprevistos (falhas de hardware e energia) testou a resiliência da equipa. A transição da base de dados local (SQLite) para a cloud (PostgreSQL/Supabase) exigiu uma configuração cuidada das dependências (`psycopg`) para a Vercel.
 
-## 5. Conclusão e Reflexão Final (Act. 14)
+O sistema está apto a ser expandido. Trabalhos futuros incluem a gestão completa de encarregados de educação (Módulo extra) e a geração de relatórios em PDF (já planeados no Product Backlog).
 
-A nossa maior conquista foi a evolução de uma equipa que, na Sprint 1, perdeu um dia a configurar ferramentas e sofreu com imprevistos, para uma equipa na Sprint 4 e 5 que antecipa riscos e entrega o MVP com um dia de antecedência. 
+<div style="page-break-after: always;"></div>
 
-**O que funcionou bem:** O uso do GitHub Actions (CI) foi o "salva-vidas" do projeto. Apanhou erros de sintaxe, falhas de lógica e protegeu a `main`. O Kanban no GitHub Projects com limite de WIP forçou-nos a terminar tarefas antes de começar novas. A documentação (ADRs e Requisitos) foi essencial para a defesa.
+## 7. REFERÊNCIAS
 
-**O uso da IA:** A IA foi excelente para gerar templates repetitivos (CRUDs) e diagnosticar erros de deploy, mas exigiu rigor. A regra de ouro foi sempre: *"Ler a documentação oficial e testar localmente"*.
+AHMAD, M. O.; MARKKULA, J.; OIVO, M. **Kanban in software engineering: A systematic mapping study**. Journal of Systems and Software, v. 96, p. 1-20, 2014.
 
-**Desafios Superados:** O maior desafio não foi técnico, foi humano. A gestão de imprevistos (falta de energia, hardware) testou a nossa resiliência. Aprendemos que a comunicação constante e a assunção de responsabilidades são o que separa uma equipa que falha de uma equipa que entrega.
+BECK, K. et al. **Manifesto for Agile Software Development**. 2001. Disponível em: <https://agilemanifesto.org/>. Acesso em: 24 nov. 2026.
 
----
+NIELSEN, J. **10 Usability Heuristics for User Interface Design**. Nielsen Norman Group, 1994. Disponível em: <https://www.nngroup.com/articles/ten-usability-heuristics/>. Acesso em: 20 nov. 2026.
 
-## 6. Referências (ABNT NBR 6023)
+SCHWABER, K.; SUTHERLAND, J. **The Scrum Guide**. 2020. Disponível em: <https://scrumguides.org/>. Acesso em: 24 nov. 2026.
 
-*   AHMAD, M. O.; MARKKULA, J.; OIVO, M. **Kanban in software engineering: A systematic mapping study**. Journal of Systems and Software, v. 96, p. 1-20, 2014.
-*   BECK, K. et al. **Manifesto for Agile Software Development**. 2001. Disponível em: <https://agilemanifesto.org/>.
-*   NIELSEN, J. **10 Usability Heuristics for User Interface Design**. Nielsen Norman Group, 1994.
-*   SCHWABER, K.; SUTHERLAND, J. **The Scrum Guide**. 2020. Disponível em: <https://scrumguides.org/>.
-*   SOMMERVILLE, I. **Software Engineering**. 10. ed. Harlow: Pearson, 2016.
-*   W3C. **Web Content Accessibility Guidelines (WCAG) 2.2**. 2023. Disponível em: <https://www.w3.org/TR/WCAG22/>.
+SOMMERVILLE, I. **Software Engineering**. 10. ed. Harlow: Pearson, 2016.
 
----
+W3C. **Web Content Accessibility Guidelines (WCAG) 2.2**. 2023. Disponível em: <https://www.w3.org/TR/WCAG22/>. Acesso em: 20 nov. 2026.
 
-## Anexo I: Matriz de Testes Manuais (Final)
+<div style="page-break-after: always;"></div>
 
-| Rota / Funcionalidade | Admin | Coordenador | Professor | Anónimo |
-| :--- | :--- | :--- | :--- | :--- |
-| `/login` | 200 | 200 | 200 | 200 |
-| `/` (Dashboard) | 200 | 200 | 200 | 303 (p/ login) |
-| `/admin/painel` | 200 | 403 | 403 | 303 (p/ login) |
-| `/turmas` (Ver) | 200 | 200 | 200 | 303 (p/ login) |
-| `/turmas/nova` (Criar) | 200 | 403 | 403 | 303 (p/ login) |
-| `/turmas/{id}/apagar` | 303 (Apaga) | 403 | 403 | 303 (p/ login) |
-| `/alunos` (Ver e Pesquisar)| 200 | 200 | 200 | 303 (p/ login) |
-| `/alunos/novo` (Criar) | 200 | 200 | 403 | 303 (p/ login) |
-| `/alunos/{id}/alternar` | 303 (Muda) | 303 (Muda) | 403 | 303 (p/ login) |
-| `/ocorrencias` (Lista) | 200 (Todas) | 200 (Todas) | 200 (Só as suas) | 303 (p/ login) |
-| `/ocorrencias/nova` | 200 | 200 | 200 | 303 (p/ login) |
-| `/ocorrencias/{id}` | 200 | 200 | 200 (Só as suas)| 303 (p/ login) |
-| `/ocorrencias/{id}/apagar` | 303 (Apaga) | 303 (Apaga) | 403 | 303 (p/ login) |
-| `/ocorrencias/{id}/medidas` | 200 | 200 | 403 | 303 (p/ login) |
+## 8. ANEXOS
+
+### Anexo A: Evidências Visuais (Sprints e Aplicação)
+
+**1. Quadro Kanban no GitHub Projects (Fim da Sprint 1)**
+<img src="./docs/evidencias/sprint-1/d4-quadro-fim-sprint.png" alt="Quadro Sprint 1" style="width: 100%; max-width: 800px; border: 1px solid #ccc;" />
+
+**2. Página de Gestão de Turmas (Sprint 2)**
+<img src="./docs/evidencias/sprint-2/d4-app-turmas.png" alt="Turmas" style="width: 100%; max-width: 800px; border: 1px solid #ccc;" />
+
+**3. Detalhe de Ocorrência com Medidas (Sprint 3)**
+<img src="./docs/evidencias/sprint-3/d4-medidas-form.png" alt="Medidas" style="width: 100%; max-width: 800px; border: 1px solid #ccc;" />
+
+**4. Página de Histórico do Aluno (Sprint 4)**
+<img src="./docs/evidencias/sprint-4/d4-historico-aluno.png" alt="Historico" style="width: 100%; max-width: 800px; border: 1px solid #ccc;" />
+
+**5. Aplicação Publicada Online (Vercel)**
+<img src="./docs/evidencias/sprint-5/d2-vercel-online.png" alt="Vercel" style="width: 100%; max-width: 800px; border: 1px solid #ccc;" />
+
+### Anexo B: Diagrama de Casos de Uso e Modelo de Dados
+*(Os diagramas podem ser visualizados no repositório GitHub, ficheiros `docs/uml/casos-de-uso.md` e `docs/modelo-dados.md`)*
+
+### Anexo C: Relatório de Testes (Extrato do terminal)
+```text
+========================================= test session starts =========================================
+platform win32 -- Python 3.13.1, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\mromm\Documents\developer\Eng Software 1\teste\caderneta-digital-do-coordenador-de-turno
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, Faker-40.63.0
+collected 47 items                                                                                                       
+
+tests\test_alunos.py ....                                                                                          [  8%]
+tests\test_auth.py .....                                                                                           [ 19%]
+tests\test_estrutura.py .......                                                                                    [ 34%]
+tests\test_estrutura_modelos.py ...                                                                                [ 40%]
+tests\test_health.py .                                                                                             [ 42%]
+tests\test_medidas.py ..                                                                                           [ 46%]
+tests\test_novos_cruds.py .........                                                                                [ 65%]
+tests\test_ocorrencias.py ........                                                                                 [ 82%]
+tests\test_permissoes.py ....                                                                                      [ 91%]
+tests\test_utilizador.py ....                                                                                      [100%]
+
+========================================== warnings summary ===========================================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\mromm\Documents\developer\Eng Software 1\teste\caderneta-digital-do-coordenador-de-turno\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=================================== 47 passed, 1 warning in 26.69s ====================================
+```
