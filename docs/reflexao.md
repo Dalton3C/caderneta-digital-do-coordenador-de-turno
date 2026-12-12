@@ -22,3 +22,11 @@ O maior desafio não foi técnico, foi humano. A gestão de imprevistos (falta d
 
 ## 5. Conclusão
 O projeto Caderneta Digital entregou uma solução funcional, segura e acessível. Mais do que um sistema, entregamos um produto pensado para resolver a dor real de um coordenador de turno. Saimos desta unidade curricular com uma base sólida não apenas de código Python, mas de engenharia de software aplicada.
+
+## 6. Verificação da Inteligência Artificial (Actividade 8)
+
+Para cumprir o requisito de validar o uso da IA, fizemos o seguinte teste:
+*   **Pergunta à IA:** *"Qual é o propósito e a duração do evento Sprint Planning no Scrum?"*
+*   **Resposta da IA (resumo):** *"O Sprint Planning serve para definir o que será feito na sprint. A duração máxima é de 8 horas para um sprint de 1 mês."*
+*   **Verificação na fonte oficial (The Scrum Guide 2020, p. 8):** A resposta da IA estava incompleta. O Guia especifica que o Sprint Planning não serve apenas para "definir o que fazer", mas aborda três tópicos obrigatórios: *Why* (porque é que a sprint é valiosa), *What* (o que pode ser feito) e *How* (como será feito o trabalho).
+*   **Aplicação no nosso projeto:** Adaptámos as nossas reuniões de planeamento para responder a estes três tópicos, garantindo que a nossa equipa (mesmo sendo só dois elementos) não ignorava o "Porquê" (o Sprint Goal) e o "Como" (as tarefas técnicas).
