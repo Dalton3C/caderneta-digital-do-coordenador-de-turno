@@ -37,6 +37,8 @@ Preparar a entrega final e a defesa do projeto. Publicar a aplicação online (c
 - **Dalton:** Fiz — Revisão contínua, aprovação e merge dos PRs #102 (Painel Admin e CRUDs) e #103 (Reflexão e Deploy). Vou fazer — Preparar a apresentação final. Impedimentos — Impossibilidade de desenvolvimento local, foco total em revisão. WIP: 0.
 
 ### Dia 3 (12/12)
+- **Rodolf:** Fiz — Elaboração do documento `relatorio.md` completo (com todas as 10 partes exigidas, matriz de testes e métricas). Atualização da Reflexão Final (Act. 8) com a verificação da IA, e atualização do README com o número do grupo. Execução dos scripts de validação (teste em clone limpo e recolha de dados do Git). Vou fazer — Preparar os últimos detalhes para a defesa e encerrar a Sprint amanhã. Impedimentos — Nenhum. WIP: 0.
+- **Dalton:** Fiz — Revisão e aprovação final dos PRs (relatório, reflexão e sincronização). Vou fazer — Preparar a apresentação/defesa final. Impedimentos — Nenhum. WIP: 0.
 
 ### Dia 4 (13/12)
 
