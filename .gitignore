@@ -5,4 +5,5 @@ __pycache__/
 node_modules/
 .pytest_cache/
 .ruff_cache/
-*.dbrelatorio.pdf
+*.db
+relatorio.pdf
