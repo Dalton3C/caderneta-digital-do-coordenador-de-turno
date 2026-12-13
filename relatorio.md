@@ -9,7 +9,7 @@
   <p>Trabalho elaborado para a avaliação da disciplina de Engenharia de Software I.</p>
   <br><br><br>
   <p><strong>Turma:</strong> EIN5_M3 | <strong>Grupo:</strong> 12</p>
-  <p><strong>Estudantes:</strong> Dalton Costa (20231175) e Rodolf Gouveia (20210247)</p>
+  <p><strong>Estudantes:</strong> Dalton da Costa (20231175) e Rodolf Gouveia (20210247)</p>
   <p><strong>Docente:</strong> Eng. Judson Paiva</p>
   <br><br><br>
   <p><strong>Repositório GitHub:</strong> https://github.com/Dalton3C/caderneta-digital-do-coordenador-de-turno</p>
